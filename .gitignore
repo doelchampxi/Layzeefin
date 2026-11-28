@@ -1,0 +1,27 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Jangan commit kunci rilis!
+*.jks
+*.keystore
+
+# Build outputs
+app/release/
+*.apk
+# IDE local state with machine-specific paths
+.idea/deploymentTargetSelector.xml
+
+# Python tooling cache
+__pycache__/

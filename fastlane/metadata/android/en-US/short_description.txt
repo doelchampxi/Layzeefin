@@ -1,0 +1,1 @@
+A lazy-friendly personal finance tracker. 100% offline, no ads, no tracking.

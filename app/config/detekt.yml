@@ -1,0 +1,10 @@
+# Project detekt overrides (merged over the default config;
+# buildUponDefaultConfig stays on in app/build.gradle.kts).
+#
+# Compose convention: @Composable functions are PascalCase by design.
+# The default FunctionNaming rule has no composable exemption, which is
+# why every legacy screen composable sits in the baseline. New code
+# should be clean, not baselined, so the exemption lives here.
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ["Composable"]

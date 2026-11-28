@@ -1,0 +1,16 @@
+Layzee Finance is a personal finance tracker designed for lazy people: open the app, log a transaction in seconds, done.
+
+Features:
+- Multiple wallets (cash, bank, e-wallet) with balance transfer
+- Expense & income tracking with categories and subcategories
+- Savings goals with progress tracking
+- Debts, receivables & paylater tracking with installment history
+- Reports: daily, weekly, monthly, yearly with charts
+- Budgets with custom durations
+- Store tracking
+- Export to Excel (.xlsx) and PDF
+- Encrypted backup & restore
+- Optional app lock (PIN + fingerprint)
+- 15 currencies, English & Indonesian
+
+Privacy first: 100% offline. No accounts, no ads, no tracking, no internet permission. Your data never leaves your phone.

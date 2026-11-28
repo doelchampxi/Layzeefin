@@ -1,0 +1,20 @@
+# Konfigurasi editor & ktlint untuk Layzee Finance.
+root = true
+
+[*.{kt,kts}]
+# Gaya android_studio: gaya bawaan Android Studio; di gaya ini daftar
+# import-on-demand di bawah berlaku (di ktlint_official daftar itu diabaikan).
+ktlint_code_style = android_studio
+# Import wildcard yang memang idiomatik di proyek ini (Compose + Room + JUnit).
+# PENTING: tanpa spasi sesudah koma — ktlint 1.8 tidak memangkas spasi di
+# daftar ini, entri berspasi di depan akan diabaikan diam-diam.
+ij_kotlin_packages_to_use_import_on_demand = java.util.*,org.junit.Assert.*,androidx.compose.foundation.*,androidx.compose.foundation.layout.*,androidx.compose.material3.*,androidx.compose.runtime.*,androidx.compose.material.icons.filled.*,androidx.room.*
+# Fungsi @Composable memang bernama PascalCase (konvensi Jetpack Compose).
+ktlint_function_naming_ignore_when_annotated_with = Composable
+# Baris panjang warisan (string SQL dan sejenisnya) tidak dipaksa dibungkus;
+# aturan panjang baris ktlint dimatikan khusus proyek ini.
+ktlint_standard_max-line-length = disabled
+# Nama properti idiomatik Android dikecualikan: MIGRATION_1_2 (Room),
+# INSTANCE (singleton), PW/PH (konstanta halaman PDF). Aturan penamaan
+# properti ktlint dimatikan; penamaan tetap dijaga detekt + review.
+ktlint_standard_property-naming = disabled

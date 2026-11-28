@@ -1,0 +1,912 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:HomeScreen.kt$amt &gt; 0 &amp;&amp; fromAcc != null &amp;&amp; toAcc != null &amp;&amp; fromAcc.id != toAcc.id</ID>
+    <ID>CyclomaticComplexMethod:CategoryIcons.kt$fun iconForCategory(name: String, iconKey: String? = null): ImageVector</ID>
+    <ID>CyclomaticComplexMethod:CategoryIcons.kt$fun iconForKey(key: String): ImageVector</ID>
+    <ID>CyclomaticComplexMethod:DebtScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DebtScreen(viewModel: MainViewModel)</ID>
+    <ID>CyclomaticComplexMethod:HomeScreen.kt$@Composable fun CalculatorDialog(onDismiss: () -&gt; Unit, onResult: (String) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:HomeScreen.kt$@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable fun HomeScreen(viewModel: MainViewModel)</ID>
+    <ID>CyclomaticComplexMethod:MainViewModel.kt$MainViewModel$fun deleteTransaction(tx: Transaction)</ID>
+    <ID>CyclomaticComplexMethod:MainViewModel.kt$MainViewModel$fun editNormalTransaction(oldTx: Transaction, newAmt: Long, newSrc: String, newNote: String, newDate: Long): Boolean</ID>
+    <ID>CyclomaticComplexMethod:MainViewModel.kt$MainViewModel$fun restoreFromBackupData(jsonStr: String, onDone: (Boolean) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:PdfExport.kt$PdfReport$fun table( headers: List&lt;String&gt;, widths: List&lt;Float&gt;, rows: List&lt;List&lt;String&gt;&gt;, amountCol: Int = -1, amountColors: List&lt;Int&gt;? = null, rowH: Float = 22f, continuedLabel: String? = null, subRows: List&lt;List&lt;String&gt;&gt;? = null )</ID>
+    <ID>CyclomaticComplexMethod:ReportScreen.kt$@Composable @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class) fun ReportScreen(viewModel: MainViewModel)</ID>
+    <ID>CyclomaticComplexMethod:ReportScreen.kt$@Composable fun LineChartTrend(daily: List&lt;Pair&lt;Int, Long&gt;&gt;, lineColor: Color, context: android.content.Context, budget: Long = 0L, xLabels: List&lt;String&gt;? = null, paceTotalDays: Int = 0, paceDayOffset: Int = 0, actualOffset: Long = 0L)</ID>
+    <ID>CyclomaticComplexMethod:SavingsScreen.kt$@Composable fun SavingsScreen(viewModel: MainViewModel)</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreen.kt$@Composable fun EditCategoryDialog(category: CategoryConfig, isNew: Boolean, onDismiss: () -&gt; Unit, onUpdate: (CategoryConfig) -&gt; Unit)</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreen.kt$@Composable fun SettingsScreen(viewModel: MainViewModel)</ID>
+    <ID>InvalidPackageDeclaration:DebtScreen.kt$package com.layzee.finance</ID>
+    <ID>InvalidPackageDeclaration:HomeScreen.kt$package com.layzee.finance</ID>
+    <ID>InvalidPackageDeclaration:LockScreen.kt$package com.layzee.finance</ID>
+    <ID>InvalidPackageDeclaration:ReportScreen.kt$package com.layzee.finance</ID>
+    <ID>InvalidPackageDeclaration:SavingsScreen.kt$package com.layzee.finance</ID>
+    <ID>InvalidPackageDeclaration:SettingsScreen.kt$package com.layzee.finance</ID>
+    <ID>LargeClass:MainViewModel.kt$MainViewModel : AndroidViewModel</ID>
+    <ID>LongMethod:DebtScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DebtScreen(viewModel: MainViewModel)</ID>
+    <ID>LongMethod:DetailSheet.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HistoryDetailSheet( onDismiss: () -&gt; Unit, title: String, pillText: String, accent: Color, totalLabel: String, totalValue: String, progress: Float, paidLabel: String, paidValue: String, restLabel: String, restValue: String, historyTitle: String, rows: List&lt;HistoryRow&gt; )</ID>
+    <ID>LongMethod:ExcelExport.kt$fun generateXlsx( context: Context, txs: List&lt;Transaction&gt;, savings: List&lt;SavingTarget&gt;, debts: List&lt;Debt&gt;, month: Pair&lt;Int, Int&gt;?, accounts: List&lt;Account&gt; = emptyList() ): File</ID>
+    <ID>LongMethod:HomeScreen.kt$@Composable fun CalculatorDialog(onDismiss: () -&gt; Unit, onResult: (String) -&gt; Unit)</ID>
+    <ID>LongMethod:HomeScreen.kt$@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable fun HomeScreen(viewModel: MainViewModel)</ID>
+    <ID>LongMethod:MainViewModel.kt$MainViewModel$fun restoreFromBackupData(jsonStr: String, onDone: (Boolean) -&gt; Unit)</ID>
+    <ID>LongMethod:ReportScreen.kt$@Composable @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class) fun ReportScreen(viewModel: MainViewModel)</ID>
+    <ID>LongMethod:SavingsScreen.kt$@Composable fun SavingsScreen(viewModel: MainViewModel)</ID>
+    <ID>LongMethod:SettingsScreen.kt$@Composable fun EditCategoryDialog(category: CategoryConfig, isNew: Boolean, onDismiss: () -&gt; Unit, onUpdate: (CategoryConfig) -&gt; Unit)</ID>
+    <ID>LongMethod:SettingsScreen.kt$@Composable fun SettingsScreen(viewModel: MainViewModel)</ID>
+    <ID>LongParameterList:Database.kt$AppDao$( txs: List&lt;Transaction&gt;, cats: List&lt;CategoryConfig&gt;, savs: List&lt;SavingTarget&gt;, dbs: List&lt;Debt&gt;, accs: List&lt;Account&gt;, stor: List&lt;Store&gt;, pay: List&lt;DebtPayment&gt; = emptyList(), dep: List&lt;SavingDeposit&gt; = emptyList(), inst: List&lt;CardInstallment&gt; = emptyList() )</ID>
+    <ID>LongParameterList:DetailSheet.kt$( onDismiss: () -&gt; Unit, title: String, pillText: String, accent: Color, totalLabel: String, totalValue: String, progress: Float, paidLabel: String, paidValue: String, restLabel: String, restValue: String, historyTitle: String, rows: List&lt;HistoryRow&gt; )</ID>
+    <ID>LongParameterList:ExcelExport.kt$( context: Context, txs: List&lt;Transaction&gt;, savings: List&lt;SavingTarget&gt;, debts: List&lt;Debt&gt;, month: Pair&lt;Int, Int&gt;?, accounts: List&lt;Account&gt; = emptyList() )</ID>
+    <ID>LongParameterList:PdfExport.kt$( context: Context, txs: List&lt;Transaction&gt;, savings: List&lt;SavingTarget&gt;, debts: List&lt;Debt&gt;, month: Pair&lt;Int, Int&gt;?, accounts: List&lt;Account&gt; = emptyList() )</ID>
+    <ID>LongParameterList:PdfExport.kt$PdfReport$( headers: List&lt;String&gt;, widths: List&lt;Float&gt;, rows: List&lt;List&lt;String&gt;&gt;, amountCol: Int = -1, amountColors: List&lt;Int&gt;? = null, rowH: Float = 22f, continuedLabel: String? = null, subRows: List&lt;List&lt;String&gt;&gt;? = null )</ID>
+    <ID>LongParameterList:ReportScreen.kt$(daily: List&lt;Pair&lt;Int, Long&gt;&gt;, lineColor: Color, context: android.content.Context, budget: Long = 0L, xLabels: List&lt;String&gt;? = null, paceTotalDays: Int = 0, paceDayOffset: Int = 0, actualOffset: Long = 0L)</ID>
+    <ID>LongParameterList:ReportScreen.kt$(monthLabel: String, spent: Long, budget: Long, remainingDays: Int, onSetBudget: () -&gt; Unit, context: android.content.Context)</ID>
+    <ID>MagicNumber:AppLockHelper.kt$AppLockHelper$3</ID>
+    <ID>MagicNumber:AppLockHelper.kt$AppLockHelper$4</ID>
+    <ID>MagicNumber:BudgetHelper.kt$BudgetPlan$12</ID>
+    <ID>MagicNumber:BudgetHelper.kt$BudgetPlan$86400000L</ID>
+    <ID>MagicNumber:CardInstallmentMath.kt$CardInstallmentMath$100.0</ID>
+    <ID>MagicNumber:CryptoUtils.kt$CryptoUtils$0x31</ID>
+    <ID>MagicNumber:CryptoUtils.kt$CryptoUtils$0x46</ID>
+    <ID>MagicNumber:CryptoUtils.kt$CryptoUtils$0x4C</ID>
+    <ID>MagicNumber:CryptoUtils.kt$CryptoUtils$0x5A</ID>
+    <ID>MagicNumber:Database.kt$&lt;no name provided&gt;$3</ID>
+    <ID>MagicNumber:Database.kt$&lt;no name provided&gt;$4</ID>
+    <ID>MagicNumber:Database.kt$&lt;no name provided&gt;$5</ID>
+    <ID>MagicNumber:Database.kt$&lt;no name provided&gt;$6</ID>
+    <ID>MagicNumber:Database.kt$&lt;no name provided&gt;$7</ID>
+    <ID>MagicNumber:DebtScreen.kt$1.5f</ID>
+    <ID>MagicNumber:DebtScreen.kt$3</ID>
+    <ID>MagicNumber:DebtScreen.kt$31</ID>
+    <ID>MagicNumber:DebtScreen.kt$5</ID>
+    <ID>MagicNumber:DetailSheet.kt$100</ID>
+    <ID>MagicNumber:ExcelExport.kt$10.0</ID>
+    <ID>MagicNumber:ExcelExport.kt$100</ID>
+    <ID>MagicNumber:ExcelExport.kt$12.0</ID>
+    <ID>MagicNumber:ExcelExport.kt$13.0</ID>
+    <ID>MagicNumber:ExcelExport.kt$14.0</ID>
+    <ID>MagicNumber:ExcelExport.kt$146097L</ID>
+    <ID>MagicNumber:ExcelExport.kt$15.0</ID>
+    <ID>MagicNumber:ExcelExport.kt$153</ID>
+    <ID>MagicNumber:ExcelExport.kt$16.0</ID>
+    <ID>MagicNumber:ExcelExport.kt$24.0</ID>
+    <ID>MagicNumber:ExcelExport.kt$25569L</ID>
+    <ID>MagicNumber:ExcelExport.kt$26</ID>
+    <ID>MagicNumber:ExcelExport.kt$3</ID>
+    <ID>MagicNumber:ExcelExport.kt$30.0</ID>
+    <ID>MagicNumber:ExcelExport.kt$365</ID>
+    <ID>MagicNumber:ExcelExport.kt$399</ID>
+    <ID>MagicNumber:ExcelExport.kt$4</ID>
+    <ID>MagicNumber:ExcelExport.kt$400</ID>
+    <ID>MagicNumber:ExcelExport.kt$5</ID>
+    <ID>MagicNumber:ExcelExport.kt$719468L</ID>
+    <ID>MagicNumber:ExcelExport.kt$8.0</ID>
+    <ID>MagicNumber:ExcelExport.kt$9</ID>
+    <ID>MagicNumber:HomeScreen.kt$100</ID>
+    <ID>MagicNumber:HomeScreen.kt$1400</ID>
+    <ID>MagicNumber:HomeScreen.kt$2000</ID>
+    <ID>MagicNumber:HomeScreen.kt$31</ID>
+    <ID>MagicNumber:HomeScreen.kt$40</ID>
+    <ID>MagicNumber:HomeScreen.kt$5</ID>
+    <ID>MagicNumber:HomeScreen.kt$6</ID>
+    <ID>MagicNumber:LocaleHelper.kt$LocaleHelper$17</ID>
+    <ID>MagicNumber:LockScreen.kt$4</ID>
+    <ID>MagicNumber:LockScreen.kt$6</ID>
+    <ID>MagicNumber:MainActivity.kt$3</ID>
+    <ID>MagicNumber:MainActivity.kt$4</ID>
+    <ID>MagicNumber:MainActivity.kt$MainActivity$60_000</ID>
+    <ID>MagicNumber:MainViewModel.kt$MainViewModel$200</ID>
+    <ID>MagicNumber:MainViewModel.kt$MainViewModel$31</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$1.5f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$100</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$100f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$10f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$115f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$121f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$122</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$122f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$130</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$140</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$14f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$15f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$16</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$160f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$163f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$16f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$170</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$170f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$182</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$18f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$190</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$19f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$200</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$200f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$20f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$22</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$225</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$226</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$228</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$22f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$230</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$231</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$233</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$238</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$241</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$243</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$248</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$249</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$24f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$250</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$25f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$27</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$27f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$3</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$30</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$30f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$32f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$34f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$36f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$38</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$40f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$42</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$42f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$52f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$56f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$595</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$5f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$60</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$66f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$70</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$842</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$87</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$8f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$9.5f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$90</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$93f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$95f</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$96</ID>
+    <ID>MagicNumber:PdfExport.kt$PdfReport$9f</ID>
+    <ID>MagicNumber:ReportScreen.kt$0.3f</ID>
+    <ID>MagicNumber:ReportScreen.kt$1.5f</ID>
+    <ID>MagicNumber:ReportScreen.kt$100</ID>
+    <ID>MagicNumber:ReportScreen.kt$10f</ID>
+    <ID>MagicNumber:ReportScreen.kt$11</ID>
+    <ID>MagicNumber:ReportScreen.kt$12</ID>
+    <ID>MagicNumber:ReportScreen.kt$12f</ID>
+    <ID>MagicNumber:ReportScreen.kt$132f</ID>
+    <ID>MagicNumber:ReportScreen.kt$14f</ID>
+    <ID>MagicNumber:ReportScreen.kt$15</ID>
+    <ID>MagicNumber:ReportScreen.kt$2.8f</ID>
+    <ID>MagicNumber:ReportScreen.kt$20f</ID>
+    <ID>MagicNumber:ReportScreen.kt$22</ID>
+    <ID>MagicNumber:ReportScreen.kt$22f</ID>
+    <ID>MagicNumber:ReportScreen.kt$24</ID>
+    <ID>MagicNumber:ReportScreen.kt$26f</ID>
+    <ID>MagicNumber:ReportScreen.kt$3</ID>
+    <ID>MagicNumber:ReportScreen.kt$3.5f</ID>
+    <ID>MagicNumber:ReportScreen.kt$3600000L</ID>
+    <ID>MagicNumber:ReportScreen.kt$360f</ID>
+    <ID>MagicNumber:ReportScreen.kt$4f</ID>
+    <ID>MagicNumber:ReportScreen.kt$50</ID>
+    <ID>MagicNumber:ReportScreen.kt$52f</ID>
+    <ID>MagicNumber:ReportScreen.kt$5f</ID>
+    <ID>MagicNumber:ReportScreen.kt$6</ID>
+    <ID>MagicNumber:ReportScreen.kt$7</ID>
+    <ID>MagicNumber:ReportScreen.kt$7f</ID>
+    <ID>MagicNumber:ReportScreen.kt$8</ID>
+    <ID>MagicNumber:ReportScreen.kt$86400000L</ID>
+    <ID>MagicNumber:ReportScreen.kt$90f</ID>
+    <ID>MagicNumber:ReportScreen.kt$9f</ID>
+    <ID>MagicNumber:SavingsScreen.kt$100</ID>
+    <ID>MagicNumber:SettingsScreen.kt$120</ID>
+    <ID>MagicNumber:SettingsScreen.kt$16</ID>
+    <ID>MagicNumber:SettingsScreen.kt$28f</ID>
+    <ID>MagicNumber:SettingsScreen.kt$6</ID>
+    <ID>MagicNumber:Utils.kt$15</ID>
+    <ID>MagicNumber:Utils.kt$1_000</ID>
+    <ID>MagicNumber:Utils.kt$1_000.0</ID>
+    <ID>MagicNumber:Utils.kt$1_000_000</ID>
+    <ID>MagicNumber:Utils.kt$1_000_000.0</ID>
+    <ID>MaxLineLength:AppLockHelper.kt$AppLockHelper$fun getMode(context: Context): String</ID>
+    <ID>MaxLineLength:AppLockHelper.kt$AppLockHelper$fun hasPin(context: Context): Boolean</ID>
+    <ID>MaxLineLength:CardInstallmentMath.kt$CardInstallmentMath$fun</ID>
+    <ID>MaxLineLength:CurrencyHelper.kt$CurrencyHelper$fun getCode(context: Context): String</ID>
+    <ID>MaxLineLength:Database.kt$&lt;no name provided&gt;$"CREATE TABLE IF NOT EXISTS card_installments (id TEXT NOT NULL PRIMARY KEY, accountId TEXT NOT NULL, title TEXT NOT NULL, "</ID>
+    <ID>MaxLineLength:Database.kt$&lt;no name provided&gt;$"principal INTEGER NOT NULL, monthsTotal INTEGER NOT NULL, monthsPaid INTEGER NOT NULL, monthlyInterest INTEGER NOT NULL, "</ID>
+    <ID>MaxLineLength:Database.kt$&lt;no name provided&gt;$db.execSQL("CREATE TABLE IF NOT EXISTS accounts (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, balance INTEGER NOT NULL DEFAULT 0, sortOrder INTEGER NOT NULL DEFAULT 0)")</ID>
+    <ID>MaxLineLength:Database.kt$&lt;no name provided&gt;$db.execSQL("CREATE TABLE IF NOT EXISTS debt_payments (id TEXT NOT NULL PRIMARY KEY, debtId TEXT NOT NULL, amount INTEGER NOT NULL, date INTEGER NOT NULL)")</ID>
+    <ID>MaxLineLength:Database.kt$&lt;no name provided&gt;$db.execSQL("CREATE TABLE IF NOT EXISTS saving_deposits (id TEXT NOT NULL PRIMARY KEY, savingId TEXT NOT NULL, amount INTEGER NOT NULL, date INTEGER NOT NULL)")</ID>
+    <ID>MaxLineLength:Database.kt$&lt;no name provided&gt;$db.execSQL("CREATE TABLE IF NOT EXISTS stores (name TEXT NOT NULL PRIMARY KEY, lastUsed INTEGER NOT NULL DEFAULT 0)")</ID>
+    <ID>MaxLineLength:Database.kt$&lt;no name provided&gt;$db.execSQL("INSERT OR IGNORE INTO stores (name, lastUsed) SELECT DISTINCT store, 0 FROM transactions WHERE store != ''")</ID>
+    <ID>MaxLineLength:Database.kt$&lt;no name provided&gt;$db.execSQL("UPDATE transactions SET accountId = ? WHERE accountId = '' AND source NOT LIKE 'Paylater%'", arrayOf(firstId))</ID>
+    <ID>MaxLineLength:Database.kt$&lt;no name provided&gt;$db.execSQL("UPDATE transactions SET accountId = ? WHERE source = 'Cash' OR source = 'Tunai'", arrayOf(id))</ID>
+    <ID>MaxLineLength:Database.kt$AppDao$@Query("SELECT s.name AS store, (SELECT COUNT(*) FROM transactions t WHERE t.store = s.name) AS count FROM stores s UNION SELECT store AS store, COUNT(*) AS count FROM transactions WHERE store != '' AND store NOT IN (SELECT name FROM stores) GROUP BY store ORDER BY count DESC")</ID>
+    <ID>MaxLineLength:Database.kt$AppDao$@Query("SELECT store FROM (SELECT name AS store, lastUsed AS rec FROM stores UNION ALL SELECT store AS store, date AS rec FROM transactions WHERE store != '') GROUP BY store ORDER BY MAX(rec) DESC LIMIT :limit")</ID>
+    <ID>MaxLineLength:Database.kt$AppDatabase$entities = [Transaction::class, CategoryConfig::class, SavingTarget::class, Debt::class, Account::class, Store::class, DebtPayment::class, SavingDeposit::class, CardInstallment::class]</ID>
+    <ID>MaxLineLength:Database.kt$AppDatabase.Companion$)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$.</ID>
+    <ID>MaxLineLength:DebtScreen.kt$// Seksi akun kredit (KARTU KREDIT + PAYLATER): hanya di tab Hutang, per jenis bila ada akunnya (ronde 5/7)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$AlertDialog</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Box</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Card</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Column</ID>
+    <ID>MaxLineLength:DebtScreen.kt$DatePickerDialog(context, { _, y, m, d -&gt; cardPayDate = Calendar.getInstance().apply { set(y, m, d) }.timeInMillis }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()</ID>
+    <ID>MaxLineLength:DebtScreen.kt$DatePickerDialog(context, { _, y, m, d -&gt; pDate = Calendar.getInstance().apply { set(y, m, d) }.timeInMillis }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()</ID>
+    <ID>MaxLineLength:DebtScreen.kt$DatePickerDialog(context, { _, y, m, d -&gt; payDate = Calendar.getInstance().apply { set(y, m, d) }.timeInMillis }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Icon(PhosphorIcons.CalendarMonth, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$IconButton(onClick = { debtToDelete = debt }, modifier = Modifier.size(36.dp)) { Icon(PhosphorIcons.DeleteOutline, null, tint = colors.inkSecondary, modifier = Modifier.size(16.dp)) }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$IconButton(onClick = { debtToEditWarn = debt }, modifier = Modifier.size(36.dp)) { Icon(PhosphorIcons.Edit, null, modifier = Modifier.size(16.dp), tint = colors.inkSecondary) }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$LinearProgressIndicator(progress = { paidPct }, modifier = Modifier.fillMaxWidth().height(8.dp), color = selAccent, trackColor = trackBg, strokeCap = StrokeCap.Round)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$LinearProgressIndicator(progress = { usedPct }, modifier = Modifier.fillMaxWidth().height(10.dp), color = colors.expense, trackColor = trackBg, strokeCap = StrokeCap.Round)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$LinearProgressIndicator(progress = { usedPct }, modifier = Modifier.fillMaxWidth().height(8.dp), color = colors.expense, trackColor = trackBg, strokeCap = StrokeCap.Round)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$ModalBottomSheet</ID>
+    <ID>MaxLineLength:DebtScreen.kt$OutlinedTextField(value = cardBillAmount, onValueChange = { cardBillAmount = formatAmountField(context, it) }, label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$OutlinedTextField(value = instPctInput, onValueChange = { v -&gt; instPctInput = v.filter { it.isDigit() || it == '.' || it == ',' }.take(5) }, label = { Text(stringResource(R.string.home_installment_rate), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$OutlinedTextField(value = instTenorInput, onValueChange = { v -&gt; instTenorInput = v.filter { it.isDigit() }.take(3) }, label = { Text(stringResource(R.string.debt_inst_months_label), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$OutlinedTextField(value = pName, onValueChange = { pName = it }, label = { Text(stringResource(R.string.debt_name), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$OutlinedTextField(value = pTotal, onValueChange = { pTotal = formatAmountField(context, it) }, label = { Text(stringResource(R.string.debt_total), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$OutlinedTextField(value = payAmount, onValueChange = { payAmount = formatAmountField(context, it) }, label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$RadioButton(selected = fromId == acc.id, onClick = { cardFromId = acc.id }, colors = RadioButtonDefaults.colors(selectedColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$RadioButton(selected = instTxId == tx.id, onClick = { instTxId = tx.id }, colors = RadioButtonDefaults.colors(selectedColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$RadioButton(selected = pAccId == acc.id, onClick = { pAccountId = acc.id }, colors = RadioButtonDefaults.colors(selectedColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$RadioButton(selected = pType == t, onClick = { pType = t }, colors = RadioButtonDefaults.colors(selectedColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$RadioButton(selected = payAccId == acc.id, onClick = { payAccountId = acc.id }, colors = RadioButtonDefaults.colors(selectedColor = selAccent))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Row</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Scaffold</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text("${acc.name} • ${formatMoneyShort(context, acc.balance)}", color = textColor, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(card.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(card.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(debt.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(formatDateShort(tx.date) + " • " + formatMoney(context, tx.amount), color = colors.inkSecondary, style = MaterialTheme.typography.labelSmall)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(formatDateShort(tx.date), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(formatMoney(context, tx.amount), modifier = Modifier.weight(1.5f), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Black, color = txColor, textAlign = TextAlign.End, maxLines = 1)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(formatMoneyShort(context, remaining), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(if (pType == "Hutang") stringResource(R.string.debt_money_in) else stringResource(R.string.debt_money_out), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (sel) surfaceColor else colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(plan.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = textColor, maxLines = 1)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_account), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_affects_balance), style = MaterialTheme.typography.labelSmall, color = selAccent)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_card_bill_is, formatMoney(context, outstanding), formatMoney(context, card.creditLimit)), style = MaterialTheme.typography.bodyMedium, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_card_bill_is, formatMoneyShort(context, outstanding), formatMoneyShort(context, card.creditLimit)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_card_detail_plans), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_card_detail_tx), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_card_due, card.dueDay), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_card_due, card.dueDay), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_card_outstanding, formatMoney(context, outstanding)), color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_card_over_limit), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = colors.expense)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_card_over_limit), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.expense)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_from_account), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_done), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = colors.success, letterSpacing = 1.sp)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_empty), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_interest) + ": " + formatMoney(context, interest), color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_interest) + ": " + formatMoney(context, interestDue), color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_interest) + ": " + formatMoney(context, payoffInterestTotal), color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_month_of, plan.monthsPaid + 1, plan.monthsTotal), color = textColor, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_pick), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_principal) + ": " + formatMoney(context, portion), color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_principal) + ": " + formatMoney(context, remainingPrincipal), color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_progress, plan.monthsPaid, plan.monthsTotal) + " • " + stringResource(R.string.debt_inst_per_month, formatMoneyShort(context, perMonth)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_progress, plan.monthsPaid, plan.monthsTotal), color = textColor, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_remaining, monthsLeft), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_inst_total) + ": " + formatMoney(context, total), color = textColor, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_paid_off), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = colors.success, letterSpacing = 1.sp)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_pay_full, formatMoneyShort(context, payoffTotal)), color = selAccent, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_pay_full, formatMoneyShort(context, showPayDialog!!.remainingAmount)), color = selAccent, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_payoff_bill_note), color = colors.inkSecondary, style = MaterialTheme.typography.bodySmall)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_payoff_waived, formatMoney(context, rawInterest)), color = colors.inkSecondary, style = MaterialTheme.typography.bodySmall)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_remaining, formatMoneyShort(context, debt.remainingAmount), formatMoneyShort(context, debt.totalAmount)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_remaining_is, formatMoney(context, showPayDialog!!.remainingAmount)), color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.debt_total_remaining, formatMoneyShort(context, totalSisa)), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.home_installment_preview, formatMoney(context, perMonth), tenorParsed), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.pick_date), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(R.string.rep_no_data), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(if (card.kind == "PAYLATER") R.string.debt_paylater_section else R.string.debt_card_section), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.expense, letterSpacing = 1.sp)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(stringResource(titleRes), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(tx.categoryName, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, color = textColor, maxLines = 1)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Text(tx.note.ifBlank { if (tx.tagName.isBlank()) tx.categoryName else "${tx.categoryName} - ${tx.tagName}" }, color = textColor, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, maxLines = 1)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Toast.makeText(context, context.getString(R.string.debt_err_overpay, formatMoney(context, payoffTotal)), Toast.LENGTH_LONG).show()</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Toast.makeText(context, context.getString(R.string.debt_err_overpay, formatMoney(context, remaining)), Toast.LENGTH_LONG).show()</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Toast.makeText(context, context.getString(R.string.msg_insufficient_balance), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:DebtScreen.kt$Toast.makeText(context, context.getString(R.string.msg_total_less_remaining), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:DebtScreen.kt$dismissButton = { TextButton(onClick = { debtToDelete = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$dismissButton = { TextButton(onClick = { debtToEditWarn = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$fun</ID>
+    <ID>MaxLineLength:DebtScreen.kt$if (sub.isNotBlank()) Text(sub, style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$listOf("KARTU_KREDIT" to R.string.debt_card_section, "PAYLATER" to R.string.debt_paylater_section)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$listOf(stringResource(R.string.debt_tab_owe), stringResource(R.string.debt_tab_receivable))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$listOf(stringResource(R.string.debt_type_hutang) to "Hutang", stringResource(R.string.debt_type_piutang) to "Piutang")</ID>
+    <ID>MaxLineLength:DebtScreen.kt$rows = numbered.map { (p, n) -&gt; HistoryRow(n.toString(), context.getString(R.string.detail_installment, n), formatDateShort(p.date), formatMoney(context, p.amount)) }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$text = { Text(stringResource(R.string.debt_delete_warning), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium) }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$text = { Text(stringResource(R.string.debt_edit_warning), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium) }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$title = { Text(stringResource(R.string.debt_delete_title), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val from = viewModel.accounts.find { it.id == (cardFromId ?: viewModel.accounts.firstOrNull { a -&gt; a.kind == "BIASA" }?.id) }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val interestDue = CardInstallmentMath.payoffInterest(plan.monthlyInterest, plan.monthsTotal, plan.monthsPaid, waived = !isPaylater)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val newAccId = pAccountId ?: viewModel.selectedAccountId ?: viewModel.accounts.firstOrNull()?.id.orEmpty()</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val numbered = payments.sortedBy { it.date }.mapIndexed { i, p -&gt; p to (i + 1) }.sortedByDescending { it.first.date }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val pAccId = payAccountId ?: viewModel.selectedAccountId ?: viewModel.accounts.firstOrNull()?.id.orEmpty()</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val paidPct = if (debt.totalAmount &gt; 0) ((debt.totalAmount - debt.remainingAmount).toFloat() / debt.totalAmount).coerceIn(0f, 1f) else 0f</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val payoffInterestTotal = openPlans.sumOf { p -&gt; CardInstallmentMath.payoffInterest(p.monthlyInterest, p.monthsTotal, p.monthsPaid, waived = card.kind != "PAYLATER") }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val perMonth = CardInstallmentMath.monthlyTotal(plan.principal, plan.monthsTotal, plan.monthsPaid.coerceAtMost(plan.monthsTotal - 1), plan.monthlyInterest)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val perMonth = CardInstallmentMath.monthlyTotal(selectedTx.amount, tenorParsed, 0, CardInstallmentMath.monthlyInterest(selectedTx.amount, pct))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val rawInterest = CardInstallmentMath.payoffInterest(plan.monthlyInterest, plan.monthsTotal, plan.monthsPaid, waived = false)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val remaining = (plan.monthsPaid until plan.monthsTotal).sumOf { m -&gt; CardInstallmentMath.principalPortion(plan.principal, plan.monthsTotal, m) } + plan.monthlyInterest * monthsLeft</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val remainingPrincipal = CardInstallmentMath.remainingPrincipal(plan.principal, plan.monthsTotal, plan.monthsPaid)</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val sub = listOf(tx.tagName.takeIf { it.isNotBlank() }, tx.note.takeIf { it.isNotBlank() }).filterNotNull().joinToString(" • ")</ID>
+    <ID>MaxLineLength:DebtScreen.kt$val usedPct = if (card.creditLimit &gt; 0) (outstanding.toFloat() / card.creditLimit).coerceIn(0f, 1f) else 0f</ID>
+    <ID>MaxLineLength:DebtScreen.kt$var pTotal by remember { mutableStateOf(TextFieldValue(if (editProfileData != null) formatMoneyPlain(context, editProfileData!!.totalAmount) else "")) }</ID>
+    <ID>MaxLineLength:DebtScreen.kt$viewModel.addDebt(Debt(name = pName, totalAmount = totalL, remainingAmount = totalL, type = pType, date = pDate))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$viewModel.addDebt(current.copy(name = pName, totalAmount = totalL, type = pType, date = pDate))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$viewModel.addTransaction(Transaction(date = pDate, categoryName = "Lain-lain", tagName = "Hutang/Piutang", note = "Beri Piutang: $pName", amount = totalL, source = newAcc.name, accountId = newAcc.id, type = "Pengeluaran"))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$viewModel.addTransaction(Transaction(date = pDate, categoryName = "Lain-lain", tagName = "Hutang/Piutang", note = "Terima Hutang: $pName", amount = totalL, source = newAcc.name, accountId = newAcc.id, type = "Pemasukan"))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$viewModel.addTransaction(Transaction(date = payDate, categoryName = "Lain-lain", tagName = "Hutang/Piutang", note = noteText, amount = amt, source = pAcc.name, accountId = pAcc.id, type = tType))</ID>
+    <ID>MaxLineLength:DebtScreen.kt$}</ID>
+    <ID>MaxLineLength:DetailSheet.kt$)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Box</ID>
+    <ID>MaxLineLength:DetailSheet.kt$LazyColumn</ID>
+    <ID>MaxLineLength:DetailSheet.kt$LinearProgressIndicator(progress = { progress.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().height(10.dp), color = accent, trackColor = trackBg, strokeCap = StrokeCap.Round)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Row</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text("${(progress * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = accent)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(data.amountText, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = data.amountColor)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(data.title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge, color = colors.ink)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(historyTitle, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall, color = textColor)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(label, style = MaterialTheme.typography.bodyMedium, color = colors.inkSecondary, modifier = Modifier.width(96.dp))</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(paidValue, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(pillText, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = accent, letterSpacing = 1.sp)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(r.amount, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium, color = textColor)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(r.label, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium, color = textColor)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(r.number, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = accent)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(restValue, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(stringResource(R.string.detail_empty), style = MaterialTheme.typography.bodyMedium, color = colors.inkSecondary, modifier = Modifier.padding(vertical = 16.dp))</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(totalValue, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = textColor)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = colors.ink, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:DetailSheet.kt$colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)</ID>
+    <ID>MaxLineLength:DetailSheet.kt$colors = ButtonDefaults.buttonColors(containerColor = colors.expense.copy(alpha = 0.12f), contentColor = colors.expense)</ID>
+    <ID>MaxLineLength:DetailSheetReproScreenshotTest.kt$DetailSheetReproScreenshotTest$Modifier.weight(1f).height(50.dp).background(colors.expense.copy(alpha = 0.12f), RoundedCornerShape(14.dp))</ID>
+    <ID>MaxLineLength:DetailSheetReproScreenshotTest.kt$DetailSheetReproScreenshotTest$Text("Lain-lain - Hutang/Piutang", fontWeight = FontWeight.Bold, style = type.titleLarge, color = colors.ink)</ID>
+    <ID>MaxLineLength:DetailSheetReproScreenshotTest.kt$DetailSheetReproScreenshotTest$Text(value, style = type.bodyMedium, fontWeight = FontWeight.Medium, color = colors.ink, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:DetailSheetReproScreenshotTest.kt$DetailSheetReproScreenshotTest$TxRow("Catatan", "Terima Cicilan Piutang: Gembos, cicilan bulan November, dibayar lewat transfer sesudah gajian, sisanya dua kali lagi")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$"&lt;Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"xl/workbook.xml\"/&gt;"</ID>
+    <ID>MaxLineLength:ExcelExport.kt$ct.append("&lt;Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\"/&gt;")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$ct.append("&lt;Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/&gt;")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$ct.append("&lt;Override PartName=\"/xl/worksheets/sheet${i + 1}.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/&gt;")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$rels.append("&lt;Relationship Id=\"rId${i + 1}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet${i + 1}.xml\"/&gt;")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$rels.append("&lt;Relationship Id=\"rId${sheets.size + 1}\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/&gt;")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$sb.append("&lt;fill&gt;&lt;patternFill patternType=\"solid\"&gt;&lt;fgColor rgb=\"FFD9D9D9\"/&gt;&lt;bgColor indexed=\"64\"/&gt;&lt;/patternFill&gt;&lt;/fill&gt;")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$sb.append("&lt;sheetViews&gt;&lt;sheetView workbookViewId=\"0\"&gt;&lt;pane ySplit=\"1\" topLeftCell=\"A2\" activePane=\"bottomLeft\" state=\"frozen\"/&gt;&lt;selection pane=\"bottomLeft\" activeCell=\"A2\" sqref=\"A2\"/&gt;&lt;/sheetView&gt;&lt;/sheetViews&gt;")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$sb.append("&lt;xf numFmtId=\"0\" fontId=\"1\" fillId=\"1\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyFill=\"1\"/&gt;")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$wb.append("&lt;workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"&gt;&lt;sheets&gt;")</ID>
+    <ID>MaxLineLength:ExcelExport.kt$widths.forEachIndexed { i, w -&gt; sb.append("&lt;col min=\"${i + 1}\" max=\"${i + 1}\" width=\"$w\" customWidth=\"1\"/&gt;") }</ID>
+    <ID>MaxLineLength:HomeFormReproScreenshotTest.kt$HomeFormReproScreenshotTest$HomeTrioButton(icon = PhosphorIcons.CalendarMonth, label = stringResource(R.string.home_trio_date), accent = false, modifier = Modifier.weight(1f)) {}</ID>
+    <ID>MaxLineLength:HomeFormReproScreenshotTest.kt$HomeFormReproScreenshotTest$HomeTrioButton(icon = PhosphorIcons.Edit, label = stringResource(R.string.home_trio_note), accent = false, modifier = Modifier.weight(1f)) {}</ID>
+    <ID>MaxLineLength:HomeFormReproScreenshotTest.kt$HomeFormReproScreenshotTest$HomeTrioButton(icon = PhosphorIcons.SwapHoriz, label = stringResource(R.string.home_trio_transfer), accent = false, modifier = Modifier.weight(1f)) {}</ID>
+    <ID>MaxLineLength:HomeFormReproScreenshotTest.kt$HomeFormReproScreenshotTest$Text("+ Rp 5.250.000", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.income)</ID>
+    <ID>MaxLineLength:HomeFormReproScreenshotTest.kt$HomeFormReproScreenshotTest$Text("- Rp 3.410.000", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.expense)</ID>
+    <ID>MaxLineLength:HomeFormReproScreenshotTest.kt$HomeFormReproScreenshotTest$androidx.compose.foundation.layout.Box(modifier = Modifier.size(width = 1.dp, height = 36.dp).background(colors.border))</ID>
+    <ID>MaxLineLength:HomeFormReproScreenshotTest.kt$HomeFormReproScreenshotTest$modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp).background(colors.surface, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 12.dp)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$.</ID>
+    <ID>MaxLineLength:HomeScreen.kt$AccountPickerRow(label = stringResource(R.string.home_transfer_from), accounts = biasaAccs.filter { it.id != mutasiToId }, selectedId = transferFromId, onSelect = { mutasiFromId = it })</ID>
+    <ID>MaxLineLength:HomeScreen.kt$AccountPickerRow(label = stringResource(R.string.home_transfer_to), accounts = biasaAccs.filter { it.id != transferFromId }, selectedId = mutasiToId, onSelect = { mutasiToId = it })</ID>
+    <ID>MaxLineLength:HomeScreen.kt$AlertDialog</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Box</ID>
+    <ID>MaxLineLength:HomeScreen.kt$CalculatorDialog(onDismiss = { showCalculator = false }, onResult = { amountInput = formatAmountField(context, TextFieldValue(it)) })</ID>
+    <ID>MaxLineLength:HomeScreen.kt$DatePickerDialog(context, { _, y, m, d -&gt; selectedDate = Calendar.getInstance().apply { set(y, m, d) }.timeInMillis }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()</ID>
+    <ID>MaxLineLength:HomeScreen.kt$DropdownMenuItem</ID>
+    <ID>MaxLineLength:HomeScreen.kt$ExposedDropdownMenu</ID>
+    <ID>MaxLineLength:HomeScreen.kt$HomeTrioButton</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Icon(PhosphorIcons.ArrowDownward, contentDescription = null, tint = selAccent, modifier = Modifier.size(22.dp))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp), tint = if (accent) colors.brand else colors.inkSecondary)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$OutlinedTextField(value = mutasiAmount, onValueChange = { mutasiAmount = formatAmountField(context, it) }, label = { Text(stringResource(R.string.home_transfer_amount), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = ink), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.ink, unfocusedBorderColor = colors.border))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$OutlinedTextField(value = newStoreInput, onValueChange = { newStoreInput = it }, placeholder = { Text(stringResource(R.string.home_store_hint), color = colors.inkSecondary, style = MaterialTheme.typography.labelMedium) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = ink), shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f), singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.ink, unfocusedBorderColor = colors.border))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$OutlinedTextField(value = noteDraft, onValueChange = { noteDraft = it }, placeholder = { Text(stringResource(R.string.home_note_placeholder), color = colors.inkSecondary, style = MaterialTheme.typography.labelMedium) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = ink), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth(), singleLine = false, minLines = 3, maxLines = 6, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.ink, unfocusedBorderColor = colors.border))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Row</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text("${stringResource(R.string.home_expense)} · $monthName", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text("${stringResource(R.string.home_income)} · $monthName", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text("+ ${formatMoney(context, monthIncome)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.income)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text("- ${formatMoney(context, monthExpense)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.expense)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(display, style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, color = ink, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), textAlign = TextAlign.End, maxLines = 1)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(history, style = MaterialTheme.typography.bodyLarge, color = colors.inkSecondary, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp), textAlign = TextAlign.End, maxLines = 1)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(label, fontWeight = FontWeight.Bold, color = if (isSelected) onSelAccent else colors.inkSecondary, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (accent) colors.brand else colors.inkSecondary, maxLines = 1)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(st, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = chipText, maxLines = 1)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(stringResource(R.string.home_category), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(stringResource(R.string.home_save_btn), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(stringResource(R.string.home_saved), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(stringResource(R.string.home_source), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(stringResource(R.string.home_store_new), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(stringResource(R.string.home_store_optional), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(stringResource(R.string.home_subcategory), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(stringResource(R.string.home_transfer_sub), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Text(tag.name, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = chipText)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$TextButton(onClick = { showMutasiDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) }</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Toast.makeText(context, context.getString(R.string.msg_insufficient_balance), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Toast.makeText(context, context.getString(R.string.msg_saved, formatMoney(context, amt), selectedCat!!.name), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:HomeScreen.kt$Toast.makeText(context, context.getString(if (isCard) R.string.msg_card_limit_exceeded else R.string.msg_insufficient_balance), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:HomeScreen.kt$accumulator = performCalculation(accumulator, currentValue, currentOperator)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$dismissButton = { TextButton(onClick = { showNoteDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:HomeScreen.kt$dismissButton = { TextButton(onClick = { storeToDelete = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:HomeScreen.kt$fun</ID>
+    <ID>MaxLineLength:HomeScreen.kt$if (cardAcc.dueDay in 1..31) " • " + stringResource(R.string.home_card_due, cardAcc.dueDay) else ""</ID>
+    <ID>MaxLineLength:HomeScreen.kt$modifier = modifier.background(colors.surface, RoundedCornerShape(14.dp)).clip(RoundedCornerShape(14.dp)).clickable { onClick() }.padding(vertical = 12.dp)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$mutasiFromId = biasaAccs.firstOrNull { it.id == viewModel.selectedAccountId }?.id ?: biasaAccs.firstOrNull()?.id</ID>
+    <ID>MaxLineLength:HomeScreen.kt$stringResource(R.string.home_card_info, formatMoneyShort(context, cardAcc.creditLimit), formatMoneyShort(context, (-cardAcc.balance).coerceAtLeast(0)))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$title = { Text(stringResource(R.string.home_store_delete_title), color = ink, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:HomeScreen.kt$val buttons = listOf(listOf("7", "8", "9", "/"), listOf("4", "5", "6", "*"), listOf("1", "2", "3", "-"), listOf("C", "0", "=", "+"))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$val isToday = todayCal.get(Calendar.YEAR) == selCal.get(Calendar.YEAR) &amp;&amp; todayCal.get(Calendar.DAY_OF_YEAR) == selCal.get(Calendar.DAY_OF_YEAR)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$val suggestions = allStores.filter { it.contains(querySt, ignoreCase = true) &amp;&amp; !it.equals(querySt, ignoreCase = true) }.take(5)</ID>
+    <ID>MaxLineLength:HomeScreen.kt$var selectedCat by remember(typeSelection) { mutableStateOf(if (filteredCats.isNotEmpty()) filteredCats[0] else null) }</ID>
+    <ID>MaxLineLength:HomeScreen.kt$var selectedTag by remember(selectedCat) { mutableStateOf(if (selectedCat?.tags?.isNotEmpty() == true) selectedCat!!.tags[0] else null) }</ID>
+    <ID>MaxLineLength:HomeScreen.kt$viewModel.addTransaction(Transaction(date = System.currentTimeMillis(), categoryName = "Transfer Saldo", tagName = "Mutasi", note = "Mutasi: ${fromAcc.name} -&gt; ${toAcc.name}", amount = amt, source = fromAcc.name, accountId = fromAcc.id, type = "Mutasi"))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$viewModel.addTransaction(Transaction(date = selectedDate, categoryName = selectedCat!!.name, tagName = tagName, note = note, amount = amt, source = acc.name, accountId = acc.id, type = "Pemasukan", store = selectedStore))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$viewModel.addTransaction(Transaction(id = txId, date = selectedDate, categoryName = selectedCat!!.name, tagName = tagName, note = note, amount = amt, source = acc.name, accountId = acc.id, type = "Pengeluaran", store = selectedStore))</ID>
+    <ID>MaxLineLength:HomeScreen.kt$}</ID>
+    <ID>MaxLineLength:LockScreen.kt$Box</ID>
+    <ID>MaxLineLength:LockScreen.kt$Box(modifier = Modifier.size(14.dp).background(if (i &lt; input.length) colors.brand else colors.border, CircleShape))</ID>
+    <ID>MaxLineLength:LockScreen.kt$Column</ID>
+    <ID>MaxLineLength:LockScreen.kt$Icon(PhosphorIcons.Check, contentDescription = null, tint = if (confirmEnabled) colors.selectedFg else colors.inkSecondary)</ID>
+    <ID>MaxLineLength:LockScreen.kt$Icon(PhosphorIcons.Fingerprint, contentDescription = null, tint = colors.brand, modifier = Modifier.size(40.dp))</ID>
+    <ID>MaxLineLength:LockScreen.kt$Text(d, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:LockScreen.kt$Text(if (step == 0) stringResource(R.string.set_lock_new_pin) else stringResource(R.string.set_lock_repeat_pin), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)</ID>
+    <ID>MaxLineLength:LockScreen.kt$Text(stringResource(R.string.set_auth_hint), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)</ID>
+    <ID>MaxLineLength:LockScreen.kt$Text(stringResource(R.string.set_lock_enter_pin), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:LockScreen.kt$Text(stringResource(R.string.set_lock_unlock), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = textColor)</ID>
+    <ID>MaxLineLength:LockScreen.kt$TextButton(onClick = { tryBio() }) { Text(stringResource(R.string.set_lock_biometric), color = colors.brand, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:LockScreen.kt$dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:LockScreen.kt$fun</ID>
+    <ID>MaxLineLength:MainViewModel.kt$BackupData$data</ID>
+    <ID>MaxLineLength:MainViewModel.kt$BackupSettings$data</ID>
+    <ID>MaxLineLength:MainViewModel.kt$CategoryConfig(name = "Bills &amp; Utilities", type = "Pengeluaran", iconKey = "receipt", tags = listOf(Tag(name = "Electricity", sortOrder = 0), Tag(name = "Internet", sortOrder = 1), Tag(name = "Water", sortOrder = 2), Tag(name = "Phone", sortOrder = 3)), sortOrder = 0)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$CategoryConfig(name = "Entertainment", type = "Pengeluaran", iconKey = "movie", tags = listOf(Tag(name = "Movies", sortOrder = 0), Tag(name = "Games", sortOrder = 1), Tag(name = "Hobbies", sortOrder = 2)), sortOrder = 5)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$CategoryConfig(name = "Food &amp; Drink", type = "Pengeluaran", iconKey = "restaurant", tags = listOf(Tag(name = "Groceries", sortOrder = 0), Tag(name = "Dining Out", sortOrder = 1), Tag(name = "Coffee", sortOrder = 2)), sortOrder = 1)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$CategoryConfig(name = "Health", type = "Pengeluaran", iconKey = "medical_services", tags = listOf(Tag(name = "Pharmacy", sortOrder = 0), Tag(name = "Doctor", sortOrder = 1), Tag(name = "Fitness", sortOrder = 2)), sortOrder = 4)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$CategoryConfig(name = "Income", type = "Pemasukan", iconKey = "attach_money", tags = listOf(Tag(name = "Salary", sortOrder = 0), Tag(name = "Bonus", sortOrder = 1), Tag(name = "Other", sortOrder = 2)), sortOrder = 7)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$CategoryConfig(name = "Others", type = "Pengeluaran", iconKey = "label", tags = listOf(Tag(name = "Gifts", sortOrder = 0), Tag(name = "Donation", sortOrder = 1)), sortOrder = 6)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$CategoryConfig(name = "Shopping", type = "Pengeluaran", iconKey = "shopping_bag", tags = listOf(Tag(name = "Clothes", sortOrder = 0), Tag(name = "Electronics", sortOrder = 1), Tag(name = "Household", sortOrder = 2)), sortOrder = 3)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$CategoryConfig(name = "Transport", type = "Pengeluaran", iconKey = "directions_car", tags = listOf(Tag(name = "Fuel", sortOrder = 0), Tag(name = "Parking", sortOrder = 1), Tag(name = "Public Transport", sortOrder = 2)), sortOrder = 2)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$dao.getAllCardInstallmentsOnce().filter { it.purchaseTxId == tx.id }.forEach { dao.deleteCardInstallment(it) }</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$dao.insertTransaction(Transaction(date = System.currentTimeMillis(), categoryName = "Lain-lain", tagName = "Penyesuaian Saldo", note = note, amount = kotlin.math.abs(diff), source = acc.name, accountId = id, type = type))</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$dao.insertTransaction(oldTx.copy(amount = newAmt, source = newSrc, accountId = newAccId, note = newNote, date = newDate))</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$dao.replaceAllData(finalTxs, dedupedCats.values.toList(), savs, dbs, finalAccs, seenStores.values.toList(), data.debtPayments ?: emptyList(), data.savingDeposits ?: emptyList(), finalInsts)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$fun</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$if (!catPrefs.getBoolean("cats_seeded", false)) catPrefs.edit().putBoolean("cats_seeded", true).apply()</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$if (acc.kind in creditKinds &amp;&amp; oldTx.type == "Pengeluaran" &amp;&amp; acc.balance + (deltas[checkId] ?: 0L) &lt; -acc.creditLimit) return false</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$return gson.toJson(BackupData(atmBal, cashBal, txs, categoryList.toList(), savings.toList(), debts.toList(), accs, dao.getAllStores(), pays, deps, inst, settings))</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$suspend fun getAllTransactionsOnce(): List&lt;Transaction&gt;</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$val dName = if (tx.source.startsWith("Paylater: ")) tx.source.removePrefix("Paylater: ") else tx.note.substringAfter(": ").trim()</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$val due = CardInstallmentMath.payoffInterest(p.monthlyInterest, p.monthsTotal, p.monthsPaid, waived = !isPaylater)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$val interestDue = CardInstallmentMath.payoffInterest(fresh.monthlyInterest, fresh.monthsTotal, fresh.monthsPaid, waived = !isPaylater)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$val interestTotal = openPlans.sumOf { p -&gt; CardInstallmentMath.payoffInterest(p.monthlyInterest, p.monthsTotal, p.monthsPaid, waived = !isPaylater) }</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$val openPlans = dao.getAllCardInstallmentsOnce().filter { it.accountId == cardNow.id &amp;&amp; it.monthsPaid &lt; it.monthsTotal }</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$val remainingPrincipal = CardInstallmentMath.remainingPrincipal(fresh.principal, fresh.monthsTotal, fresh.monthsPaid)</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$viewModelScope.launch(Dispatchers.IO) { dao.insertDebtPayment(DebtPayment(debtId = debtId, amount = amount, date = date)) }</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$viewModelScope.launch(Dispatchers.IO) { dao.insertSavingDeposit(SavingDeposit(savingId = savingId, amount = amount, date = date)) }</ID>
+    <ID>MaxLineLength:MainViewModel.kt$MainViewModel$}</ID>
+    <ID>MaxLineLength:PdfExport.kt$PdfReport$canvas.drawRect(x0, y, x0 + totalW, y + rh, Paint().apply { color = if (ri % 2 == 1) ROW_ALT else Color.WHITE })</ID>
+    <ID>MaxLineLength:PdfExport.kt$PdfReport$canvas.drawText(ellipsize(cell, cp, widths[ci] - 16f), if (right) cx + widths[ci] - 8f else cx + 8f, y + 15f, cp)</ID>
+    <ID>MaxLineLength:PdfExport.kt$PdfReport$canvas.drawText(ellipsize(sub, sp, widths[ci] - 16f), if (right) cx + widths[ci] - 8f else cx + 8f, y + 27f, sp)</ID>
+    <ID>MaxLineLength:PdfExport.kt$PdfReport$fun ellipsize(text: String, paint: Paint, maxW: Float): String</ID>
+    <ID>MaxLineLength:PdfExport.kt$PdfReport$listOf(label, formatMoney(context, masuk), formatMoney(context, keluar), formatMoney(context, masuk - keluar))</ID>
+    <ID>MaxLineLength:PdfExport.kt$PdfReport$table(listOf("Month", "Income", "Expense", "Balance"), listOf(160f, 121f, 121f, 121f), rows, amountCol = 3, amountColors = colors)</ID>
+    <ID>MaxLineLength:PdfExport.kt$PdfReport$table(listOf("Name", "Type", "Total", "Remaining"), listOf(200f, 93f, 115f, 115f), rows, amountCol = 3, amountColors = colors)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$"Hanya Pemasukan" -&gt; colors.income</ID>
+    <ID>MaxLineLength:ReportScreen.kt$"Hari" -&gt; 24</ID>
+    <ID>MaxLineLength:ReportScreen.kt$"Hari" -&gt; stringResource(R.string.chart_avg_hour)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$"Minggu" -&gt; listOf("Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min")[maxDay.first - 1]</ID>
+    <ID>MaxLineLength:ReportScreen.kt$"Pemasukan" -&gt; colors.income</ID>
+    <ID>MaxLineLength:ReportScreen.kt$"Tahun" -&gt; Calendar.getInstance().apply { timeInMillis = tx.date }.get(Calendar.MONTH)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$// dengan urutan sumber - toko - catatan (yang esensial di depan, catatan kena potong terakhir)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Box</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Box(modifier = Modifier.fillMaxWidth().height(280.dp), contentAlignment = Alignment.Center) { PieChartPolyline(dataList = groupedDataList, total = totalVal, selectedIndex = selectedSlice) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Text(stringResource(R.string.rep_no_data), color = colors.inkSecondary) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Text(stringResource(R.string.rep_no_tx), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Text(stringResource(R.string.rep_no_tx), color = colors.inkSecondary, style = MaterialTheme.typography.bodySmall) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Box(modifier = Modifier.size(10.dp).background(selAccent, CircleShape).align(Alignment.TopEnd).offset(x = (-8).dp, y = 8.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$BudgetCard(monthLabel = activePlan.label(), spent = spentInPlan, budget = activePlan.amount, remainingDays = remainingDays, onSetBudget = { showBudgetDialog = true }, context = context)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$BudgetCard(monthLabel = periodLabel, spent = 0L, budget = 0L, remainingDays = 0, onSetBudget = { showBudgetDialog = true }, context = context)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Canvas(modifier = Modifier.width(26.dp).height(4.dp)) { drawLine(lineColor, Offset(0f, 2f), Offset(size.width, 2f), 5f, StrokeCap.Round) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Canvas(modifier = Modifier.width(26.dp).height(4.dp)) { drawLine(selAccent, Offset(0f, 2f), Offset(size.width, 2f), 4f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 7f), 0f)) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Card</ID>
+    <ID>MaxLineLength:ReportScreen.kt$ChartLegend(groupedDataList = groupedDataList, totalVal = totalVal, selectedSlice = selectedSlice, onSelect = { selectedSlice = it }, context = context)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Column</ID>
+    <ID>MaxLineLength:ReportScreen.kt$DatePickerDialog(context, { _, y, m, d -&gt; anchorDate = Calendar.getInstance().apply { set(y, m, d) } }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Dialog</ID>
+    <ID>MaxLineLength:ReportScreen.kt$FilterChip(selected = chartType == v, onClick = { chartType = v }, label = { Text(label, style = MaterialTheme.typography.labelMedium) }, colors = FilterChipDefaults.filterChipColors(selectedContainerColor = selAccent.copy(alpha = 0.15f), selectedLabelColor = selAccent, containerColor = surfaceColor, labelColor = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.padding(horizontal = 4.dp), border = BorderStroke(0.dp, Color.Transparent))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$FilterChip(selected = durationMonths == d, onClick = { durationMonths = d }, label = { Text("$d ${stringResource(R.string.budget_mo)}", style = MaterialTheme.typography.labelMedium) }, modifier = Modifier.weight(1f), colors = FilterChipDefaults.filterChipColors(selectedContainerColor = selAccent.copy(alpha = 0.15f), selectedLabelColor = selAccent, containerColor = surfaceColor, labelColor = textColor), shape = RoundedCornerShape(12.dp), border = BorderStroke(0.dp, Color.Transparent))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$FlowRow</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Icon(PhosphorIcons.CalendarMonth, contentDescription = stringResource(R.string.rep_pick_date), tint = colors.inkSecondary, modifier = Modifier.size(16.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Icon(PhosphorIcons.Clear, contentDescription = null, tint = onSelAccent, modifier = Modifier.size(14.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Icon(PhosphorIcons.Clear, contentDescription = stringResource(R.string.rep_clear), tint = colors.inkSecondary, modifier = Modifier.size(18.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Icon(PhosphorIcons.DeleteOutline, contentDescription = null, tint = colors.expense, modifier = Modifier.size(19.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Icon(PhosphorIcons.Edit, contentDescription = null, tint = selAccent, modifier = Modifier.size(19.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Icon(PhosphorIcons.FilterList, contentDescription = stringResource(R.string.rep_filter_title), tint = if (selectedTagFilter != null) selAccent else colors.inkSecondary, modifier = Modifier.size(22.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Icon(if (showAccountBreakdown) PhosphorIcons.ExpandLess else PhosphorIcons.ExpandMore, contentDescription = null, tint = selAccent, modifier = Modifier.size(18.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Icon(if (showChart) PhosphorIcons.List else PhosphorIcons.PieChart, contentDescription = null, tint = selAccent, modifier = Modifier.size(24.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$IconButton</ID>
+    <ID>MaxLineLength:ReportScreen.kt$IconButton(onClick = { showAllTxDialog = false }) { Icon(PhosphorIcons.Close, contentDescription = null, tint = textColor) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$LineChartTrend(daily = dailyTotals, lineColor = lineColor, context = context, budget = lineBudget, xLabels = xLabels, paceTotalDays = activePlan?.totalDays() ?: 0, paceDayOffset = paceDayOffset, actualOffset = actualOffset)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$LinearProgressIndicator(progress = { pct.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().height(10.dp), color = if (pct &gt; 0.9f) colors.expense else selAccent, trackColor = chipUnselBg, strokeCap = StrokeCap.Round)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$OutlinedTextField(value = budgetInput, onValueChange = { budgetInput = formatAmountField(context, it) }, label = { Text(stringResource(R.string.budget_hint), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$OutlinedTextField(value = eAmt, onValueChange = { eAmt = formatAmountField(context, it) }, label = { Text(stringResource(R.string.rep_nominal), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$OutlinedTextField(value = eNote, onValueChange = { eNote = it }, label = { Text(stringResource(R.string.home_note_hint), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$RadioButton(selected = chartViewType == t, onClick = { chartViewType = t }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$RadioButton(selected = eSrc == acc.name, onClick = { eSrc = acc.name }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Row</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { listOf(catLabel, subcatLabel).forEach { t -&gt; FilterChip(selected = chartGroupBy == t, onClick = { chartGroupBy = t }, label = { Text(t, style = MaterialTheme.typography.labelMedium) }, colors = FilterChipDefaults.filterChipColors(selectedContainerColor = selAccent.copy(alpha = 0.1f), selectedLabelColor = selAccent, containerColor = surfaceColor, labelColor = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.padding(horizontal = 4.dp), border = BorderStroke(0.dp, Color.Transparent)) } }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(" aktual", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(" pace budget", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text("$durationMonths", fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleLarge, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text("${formatMoney(context, amt)} (${(amt.toFloat() / totalVal * 100).toInt()}%)", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text("${formatMoneyShort(context, spent)} / ${formatMoneyShort(context, budget)}", fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleMedium, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text("Total", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(acc.name, style = MaterialTheme.typography.bodyMedium, color = textColor, fontWeight = FontWeight.Medium)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(avgLabel, style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(f, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (sel) onSelAccent else colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatDateShort(tx.date), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatMoney(context, acc.balance), style = MaterialTheme.typography.bodyMedium, color = textColor, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatMoney(context, tx.amount), modifier = Modifier.weight(1.5f), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Black, color = color, textAlign = TextAlign.End, maxLines = 1)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatMoney(context, tx.amount), modifier = Modifier.weight(1.5f), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Black, color = sliceColor, textAlign = TextAlign.End, maxLines = 1)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatMoney(context, tx.amount), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Black, color = color, maxLines = 1)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatMoneyShort(context, avg), fontWeight = FontWeight.Black, style = MaterialTheme.typography.bodyMedium, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatMoneyShort(context, totalPemasukan), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, color = colors.income)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatMoneyShort(context, totalPengeluaran), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, color = colors.expense)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatMoneyShort(context, totalVal), fontWeight = FontWeight.Black, style = MaterialTheme.typography.bodyMedium, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(formatMoneyShort(context, viewModel.totalBalance), fontWeight = FontWeight.Black, style = MaterialTheme.typography.titleLarge, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (sel) surfaceColor else colors.inkSecondary, maxLines = 1)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(peakLabel, fontWeight = FontWeight.Black, style = MaterialTheme.typography.bodyMedium, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(periodLabel, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyLarge, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(periodLabel, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, modifier = Modifier.padding(bottom = 12.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(selectedTagFilter!!, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = onSelAccent)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.budget_duration), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.budget_empty_desc), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.budget_months_caps), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, letterSpacing = 1.sp)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.budget_starts, periodLabel), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.budget_title, monthLabel), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.chart_peak), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_account_label), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_all_tx_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_balance), style = MaterialTheme.typography.labelMedium, color = colors.inkSecondary, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_category), modifier = Modifier.weight(2f), color = colors.inkSecondary, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_date), modifier = Modifier.weight(1f), color = colors.inkSecondary, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_delete), style = MaterialTheme.typography.bodyLarge, color = colors.expense, fontWeight = FontWeight.Medium)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_delete_cannot_undo), color = colors.inkSecondary, style = MaterialTheme.typography.bodySmall, lineHeight = 17.sp)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_edit), style = MaterialTheme.typography.bodyLarge, color = textColor, fontWeight = FontWeight.Medium)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_expense), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, fontWeight = FontWeight.Medium)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_filter_hint), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_income), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, fontWeight = FontWeight.Medium)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_no_data), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_nominal), modifier = Modifier.weight(1.5f), color = colors.inkSecondary, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.End)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_options), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium, color = colors.inkSecondary, letterSpacing = 1.sp)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_special_tx), style = MaterialTheme.typography.labelSmall, color = colors.expense, lineHeight = 14.sp)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(stringResource(R.string.rep_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(subLine, style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(summary, style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, lineHeight = 15.sp)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(tx.categoryName, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyLarge, color = textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(tx.categoryName, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, color = textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(tx.tagName, style = MaterialTheme.typography.bodyMedium, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Text(tx.tagName, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$TextButton(onClick = onSetBudget) { Text(stringResource(R.string.budget_set), color = selAccent, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$TextButton(onClick = { showAllTxDialog = true }) { Text(stringResource(R.string.rep_view_all), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = selAccent) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$Triple(st.timeInMillis, en.timeInMillis, SimpleDateFormat("d MMM", id).format(st.time) + " \u2013 " + SimpleDateFormat("d MMM yyyy", id).format(en.time))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$chartDataTx.filter { (if (chartGroupBy == catLabel) it.categoryName else it.tagName.ifBlank { noSubLabel }) == key }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$colors = FilterChipDefaults.filterChipColors(selectedContainerColor = selAccent.copy(alpha = 0.1f), selectedLabelColor = selAccent, containerColor = surfaceColor, labelColor = textColor)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent, unfocusedBorderColor = colors.border)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$confirmButton = { TextButton(onClick = { showFilterDialog = false }) { Text(stringResource(R.string.btn_close), color = selAccent, fontWeight = FontWeight.Bold) } }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$dismissButton = { TextButton(onClick = { showBudgetDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$dismissButton = { TextButton(onClick = { txToDelete = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$dismissButton = { TextButton(onClick = { txToEdit = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$drawContext.canvas.nativeCanvas.drawText(xLabels?.getOrNull(d - 1) ?: "$d", x(d - 1), size.height - 14f, grayPaint)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$drawPath(pacePath, selAccent, style = Stroke(width = 4f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f), 0f)))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$else -&gt; "${stringResource(R.string.budget_used)} ${(pct * 100).toInt()}% • ${stringResource(R.string.budget_left)} ${formatMoneyShort(context, budget - spent)} • ±${formatMoneyShort(context, (budget - spent) / remainingDays)}${stringResource(R.string.budget_per_day)} (${stringResource(R.string.budget_days_left, remainingDays)})"</ID>
+    <ID>MaxLineLength:ReportScreen.kt$fun</ID>
+    <ID>MaxLineLength:ReportScreen.kt$if (meta.isNotBlank()) Text(meta, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$if (success) txToEdit = null else Toast.makeText(context, context.getString(R.string.msg_insufficient_balance), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:ReportScreen.kt$item { Text(stringResource(R.string.rep_detail), fontWeight = FontWeight.Bold, color = textColor, modifier = Modifier.padding(bottom = 8.dp)) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$leadingIcon = { Icon(PhosphorIcons.Search, contentDescription = null, tint = colors.inkSecondary, modifier = Modifier.size(18.dp)) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$listOf("Hari" to stringResource(R.string.rep_period_day), "Minggu" to stringResource(R.string.rep_period_week), "Bulan" to stringResource(R.string.rep_period_month), "Tahun" to stringResource(R.string.rep_period_year))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$listOf("Pie" to stringResource(R.string.chart_pie), "Line" to stringResource(R.string.chart_line))</ID>
+    <ID>MaxLineLength:ReportScreen.kt$placeholder = { Text(stringResource(R.string.rep_search), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$shape = RoundedCornerShape(14.dp)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$title = { Text(stringResource(R.string.budget_dialog_title), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$title = { Text(stringResource(R.string.rep_delete_confirm), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$title = { Text(stringResource(R.string.rep_filter_title), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val actualOffset = remember(txWide, activePlan, rangeStart) { if (activePlan != null) txWide.filter { it.type == "Pengeluaran" &amp;&amp; it.date in paceStart until rangeStart }.sumOf { it.amount } else 0L }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val availableFilters = remember(txInPeriod) { (txInPeriod.map { it.categoryName } + txInPeriod.map { it.tagName }).distinct().sorted() }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val filterOptions = listOf(stringResource(R.string.rep_filter_all) to "Semua", stringResource(R.string.rep_filter_income) to "Hanya Pemasukan", stringResource(R.string.rep_filter_expense) to "Hanya Pengeluaran")</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val groupKey = if (chartGroupBy == catLabel) tx.categoryName else tx.tagName.ifBlank { noSubLabel }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val groupedDataList = remember(chartDataTx, chartGroupBy, noSubLabel) { chartDataTx.groupBy { if (chartGroupBy == catLabel) it.categoryName else it.tagName.ifBlank { noSubLabel } }.mapValues { entry -&gt; entry.value.sumOf { it.amount } }.toList().sortedByDescending { it.second } }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val isSpecial = txToEdit!!.categoryName == "Tabungan" || txToEdit!!.categoryName == "Savings" || (txToEdit!!.categoryName == "Lain-lain" &amp;&amp; txToEdit!!.tagName == "Hutang/Piutang") || txToEdit!!.type == "Mutasi" || txToEdit!!.source.startsWith("Paylater: ")</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val lineBudget = if (chartViewType == "Pengeluaran" &amp;&amp; periodType == "Bulan" &amp;&amp; activePlan != null) activePlan.amount else 0L</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val meta = listOf(formatDateShort(tx.date), walletSuffix(tx), tx.store.takeIf { it.isNotBlank() }, tx.note.takeIf { it.isNotBlank() }).filterNotNull().joinToString(" • ")</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val monthAbbr = (0..11).map { SimpleDateFormat("MMM", Locale("id", "ID")).format(Calendar.getInstance().apply { set(Calendar.MONTH, it) }.time) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val paceDayOffset = if (activePlan != null) ((rangeStart - paceStart) / 86400000L).toInt().coerceAtLeast(0) else 0</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val paceVals: List&lt;Long&gt; = if (hasBudget) daily.mapIndexed { i, _ -&gt; budget * (paceDayOffset + i + 1) / paceDays } else emptyList()</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val searchOk = q.isBlank() || tx.note.lowercase().contains(q) || tx.categoryName.lowercase().contains(q) || tx.tagName.lowercase().contains(q) || tx.source.lowercase().contains(q) || tx.store.lowercase().contains(q)</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val sliceColor = if (groupIndex != -1) PieChartColors[groupIndex % PieChartColors.size] else colors.inkSecondary</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val spentInPlan = remember(txWide, activePlan) { txWide.filter { it.type == "Pengeluaran" &amp;&amp; it.date in pStart..pEnd }.sumOf { it.amount } }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val subLine = listOf(walletSuffix(tx), tx.store.takeIf { it.isNotBlank() }, tx.note.takeIf { it.isNotBlank() }).filterNotNull().joinToString(" • ")</ID>
+    <ID>MaxLineLength:ReportScreen.kt$val tagOk = selectedTagFilter == null || tx.tagName == selectedTagFilter || tx.categoryName == selectedTagFilter</ID>
+    <ID>MaxLineLength:ReportScreen.kt$var budgetInput by remember(budgetKey) { mutableStateOf(TextFieldValue(if ((budgetPlan?.amount ?: 0L) &gt; 0) formatMoneyPlain(context, budgetPlan!!.amount) else "")) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$var eSrc by remember { mutableStateOf(viewModel.accounts.find { it.name == txToEdit!!.source }?.name ?: viewModel.accounts.firstOrNull()?.name.orEmpty()) }</ID>
+    <ID>MaxLineLength:ReportScreen.kt$}</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$AlertDialog</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Box</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Card</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$DatePickerDialog(context, { _, y, m, d -&gt; pDateSav = Calendar.getInstance().apply { set(y, m, d) }.timeInMillis }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$DatePickerDialog(context, { _, y, m, d -&gt; txDate = Calendar.getInstance().apply { set(y, m, d) }.timeInMillis }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Icon(PhosphorIcons.CalendarMonth, contentDescription = null, modifier = Modifier.size(16.dp), tint = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Icon(PhosphorIcons.Savings, null, tint = selAccent, modifier = Modifier.size(22.dp))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$IconButton(onClick = { savToDelete = target }, modifier = Modifier.size(40.dp)) { Icon(PhosphorIcons.DeleteOutline, null, modifier = Modifier.size(18.dp), tint = colors.inkSecondary) }</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$IconButton(onClick = { savToEditWarn = target }, modifier = Modifier.size(40.dp)) { Icon(PhosphorIcons.Edit, null, modifier = Modifier.size(18.dp), tint = colors.inkSecondary) }</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$LinearProgressIndicator(progress = { progress.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().height(8.dp), color = if (pct &gt;= 100) colors.success else selAccent, trackColor = trackBg, strokeCap = StrokeCap.Round)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$OutlinedTextField(value = inputAmount, onValueChange = { inputAmount = formatAmountField(context, it) }, label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$OutlinedTextField(value = pName, onValueChange = { pName = it }, label = { Text(stringResource(R.string.sav_name), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$OutlinedTextField(value = pTarget, onValueChange = { pTarget = formatAmountField(context, it) }, label = { Text(stringResource(R.string.sav_target), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$RadioButton(selected = moveAccId == acc.id, onClick = { moveAccountId = acc.id }, colors = RadioButtonDefaults.colors(selectedColor = selAccent))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Row</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Scaffold</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Text("$pct%", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Black, color = if (pct &gt;= 100) colors.success else textColor)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Text("${acc.name} • ${formatMoneyShort(context, acc.balance)}", color = textColor, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Text("${formatMoneyShort(context, target.currentAmount)} / ${formatMoneyShort(context, target.targetAmount)}", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Text(stringResource(R.string.pick_date), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Text(stringResource(R.string.sav_active, viewModel.savings.size), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Text(stringResource(R.string.sav_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = textColor)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Text(stringResource(R.string.sav_use_account), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Text(target.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = textColor)</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$Toast.makeText(context, context.getString(R.string.msg_insufficient_balance), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$dismissButton = { TextButton(onClick = { savToDelete = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$dismissButton = { TextButton(onClick = { savToEditWarn = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$if (current != null) viewModel.addSaving(current.copy(name = pName, targetAmount = targetL, date = pDateSav))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$text = { Text(stringResource(R.string.sav_delete_warning), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium) }</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$text = { Text(stringResource(R.string.sav_edit_warning), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium) }</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$title = { Text(stringResource(R.string.sav_delete_title), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$val accId = biasaAccs.firstOrNull { it.id == (moveAccountId ?: viewModel.selectedAccountId) }?.id ?: biasaAccs.firstOrNull()?.id.orEmpty()</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$val moveAccId = biasaAccs.firstOrNull { it.id == (moveAccountId ?: viewModel.selectedAccountId) }?.id ?: biasaAccs.firstOrNull()?.id</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$val pct = if (target.targetAmount &gt; 0) (target.currentAmount * 100 / target.targetAmount).toInt() else 0</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$val progress = if (target.targetAmount &gt; 0) target.currentAmount.toFloat() / target.targetAmount else 0f</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$var pDateSav by remember { mutableStateOf(editProfileData?.date?.takeIf { it &gt; 0 } ?: System.currentTimeMillis()) }</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$var pTarget by remember { mutableStateOf(TextFieldValue(if (editProfileData != null) formatMoneyPlain(context, editProfileData!!.targetAmount) else "")) }</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$viewModel.addSaving(SavingTarget(name = pName, targetAmount = targetL, currentAmount = 0L, date = pDateSav))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$viewModel.addTransaction(Transaction(date = txDate, categoryName = "Savings", tagName = activeTarget!!.name, note = "Isi Manual", amount = amt, source = acc.name, accountId = acc.id, type = "Pengeluaran"))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$viewModel.addTransaction(Transaction(date = txDate, categoryName = "Savings", tagName = activeTarget!!.name, note = "Tarik Manual", amount = amt, source = acc.name, accountId = acc.id, type = "Pemasukan"))</ID>
+    <ID>MaxLineLength:SavingsScreen.kt$}</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$!viewModel.addAccount(clean, accKind, limit, dueDay) -&gt; Toast.makeText(context, context.getString(R.string.set_acc_name_exists), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$!viewModel.renameAccount(target, clean) -&gt; Toast.makeText(context, context.getString(R.string.set_acc_name_exists), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$"id" -&gt; stringResource(R.string.set_language_id)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$"pin" -&gt; stringResource(R.string.set_lock_pin)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$.</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Box</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Button</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Button(onClick = { gateSensitive { showResetConfirm = true } }, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(12.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)) { Text(stringResource(R.string.set_force_update), fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Card</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$EditCategoryDialog(category = CategoryConfig(name = "", type = newType, tags = listOf()), isNew = true, onDismiss = { showAddCatDialog = false }, onUpdate = { newCat -&gt; viewModel.addCategory(newCat) })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$EditCategoryDialog(category = showEditCatDialog!!, isNew = false, onDismiss = { showEditCatDialog = null }, onUpdate = { updated -&gt; viewModel.addCategory(updated) })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Icon(PhosphorIcons.AccountBalanceWallet, null, tint = colors.brand, modifier = Modifier.size(22.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Icon(PhosphorIcons.ChevronRight, contentDescription = null, tint = colors.inkSecondary, modifier = Modifier.size(20.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Icon(PhosphorIcons.DeleteForever, contentDescription = null, tint = colors.expense, modifier = Modifier.size(18.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Icon(PhosphorIcons.Store, null, tint = colors.inkSecondary, modifier = Modifier.size(20.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Icon(icon, contentDescription = key ?: "auto", tint = if (sel) colors.brand else colors.inkSecondary, modifier = Modifier.size(22.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Icon(iconForCategoryConfig(CategoryConfig(name = name.ifBlank { "-" }, type = "", tags = listOf(), iconKey = selectedIconKey)), contentDescription = null, tint = colors.brand, modifier = Modifier.size(28.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Icon(if (showIconPicker) PhosphorIcons.ExpandLess else PhosphorIcons.ExpandMore, contentDescription = null, tint = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$IconButton(onClick = { accToDelete = acc }) { Icon(PhosphorIcons.DeleteOutline, null, tint = colors.expense, modifier = Modifier.size(20.dp)) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$IconButton(onClick = { gateSensitive { catToDelete = cat } }) { Icon(PhosphorIcons.Delete, null, tint = colors.expense) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$IconButton(onClick = { gateSensitive { showEditCatDialog = cat } }) { Icon(PhosphorIcons.Edit, null, tint = colors.inkSecondary) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$IconButton(onClick = { storeToDeleteSt = sc.store }) { Icon(PhosphorIcons.DeleteOutline, null, tint = colors.expense, modifier = Modifier.size(20.dp)) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$IconButton(onClick = { tags.remove(tag) }) { Icon(PhosphorIcons.Close, null, tint = colors.expense) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$LazyColumn</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$MainViewModel.DeleteAccountResult.HAS_BALANCE -&gt; Toast.makeText(context, context.getString(R.string.set_acc_has_balance, formatMoney(context, target.balance)), Toast.LENGTH_LONG).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$MainViewModel.DeleteAccountResult.HAS_TRANSACTIONS -&gt; Toast.makeText(context, context.getString(R.string.set_acc_has_tx), Toast.LENGTH_LONG).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$MainViewModel.DeleteAccountResult.SUCCESS -&gt; Toast.makeText(context, context.getString(R.string.set_acc_deleted), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$OutlinedTextField(value = accDueInput, onValueChange = { v -&gt; accDueInput = v.filter { it.isDigit() }.take(2) }, label = { Text(stringResource(R.string.set_acc_due_day), color = colors.inkSecondary) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor), shape = RoundedCornerShape(12.dp), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$OutlinedTextField(value = accLimitInput, onValueChange = { accLimitInput = formatAmountField(context, it) }, label = { Text(stringResource(R.string.set_acc_limit), color = colors.inkSecondary) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor), shape = RoundedCornerShape(12.dp), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$OutlinedTextField(value = accNameInput, onValueChange = { accNameInput = it }, label = { Text(stringResource(R.string.set_account_name), color = colors.inkSecondary) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor), shape = RoundedCornerShape(12.dp), singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$OutlinedTextField(value = editBalances[acc.id] ?: TextFieldValue(""), onValueChange = { editBalances = editBalances + (acc.id to formatAmountField(context, it)) }, label = { Text(acc.name, color = colors.inkSecondary) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.set_category_name), color = colors.inkSecondary) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor), shape = RoundedCornerShape(12.dp), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$OutlinedTextField(value = newTag, onValueChange = { newTag = it }, label = { Text(stringResource(R.string.set_new_tag), color = colors.inkSecondary) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.weight(1f), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$OutlinedTextField(value = resetInput, onValueChange = { resetInput = it }, label = { Text(stringResource(R.string.reset_type_hint), color = colors.inkSecondary) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor), shape = RoundedCornerShape(12.dp), singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.expense))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$RadioButton(selected = !expAll, onClick = { expAll = false }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$RadioButton(selected = !expPdf, onClick = { expPdf = false }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$RadioButton(selected = accKind == "BIASA", onClick = { accKind = "BIASA" }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$RadioButton(selected = accKind == "KARTU_KREDIT", onClick = { accKind = "KARTU_KREDIT" }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$RadioButton(selected = accKind == "PAYLATER", onClick = { accKind = "PAYLATER" }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$RadioButton(selected = expAll, onClick = { expAll = true }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$RadioButton(selected = expPdf, onClick = { expPdf = true }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Row</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$SettingNavRow(icon = PhosphorIcons.AttachMoney, title = stringResource(R.string.set_currency), subtitle = "${cur.symbol} \u2022 ${cur.name} (${cur.code})", onClick = { showCurrencyDialog = true })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$SettingNavRow(icon = PhosphorIcons.Backup, title = stringResource(R.string.set_backup), subtitle = stringResource(R.string.set_encrypted_info), onClick = { showBackupPwDialog = true })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$SettingNavRow(icon = PhosphorIcons.Description, title = stringResource(R.string.set_export_data), subtitle = ".xlsx / .pdf", onClick = { showExportDialog = true })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$SettingNavRow(icon = PhosphorIcons.Language, title = stringResource(R.string.set_language), subtitle = langLabel, onClick = { showLangDialog = true })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$SettingNavRow(icon = PhosphorIcons.Lock, title = stringResource(R.string.set_lock), subtitle = lockLabel, onClick = { showLockDialog = true })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$SettingNavRow(icon = PhosphorIcons.Restore, title = stringResource(R.string.set_restore), subtitle = stringResource(R.string.set_restore_info), onClick = { gateSensitive { safeLaunch { restoreLauncher.launch(arrayOf("*/*")) } } })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$SettingRow</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(Calendar.getInstance().apply { set(expYear, expMonth, 1) }.time)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text(stringResource(R.string.home_expense), color = if (selectedTab == 0 &amp;&amp; isDark) colors.brand else textColor, fontWeight = if (selectedTab == 0) FontWeight.Bold else FontWeight.Normal) })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text(stringResource(R.string.home_income), color = if (selectedTab == 1 &amp;&amp; isDark) colors.brand else textColor, fontWeight = if (selectedTab == 1) FontWeight.Bold else FontWeight.Normal) })</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$TabRow</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text("${c.name} (${c.code})", color = textColor, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(acc.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium, color = textColor, maxLines = 1)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(c.symbol, color = colors.brand, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Black, modifier = Modifier.width(44.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(cat.name, color = textColor, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f).padding(start = 4.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(context.getString(R.string.set_store_count, sc.count), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(formatMoney(context, acc.balance), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = if (sel) colors.selectedFg else colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(monthName, color = textColor, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(sc.store, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium, color = textColor, modifier = Modifier.weight(1f), maxLines = 1)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.export_format_excel), color = textColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.export_format_pdf), color = textColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.reset_backup_reminder), color = colors.inkSecondary, style = MaterialTheme.typography.bodySmall, fontStyle = FontStyle.Italic)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.reset_list), color = textColor, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.reset_warning), color = textColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_acc_card_limit, formatMoneyShort(context, acc.creditLimit)), style = MaterialTheme.typography.bodySmall, color = colors.brand)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_acc_kind), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_acc_kind_card), color = textColor, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_acc_kind_normal), color = textColor, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_acc_kind_paylater), color = textColor, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_acc_paylater_limit, formatMoneyShort(context, acc.creditLimit)), style = MaterialTheme.typography.bodySmall, color = colors.brand)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_add_account), color = colors.brand, fontWeight = FontWeight.Bold)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_no_stores), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(vertical = 12.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_password_enter), style = MaterialTheme.typography.bodyMedium, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_password_hint), style = MaterialTheme.typography.bodyMedium, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_reset_data), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = colors.expense, maxLines = 1)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.set_reset_data_sub), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.xlsx_all), color = textColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(R.string.xlsx_this_month), color = textColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(stringResource(if (expPdf) R.string.pdf_sections_info else R.string.xlsx_sheets_info), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = textColor, maxLines = 1)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Text(title, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Black, color = colors.inkSecondary, letterSpacing = 1.5.sp, modifier = Modifier.padding(start = 4.dp, bottom = 8.dp, top = 4.dp))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$TextButton(onClick = { doExport(false) }) { Text(stringResource(R.string.set_save_to_phone), color = colors.brand, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$TextButton(onClick = { doExport(true) }) { Text(stringResource(R.string.set_share), color = colors.brand, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Toast.makeText(context, context.getString(R.string.msg_restore_failed), Toast.LENGTH_LONG).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Toast.makeText(context, context.getString(R.string.msg_save_failed), Toast.LENGTH_LONG).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Toast.makeText(context, context.getString(R.string.reset_done), Toast.LENGTH_LONG).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Toast.makeText(context, context.getString(R.string.set_acc_saved), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Toast.makeText(context, context.getString(R.string.set_pw_wrong), Toast.LENGTH_LONG).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$accKind != "BIASA" &amp;&amp; accDueInput.isNotEmpty() &amp;&amp; dueDay !in 1..31 -&gt; Toast.makeText(context, context.getString(R.string.set_acc_due_invalid), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$accKind != "BIASA" &amp;&amp; limit &lt;= 0L -&gt; Toast.makeText(context, context.getString(R.string.set_acc_limit_required), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$availableCategoryIcons.map { (key, icon) -&gt; Pair&lt;String?, androidx.compose.ui.graphics.vector.ImageVector&gt;(key, icon) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$clean.isEmpty() -&gt; Toast.makeText(context, context.getString(R.string.set_acc_name_empty), Toast.LENGTH_SHORT).show()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$context.contentResolver.openOutputStream(it)?.use { outputStream -&gt; tempFile.inputStream().use { inputStream -&gt; inputStream.copyTo(outputStream) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { accToDelete = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { accToRename = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { catToDelete = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { if (!resetWorking) showResetDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { showAddAccount = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { showBackupPwDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { showCurrencyDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { showExportDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { showLangDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { showLockDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { showResetConfirm = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { storeToDeleteSt = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$dismissButton = { TextButton(onClick = { storeToRename = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$fun</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$generatePdf(context, txs, viewModel.savings.toList(), viewModel.debts.toList(), m, viewModel.accounts.toList())</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$generateXlsx(context, txs, viewModel.savings.toList(), viewModel.debts.toList(), m, viewModel.accounts.toList())</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$if (i &lt; storeCounts.lastIndex) HorizontalDivider(color = colors.border.copy(alpha = 0.5f))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$if (toShare) shareFile(context, file, mime) else (if (expPdf) savePdfLauncher else saveXlsxLauncher).launch(file.name)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$listOf("none" to stringResource(R.string.set_lock_none), "pin" to stringResource(R.string.set_lock_pin), "biometric" to stringResource(R.string.set_lock_biometric))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$listOf("system" to stringResource(R.string.set_language_system), "en" to stringResource(R.string.set_language_en), "id" to stringResource(R.string.set_language_id))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$listOf("system" to stringResource(R.string.set_theme_system), "light" to stringResource(R.string.set_theme_light), "dark" to stringResource(R.string.set_theme_dark))</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$modifier</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$safeLaunch { backupLauncher.launch("LayzeeFinance_Backup_${System.currentTimeMillis()}.lzenc") }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$text = { OutlinedTextField(value = accRenameInput, onValueChange = { accRenameInput = it }, label = { Text(stringResource(R.string.set_account_name), color = colors.inkSecondary) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor), shape = RoundedCornerShape(12.dp), singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand)) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$text = { OutlinedTextField(value = storeRenameInput, onValueChange = { storeRenameInput = it }, label = { Text(stringResource(R.string.home_store_hint), color = colors.inkSecondary) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor), shape = RoundedCornerShape(12.dp), singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand)) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$text = { Text(context.getString(R.string.set_delete_category_confirm, catToDelete!!.name), color = textColor) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(if (isNew) stringResource(R.string.set_add_category) else stringResource(R.string.set_edit_category), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.reset_title), color = colors.expense, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_currency_pick), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_delete_account_title), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_delete_category), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_language_pick), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_lock_pick), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_open_encrypted), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_password_backup), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_rename_account), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_store_delete_title), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_store_rename), color = textColor, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_warning), color = colors.expense, fontWeight = FontWeight.Bold) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$trailingIcon = { IconButton(onClick = { pwVisible = !pwVisible }) { Icon(if (pwVisible) PhosphorIcons.VisibilityOff else PhosphorIcons.Visibility, contentDescription = null, tint = colors.inkSecondary) } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$val</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$val tempFile = withContext(Dispatchers.IO) { generateCsv(context, txs, viewModel.accounts.toList(), viewModel.savings) }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$val to = (from + (catDragOffsetY / catPitchPx).roundToInt()).coerceIn(0, dragList.size - 1)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$val to = (from + (tagDragOffsetY / tagItemHeightPx).roundToInt()).coerceIn(0, tags.size - 1)</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$visualTransformation = if (pwVisible) VisualTransformation.None else PasswordVisualTransformation()</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(it)?.use { outputStream -&gt; tempFile.inputStream().use { inputStream -&gt; inputStream.copyTo(outputStream) } } }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$withContext(Dispatchers.Main) { Toast.makeText(context, context.getString(R.string.msg_backup_failed), Toast.LENGTH_LONG).show() }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$withContext(Dispatchers.Main) { Toast.makeText(context, context.getString(R.string.set_backup_success), Toast.LENGTH_SHORT).show() }</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$}</ID>
+    <ID>MaxLineLength:ThemeHelper.kt$ThemeHelper$fun getTheme(context: Context): String</ID>
+    <ID>MaxLineLength:Utils.kt$private fun integerFormat(locale: Locale): java.text.NumberFormat</ID>
+    <ID>MaxLineLength:Utils.kt$private fun moneyLocale(context: Context): Locale</ID>
+    <ID>MaxLineLength:Utils.kt$writer.append("${df.format(Date(tx.date))};${csvField(tx.type)};${csvField(tx.categoryName)};${csvField(tx.tagName)};${csvField(tx.note)};${tx.amount};${csvField(tx.source)};${csvField(tx.store)}\n")</ID>
+    <ID>ReturnCount:BudgetHelper.kt$BudgetHelper$fun getBudgetPlan( context: Context, fallbackYearMonth: String? = null ): BudgetPlan?</ID>
+    <ID>ReturnCount:HomeScreen.kt$fun doSave()</ID>
+    <ID>ReturnCount:MainViewModel.kt$MainViewModel$fun editNormalTransaction(oldTx: Transaction, newAmt: Long, newSrc: String, newNote: String, newDate: Long): Boolean</ID>
+    <ID>ReturnCount:MainViewModel.kt$MainViewModel$fun renameAccount(account: Account, newName: String): Boolean</ID>
+    <ID>ReturnCount:MainViewModel.kt$MainViewModel$suspend fun deleteAccount(accountId: String): DeleteAccountResult</ID>
+    <ID>ReturnCount:ReportScreen.kt$private fun walletSuffix(tx: Transaction): String?</ID>
+    <ID>SwallowedException:MainViewModel.kt$MainViewModel$e: Exception</ID>
+    <ID>SwallowedException:SettingsScreen.kt$e: Exception</ID>
+    <ID>ThrowsCount:MainViewModel.kt$MainViewModel$fun restoreFromBackupData(jsonStr: String, onDone: (Boolean) -&gt; Unit)</ID>
+    <ID>TooGenericExceptionCaught:AppLockHelper.kt$AppLockHelper$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MainViewModel.kt$MainViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SettingsScreen.kt$e: Exception</ID>
+    <ID>TooGenericExceptionThrown:MainViewModel.kt$MainViewModel$throw Exception("Data kategori rusak")</ID>
+    <ID>TooGenericExceptionThrown:MainViewModel.kt$MainViewModel$throw Exception("Data transaksi rusak")</ID>
+    <ID>TooGenericExceptionThrown:MainViewModel.kt$MainViewModel$throw Exception("JSON kosong")</ID>
+    <ID>TooGenericExceptionThrown:SettingsScreen.kt$throw Exception("Tidak bisa membaca file")</ID>
+    <ID>TooGenericExceptionThrown:SettingsScreen.kt$throw Exception("Tidak bisa membuka file tujuan")</ID>
+    <ID>TooManyFunctions:AppLockHelper.kt$AppLockHelper</ID>
+    <ID>TooManyFunctions:Database.kt$AppDao</ID>
+    <ID>TooManyFunctions:MainViewModel.kt$MainViewModel : AndroidViewModel</ID>
+    <ID>TooManyFunctions:PdfExport.kt$PdfReport</ID>
+    <ID>TooManyFunctions:Utils.kt$com.layzee.finance.Utils.kt</ID>
+    <ID>UnusedParameter:PdfExport.kt$PdfReport$month: Pair&lt;Int, Int&gt;?</ID>
+    <ID>UnusedParameter:PdfExport.kt$accounts: List&lt;Account&gt; = emptyList()</ID>
+    <ID>UnusedPrivateProperty:ExcelExport.kt$private const val STYLE_DEFAULT = 0</ID>
+    <ID>UnusedPrivateProperty:ExcelExport.kt$private const val STYLE_HEADER = 1</ID>
+    <ID>UnusedPrivateProperty:SettingsScreen.kt$val saveFileLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -&gt; uri?.let { scope.launch { try { // REFACTOR: muat transaksi sekali via DB di IO (tidak lagi dari list global di memori) val txs = viewModel.getAllTransactionsOnce() val tempFile = withContext(Dispatchers.IO) { generateCsv(context, txs, viewModel.accounts.toList(), viewModel.savings) } withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(it)?.use { outputStream -&gt; tempFile.inputStream().use { inputStream -&gt; inputStream.copyTo(outputStream) } } } Toast.makeText(context, context.getString(R.string.set_saved_to_phone), Toast.LENGTH_LONG).show() } catch (e: Exception) { Log.e("SettingsScreen", "Simpan csv gagal", e) Toast.makeText(context, context.getString(R.string.msg_save_failed), Toast.LENGTH_LONG).show() } } } }</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$// Warna selaras aplikasi val INK = Color.rgb(30, 30, 30)</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val BAR_BG = Color.rgb(230, 233, 231)</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val EMERALD = Color.rgb(16, 122, 87)</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val GREEN = Color.rgb(22, 140, 70)</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val HEAD_BG = Color.rgb(27, 42, 38)</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val LINE = Color.rgb(225, 228, 226)</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val M = 36f</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val MUTED = Color.rgb(130, 130, 130)</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val PH = 842</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val PW = 595</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val ROW_ALT = Color.rgb(248, 250, 249)</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val TABLE_HEAD = Color.rgb(238, 243, 241)</ID>
+    <ID>VariableNaming:PdfExport.kt$PdfReport$val TERRA = Color.rgb(200, 90, 60)</ID>
+    <ID>WildcardImport:CategoryIcons.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:Database.kt$import androidx.room.*</ID>
+    <ID>WildcardImport:DebtScreen.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:DebtScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:DebtScreen.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:DebtScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:DebtScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+    <ID>WildcardImport:HomeScreen.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:HomeScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:HomeScreen.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:HomeScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:HomeScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:LockScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:LockScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:LockScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:MainViewModel.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:MainViewModel.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:MainViewModel.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:MainViewModel.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:MainViewModel.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:ReportScreen.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:ReportScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:ReportScreen.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:ReportScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:ReportScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:SavingsScreen.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:SavingsScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SavingsScreen.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:SavingsScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:SavingsScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:SettingsScreen.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:SettingsScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SettingsScreen.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:SettingsScreen.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:SettingsScreen.kt$import androidx.compose.runtime.*</ID>
+    <ID>WildcardImport:Utils.kt$import androidx.compose.foundation.*</ID>
+    <ID>WildcardImport:Utils.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:Utils.kt$import androidx.compose.material.icons.filled.*</ID>
+    <ID>WildcardImport:Utils.kt$import androidx.compose.material3.*</ID>
+    <ID>WildcardImport:Utils.kt$import androidx.compose.runtime.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
