@@ -59,20 +59,20 @@ fun DebtScreen(viewModel: MainViewModel) {
     var debtToDelete by remember { mutableStateOf<Debt?>(null) }
     var debtToEditWarn by remember { mutableStateOf<Debt?>(null) }
     var debtDetail by remember { mutableStateOf<Debt?>(null) }
-    // Kartu kredit (ronde 2): dialog bayar tagihan + bayar cicilan
+    // Kartu kredit: dialog bayar tagihan + bayar cicilan
     var cardBillFor by remember { mutableStateOf<Account?>(null) }
     var cardBillAmount by remember { mutableStateOf(TextFieldValue("")) }
     var cardPlanFor by remember { mutableStateOf<CardInstallment?>(null) }
     var cardPayoffFor by remember { mutableStateOf<CardInstallment?>(null) }
     var cardFromId by remember { mutableStateOf<String?>(null) }
     var cardPayDate by remember { mutableStateOf(System.currentTimeMillis()) }
-    // Buat cicilan dari pembelian kartu (ronde 5: cicilan pindah dari Record ke Debts)
+    // Buat cicilan dari pembelian kartu (cicilan dibuat di page ini, bukan di Record)
     var cardInstFor by remember { mutableStateOf<Account?>(null) }
     var instPurchases by remember { mutableStateOf<List<Transaction>>(emptyList()) }
     var instTxId by remember { mutableStateOf<String?>(null) }
     var instTenorInput by remember { mutableStateOf("12") }
     var instPctInput by remember { mutableStateOf("") }
-    // Detail kartu kredit (ronde 6): ketuk kartu -> lembar info + cicilan + transaksi kartu
+    // Detail kartu kredit: ketuk kartu -> lembar info + cicilan + transaksi kartu
     var cardDetail by remember { mutableStateOf<Account?>(null) }
     var cardDetailTx by remember { mutableStateOf<List<Transaction>>(emptyList()) }
     LaunchedEffect(cardDetail) {
@@ -117,7 +117,7 @@ fun DebtScreen(viewModel: MainViewModel) {
             }
             Spacer(modifier = Modifier.height(12.dp))
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                // Seksi akun kredit (KARTU KREDIT + PAYLATER): hanya di tab Hutang, per jenis bila ada akunnya (ronde 5/7)
+                // Seksi akun kredit (KARTU KREDIT + PAYLATER): hanya di tab Hutang, per jenis bila ada akunnya
                 if (debtTab == 0) {
                     listOf("KARTU_KREDIT" to R.string.debt_card_section, "PAYLATER" to R.string.debt_paylater_section).forEach { (kind, titleRes) ->
                         val groupCards = viewModel.accounts.filter { it.kind == kind }
@@ -271,7 +271,7 @@ fun DebtScreen(viewModel: MainViewModel) {
                 val tType = if (debt.type == "Hutang") "Pengeluaran" else "Pemasukan"
                 val pAccId = payAccountId ?: viewModel.selectedAccountId ?: viewModel.accounts.firstOrNull()?.id.orEmpty()
                 val pAcc = viewModel.accounts.find { it.id == pAccId } ?: return@TextButton
-                // FIX: cek saldo DULU sebelum sisa utang dikurangi — jangan sampai utang berkurang padahal saldo kurang
+                // Cek saldo DULU sebelum sisa utang dikurangi — jangan sampai utang berkurang padahal saldo kurang
                 if (tType == "Pengeluaran") {
                     if (pAcc.balance < amt) {
                         Toast.makeText(context, context.getString(R.string.msg_insufficient_balance), Toast.LENGTH_SHORT).show()
@@ -435,7 +435,7 @@ fun DebtScreen(viewModel: MainViewModel) {
         }, dismissButton = { TextButton(onClick = { cardPlanFor = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } })
     }
 
-    // LUNASI CICILAN KARTU (ronde 11): paylater sisa bunga dibayar penuh, kartu kredit gugur
+    // LUNASI CICILAN KARTU: paylater sisa bunga dibayar penuh, kartu kredit gugur
     if (cardPayoffFor != null) {
         val plan = cardPayoffFor!!
         val planCard = viewModel.accounts.find { it.id == plan.accountId }
@@ -497,7 +497,7 @@ fun DebtScreen(viewModel: MainViewModel) {
         }, dismissButton = { TextButton(onClick = { cardPayoffFor = null }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } })
     }
 
-    // BUAT CICILAN KARTU: pilih pembelian kartu yang belum dicicilkan, set tenor + bunga (ronde 5)
+    // BUAT CICILAN KARTU: pilih pembelian kartu yang belum dicicilkan, set tenor + bunga
     if (cardInstFor != null) {
         val card = cardInstFor!!
         val selectedTx = instPurchases.find { it.id == instTxId }
@@ -521,7 +521,7 @@ fun DebtScreen(viewModel: MainViewModel) {
                         }
                     }
                     Spacer(modifier = Modifier.height(12.dp))
-                    // Tenor diketik bebas seperti bunga (perintah Bang ronde 5): berapa bulan pun sah selama >= 1
+                    // Tenor diketik bebas seperti bunga : berapa bulan pun sah selama >= 1
                     OutlinedTextField(value = instTenorInput, onValueChange = { v -> instTenorInput = v.filter { it.isDigit() }.take(3) }, label = { Text(stringResource(R.string.debt_inst_months_label), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedTextField(value = instPctInput, onValueChange = { v -> instPctInput = v.filter { it.isDigit() || it == '.' || it == ',' }.take(5) }, label = { Text(stringResource(R.string.home_installment_rate), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
@@ -641,7 +641,7 @@ fun DebtScreen(viewModel: MainViewModel) {
         }, dismissButton = { TextButton(onClick = { showProfileDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } })
     }
 
-    // DETAIL KARTU KREDIT: info kartu + rencana cicilan + transaksi yang memakai kartu (ronde 6)
+    // DETAIL KARTU KREDIT: info kartu + rencana cicilan + transaksi yang memakai kartu
     if (cardDetail != null) {
         val card = cardDetail!!
         val outstanding = (-card.balance).coerceAtLeast(0L)

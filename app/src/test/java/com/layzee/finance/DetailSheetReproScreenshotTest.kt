@@ -162,7 +162,7 @@ class DetailSheetReproScreenshotTest {
         paparazzi.snapshot { Content(isDark = true) }
     }
 
-    // ===== Repro TransactionDetailSheet (ronde feedback 2): catatan panjang tampil utuh =====
+    // ===== Repro TransactionDetailSheet : catatan panjang tampil utuh =====
 
     @Composable
     private fun TxRow(label: String, value: String) {

@@ -45,7 +45,7 @@ fun formatAmountField(context: Context, newValue: TextFieldValue): TextFieldValu
 private val localeId = Locale("id", "ID")
 private fun moneyLocale(context: Context): Locale = if (CurrencyHelper.getCode(context) == "IDR") localeId else Locale.US
 
-// Cache formatter (ronde 6): NumberFormat/SimpleDateFormat mahal dibuat per panggilan dan TIDAK
+// Cache formatter: NumberFormat/SimpleDateFormat mahal dibuat per panggilan dan TIDAK
 // thread-safe, jadi disimpan per thread. Dulu formatMoney membuat instance baru di setiap panggilan;
 // di daftar panjang itu terasa sebagai berat/lag di HP kelas A51.
 private val integerFormatCache = object : ThreadLocal<MutableMap<Locale, java.text.NumberFormat>>() {

@@ -25,7 +25,7 @@ object CardInstallmentMath {
         return (monthsPaid.coerceAtLeast(0) until months).sumOf { principalPortion(principal, months, it) }
     }
 
-    /** Bunga yang ikut dibayar saat pelunasan dipercepat (ronde 11, model Bang):
+    /** Bunga yang ikut dibayar saat pelunasan dipercepat:
      *  bunga GUGUR (waived, pola kartu kredit) -> 0; bunga TETAP dibayar (pola paylater flat)
      *  -> bunga bulanan x jumlah bulan sisa. */
     fun payoffInterest(monthlyInterest: Long, months: Int, monthsPaid: Int, waived: Boolean): Long {

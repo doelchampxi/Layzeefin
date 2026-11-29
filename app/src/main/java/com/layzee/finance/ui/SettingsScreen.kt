@@ -232,7 +232,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
             if (ok) {
                 Toast.makeText(context, context.getString(R.string.set_restore_success), Toast.LENGTH_LONG).show()
                 // Pengaturan hasil restore (tema/bahasa/dll) baru terbaca saat aplikasi mulai ulang,
-                // sama seperti perubahan pengaturan manual (perbaikan ronde 7)
+                // sama seperti perubahan pengaturan manual
                 restartApp(context)
             } else {
                 Toast.makeText(context, context.getString(R.string.set_restore_format_error), Toast.LENGTH_LONG).show()

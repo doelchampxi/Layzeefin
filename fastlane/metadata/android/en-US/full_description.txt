@@ -4,7 +4,8 @@ Features:
 - Multiple wallets (cash, bank, e-wallet) with balance transfer
 - Expense & income tracking with categories and subcategories
 - Savings goals with progress tracking
-- Debts, receivables & paylater tracking with installment history
+- Debts and receivables with payment history
+- Credit card and paylater accounts with limits, flat-interest installments, and early payoff
 - Reports: daily, weekly, monthly, yearly with charts
 - Budgets with custom durations
 - Store tracking

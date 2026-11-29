@@ -54,7 +54,7 @@ fun HomeScreen(viewModel: MainViewModel) {
     var typeSelection by remember { mutableStateOf("Pengeluaran") }
     var amountInput by remember { mutableStateOf(TextFieldValue("")) }
     var amountFocused by remember { mutableStateOf(false) }
-    // Sumber dana: akun terpilih (viewModel.selectedAccountId); paylater kini akun PAYLATER dari Settings (ronde 7)
+    // Sumber dana: akun terpilih (viewModel.selectedAccountId); paylater kini akun PAYLATER dari Settings
     var showMutasiDialog by remember { mutableStateOf(false) }
     var mutasiFromId by remember { mutableStateOf<String?>(null) }
     var mutasiToId by remember { mutableStateOf<String?>(null) }
@@ -67,7 +67,7 @@ fun HomeScreen(viewModel: MainViewModel) {
     var newStoreInput by remember { mutableStateOf("") }
     var storeToDelete by remember { mutableStateOf<String?>(null) }
     var showCalculator by remember { mutableStateOf(false) }
-    // Pop-up catatan (ronde 3): draft terpisah, diterapkan saat Simpan ditekan
+    // Pop-up catatan: draft terpisah, diterapkan saat Simpan ditekan
     var showNoteDialog by remember { mutableStateOf(false) }
     var noteDraft by remember { mutableStateOf("") }
     var lastSaveClick by remember { mutableLongStateOf(0L) }
@@ -115,7 +115,7 @@ fun HomeScreen(viewModel: MainViewModel) {
 
     var selectedCat by remember(typeSelection) { mutableStateOf(if (filteredCats.isNotEmpty()) filteredCats[0] else null) }
     var selectedTag by remember(selectedCat) { mutableStateOf(if (selectedCat?.tags?.isNotEmpty() == true) selectedCat!!.tags[0] else null) }
-    // Kategori pertama dipilih otomatis begitu daftarnya selesai termuat (temuan Bang ronde 6):
+    // Kategori pertama dipilih otomatis begitu daftarnya selesai termuat:
     // remember di atas keburu menghitung saat daftar masih kosong di buka pertama, jadi pilihannya
     // kosong terus dan baris subkategori baru muncul sesudah ketukan manual (tombol simpan bergeser).
     LaunchedEffect(filteredCats) {
@@ -199,7 +199,7 @@ fun HomeScreen(viewModel: MainViewModel) {
     // jarak vertikal dirapikan supaya seluruh formulir muat tepat satu layar.
     Column(modifier = Modifier.fillMaxSize()) {
         // Header ringkas & rapi
-        // Header (ronde 3, keputusan Bang 27 Nov 2026): total saldo jadi titik fokus
+        // Header: total saldo jadi titik fokus
         // di tengah layar; label TOTAL SALDO menggantikan teks Layzee Finance.
         // Tombol Transfer pindah ke trio di bawah Toko.
         Column(
@@ -222,7 +222,7 @@ fun HomeScreen(viewModel: MainViewModel) {
             )
         }
 
-        // Kartu ringkasan bulan berjalan (varian A, keputusan Bang 26 Nov 2026)
+        // Kartu ringkasan bulan berjalan
         Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 5.dp).background(surface, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("${stringResource(R.string.home_income)} · $monthName", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
@@ -419,8 +419,8 @@ fun HomeScreen(viewModel: MainViewModel) {
             }
         }
 
-        // Info akun kredit bila sumber adalah KARTU KREDIT / PAYLATER (cicilan dibuat dari page Debts sejak ronde 5).
-        // Slot tinggi TETAP (ronde 8, perintah Bang): ruangnya selalu disediakan walau teksnya
+        // Info akun kredit bila sumber adalah KARTU KREDIT / PAYLATER (cicilan dibuat dari page Debts).
+        // Slot tinggi TETAP: ruangnya selalu disediakan walau teksnya
         // hanya muncul untuk akun kredit, supaya tombol SIMPAN tidak bergeser saat sumber diganti.
         val cardAcc = activeAccount?.takeIf { it.kind == "KARTU_KREDIT" || it.kind == "PAYLATER" }
         Box(modifier = Modifier.fillMaxWidth().height(26.dp).padding(horizontal = 20.dp), contentAlignment = Alignment.CenterStart) {
@@ -434,7 +434,7 @@ fun HomeScreen(viewModel: MainViewModel) {
             }
         }
 
-        // Trio aksi (ronde 3, keputusan Bang 27 Nov 2026): Transfer / Tanggal / Catatan
+        // Trio aksi: Transfer / Tanggal / Catatan
         // jadi tiga tombol simetris di bawah Sumber, masing-masing membuka pop-up.
         // Panel tanggal + field catatan keluar dari badan formulir agar halaman
         // pas satu layar tanpa scroll.
@@ -459,7 +459,7 @@ fun HomeScreen(viewModel: MainViewModel) {
         }
 
         // Nominal: field angka di bawah trio, diketik pakai keyboard biasa
-        // (koreksi Bang 26 Nov: tanpa pad angka di dalam halaman)
+        // (tanpa pad angka di dalam halaman)
         OutlinedTextField(
             value = amountInput,
             onValueChange = { amountInput = formatAmountField(context, it) },
@@ -553,7 +553,7 @@ fun HomeScreen(viewModel: MainViewModel) {
         )
     }
     if (showMutasiDialog) {
-        // Transfer hanya antar akun BIASA (ronde 8, perintah Bang): KARTU_KREDIT & PAYLATER
+        // Transfer hanya antar akun BIASA: KARTU_KREDIT & PAYLATER
         // dikeluarkan dua arah. Belanja kartu/paylater lewat Record (ada cek limit),
         // bayarnya eksklusif lewat page Utang supaya hitungan cicilan tetap sinkron.
         val biasaAccs = viewModel.accounts.filter { it.kind == "BIASA" }

@@ -112,8 +112,8 @@ fun SavingsScreen(viewModel: MainViewModel) {
     }
 
     if (showTxDialog && activeTarget != null) {
-        // Nabung/tarik hanya dari/ke akun BIASA (ronde 9, perintah Bang): KARTU_KREDIT & PAYLATER
-        // dikeluarkan, sama seperti dialog Transfer ronde 8. Nabung bukan cara membayar kartu,
+        // Nabung/tarik hanya dari/ke akun BIASA: KARTU_KREDIT & PAYLATER
+        // dikeluarkan, sama seperti dialog Transfer. Nabung bukan cara membayar kartu,
         // dan menarik tabungan bukan cara memakai limit paylater.
         val biasaAccs = viewModel.accounts.filter { it.kind == "BIASA" }
         AlertDialog(onDismissRequest = { showTxDialog = false }, containerColor = surfaceColor, title = { Text(if (isAdding) stringResource(R.string.sav_add_dialog) else stringResource(R.string.sav_withdraw_dialog), color = textColor, fontWeight = FontWeight.Bold) }, text = {

@@ -62,7 +62,7 @@ data class TxDetailData(
 )
 
 /**
- * Bottom sheet detail SATU transaksi (dari Report, keputusan Bang 26 Nov 2026):
+ * Bottom sheet detail SATU transaksi (dari Report):
  * catatan tampil UTUH tanpa batas baris; Edit/Hapus tersambung ke alur Report.
  */
 @OptIn(ExperimentalMaterial3Api::class)

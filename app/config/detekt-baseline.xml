@@ -225,7 +225,6 @@
     <ID>MaxLineLength:Database.kt$AppDatabase$entities = [Transaction::class, CategoryConfig::class, SavingTarget::class, Debt::class, Account::class, Store::class, DebtPayment::class, SavingDeposit::class, CardInstallment::class]</ID>
     <ID>MaxLineLength:Database.kt$AppDatabase.Companion$)</ID>
     <ID>MaxLineLength:DebtScreen.kt$.</ID>
-    <ID>MaxLineLength:DebtScreen.kt$// Seksi akun kredit (KARTU KREDIT + PAYLATER): hanya di tab Hutang, per jenis bila ada akunnya (ronde 5/7)</ID>
     <ID>MaxLineLength:DebtScreen.kt$AlertDialog</ID>
     <ID>MaxLineLength:DebtScreen.kt$Box</ID>
     <ID>MaxLineLength:DebtScreen.kt$Card</ID>

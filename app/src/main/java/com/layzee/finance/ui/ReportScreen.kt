@@ -80,7 +80,7 @@ fun ReportScreen(viewModel: MainViewModel) {
     val subcatLabel = stringResource(R.string.rep_subcategory)
     var chartGroupBy by remember { mutableStateOf(catLabel) }
     var chartType by remember { mutableStateOf("Pie") }
-    // Irisan diagram terpilih (di-hoist ronde 5 supaya daftar detail di bawahnya bisa ikut menyaring)
+    // Irisan diagram terpilih (di-hoist supaya daftar detail di bawahnya bisa ikut menyaring)
     var selectedSlice by remember { mutableIntStateOf(-1) }
 
     var txToActOn by remember { mutableStateOf<Transaction?>(null) }
@@ -166,7 +166,7 @@ fun ReportScreen(viewModel: MainViewModel) {
     val txWide by viewModel.transactionsBetween(wideStart, wideEnd).collectAsState(initial = emptyList())
     // Pilihan irisan gugur bila jenis/pengelompokan/periode berubah (indeksnya bisa menunjuk kelompok lain)
     LaunchedEffect(chartViewType, chartGroupBy, rangeStart) { selectedSlice = -1 }
-    // Hitungan berat dimemo (ronde 5): toggle jenis/diagram tidak menghitung ulang dari nol.
+    // Hitungan berat dimemo: toggle jenis/diagram tidak menghitung ulang dari nol.
     val txInPeriod = remember(txWide, rangeStart, rangeEnd) { txWide.filter { it.date in rangeStart..rangeEnd } }
     // Daftar kategori & tag yang ada di periode ini (untuk filter cepat)
     val noSubLabel = stringResource(R.string.rep_no_subcat)
@@ -189,7 +189,7 @@ fun ReportScreen(viewModel: MainViewModel) {
     val chartDataTx = remember(txInPeriod, chartViewType) { txInPeriod.filter { it.type == chartViewType } }
     val groupedDataList = remember(chartDataTx, chartGroupBy, noSubLabel) { chartDataTx.groupBy { if (chartGroupBy == catLabel) it.categoryName else it.tagName.ifBlank { noSubLabel } }.mapValues { entry -> entry.value.sumOf { it.amount } }.toList().sortedByDescending { it.second } }
     val totalVal = remember(groupedDataList) { groupedDataList.sumOf { it.second } }
-    // Detail di bawah diagram mengikuti irisan yang dipilih (ronde 5)
+    // Detail di bawah diagram mengikuti irisan yang dipilih
     val detailTx = remember(chartDataTx, groupedDataList, selectedSlice, chartGroupBy, noSubLabel) {
         if (selectedSlice in groupedDataList.indices) {
             val key = groupedDataList[selectedSlice].first
@@ -245,8 +245,8 @@ fun ReportScreen(viewModel: MainViewModel) {
             }
         }
 
-        // Pilih periode: kontrol segmen (ronde 6, pola tab Debts). FilterChip bantalannya besar:
-        // "Tahunan" membungkus (ronde 5) lalu "Mingguan" kepotong — segmen ramping ini muat penuh.
+        // Pilih periode: kontrol segmen (pola tab Debts). FilterChip bantalannya besar:
+        // "Tahunan" membungkus lalu "Mingguan" kepotong — segmen ramping ini muat penuh.
         Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).background(surfaceColor, RoundedCornerShape(999.dp)).padding(4.dp)) {
             listOf("Hari" to stringResource(R.string.rep_period_day), "Minggu" to stringResource(R.string.rep_period_week), "Bulan" to stringResource(R.string.rep_period_month), "Tahun" to stringResource(R.string.rep_period_year)).forEach { (v, label) ->
                 val sel = periodType == v
@@ -368,7 +368,7 @@ fun ReportScreen(viewModel: MainViewModel) {
                         Row(modifier = Modifier.fillMaxWidth().clickable { }.pointerInput(Unit) { detectTapGestures(onTap = { txDetail = tx }, onLongPress = { txToActOn = tx }) }.padding(horizontal = 8.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(formatDateShort(tx.date), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = textColor)
                             Column(modifier = Modifier.weight(2f)) {
-                                // Format baris ronde 5: kategori 1 baris, subkategori 1 baris, keterangan 1 baris
+                                // Format baris: kategori 1 baris, subkategori 1 baris, keterangan 1 baris
                                 // dengan urutan sumber - toko - catatan (yang esensial di depan, catatan kena potong terakhir)
                                 Text(tx.categoryName, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, color = textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 if (tx.tagName.isNotBlank()) {
@@ -437,7 +437,7 @@ fun ReportScreen(viewModel: MainViewModel) {
                                 val bucketCount = when (periodType) {
                                     "Hari" -> 24 "Minggu" -> 7 "Tahun" -> 12 else -> anchorDate.getActualMaximum(Calendar.DAY_OF_MONTH)
                                 }
-                                // Satu lintasan (ronde 5): dulu tiap bucket memfilter ulang seluruh daftar
+                                // Satu lintasan: dulu tiap bucket memfilter ulang seluruh daftar
                                 val dailyTotals = remember(chartDataTx, periodType, rangeStart) {
                                     val sums = LongArray(bucketCount)
                                     chartDataTx.forEach { tx ->
@@ -661,7 +661,7 @@ fun ReportScreen(viewModel: MainViewModel) {
         }
     }
 
-    // Detail transaksi: ketuk baris (keputusan Bang 26 Nov 2026, catatan tampil utuh)
+    // Detail transaksi: ketuk baris (catatan tampil utuh)
     if (txDetail != null) {
         val tx = txDetail!!
         TransactionDetailSheet(

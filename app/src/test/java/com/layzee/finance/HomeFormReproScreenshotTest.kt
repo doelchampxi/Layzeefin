@@ -42,7 +42,7 @@ import org.junit.Rule
 import org.junit.Test
 
 /**
- * CHECKPOINT repro setia formulir Home sesudah ronde feedback 3
+ * CHECKPOINT repro setia formulir Home
  * (27 Nov 2026): total saldo besar di tengah sebagai titik fokus, kartu
  * ringkasan bulan simetris rata tengah, kategori chip gulir horizontal,
  * trio Transfer/Tanggal/Catatan sebagai tombol pop-up di bawah Toko,

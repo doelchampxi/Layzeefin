@@ -84,7 +84,7 @@ data class Account(
     val name: String,
     val balance: Long = 0L,
     val sortOrder: Int = 0,
-    /** Jenis akun: "BIASA" | "KARTU_KREDIT" (kartu kredit versi ringan, ronde 2). */
+    /** Jenis akun: "BIASA" | "KARTU_KREDIT" | "PAYLATER". */
     val kind: String = "BIASA",
     /** Limit kartu kredit (0 = bukan kartu). Saldo kartu boleh minus sampai -limit. */
     val creditLimit: Long = 0L,

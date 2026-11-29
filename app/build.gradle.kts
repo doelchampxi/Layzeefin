@@ -69,10 +69,10 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.biometric)
-    // JANGAN DIHAPUS: pin fragment 1.9.1 — MainActivity adalah FragmentActivity (untuk BiometricPrompt);
-    // fragment lama (< 1.3, tertarik transitif oleh biometric) masih menolak requestCode > 16 bit,
-    // padahal ActivityResultRegistry memakai 16 bit ATAS (>= 0x10000) → semua file picker
-    // (backup/restore/export) crash "IllegalArgumentException: Can only use lower 16 bits for requestCode".
+    // DO NOT REMOVE: fragment pinned to 1.9.1 — MainActivity is a FragmentActivity (for BiometricPrompt);
+    // older fragments (< 1.3, pulled in transitively by biometric) still reject requestCode values
+    // above 16 bits, while ActivityResultRegistry uses the UPPER 16 bits (>= 0x10000), so every file
+    // picker (backup/restore/export) would crash with "Can only use lower 16 bits for requestCode".
     implementation("androidx.fragment:fragment:1.9.1")
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

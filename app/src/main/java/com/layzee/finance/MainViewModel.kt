@@ -24,7 +24,7 @@ import kotlinx.coroutines.withContext
  *  akun ATM/Tunai) agar file tetap bisa dibaca aplikasi versi lama. */
 data class BackupData(val atmBalance: Long, val cashBalance: Long, val transactions: List<Transaction>, val categoryList: List<CategoryConfig>, val savings: List<SavingTarget>, val debts: List<Debt>, val accounts: List<Account>? = null, val stores: List<Store>? = null, val debtPayments: List<DebtPayment>? = null, val savingDeposits: List<SavingDeposit>? = null, val cardInstallments: List<CardInstallment>? = null, val settings: BackupSettings? = null)
 
-/** Pengaturan ikut ter-backup (ronde 5): bahasa, mata uang, tema, budget. PIN kunci TIDAK pernah diekspor. */
+/** Pengaturan ikut ter-backup: bahasa, mata uang, tema, budget. PIN kunci TIDAK pernah diekspor. */
 data class BackupSettings(val language: String = "system", val currency: String = "USD", val theme: String = "system", val budgetStart: String? = null, val budgetAmount: Long = 0, val budgetDuration: Int = 0)
 
 /** Kategori default fresh install (Inggris universal). Dipakai seeder + Reset Data. */
@@ -47,7 +47,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val accounts = mutableStateListOf<Account>()
 
     /** Total saldo semua akun (reaktif untuk UI). */
-    // Total saldo = uang pegangan saja (ronde 10, keputusan Bang): hanya akun BIASA.
+    // Total saldo = uang pegangan saja: hanya akun BIASA.
     // Akun KARTU_KREDIT & PAYLATER dikeluarkan; saldo minusnya tidak menarik total turun
     // saat belanja, total baru bergerak saat tagihan dibayar dari akun biasa (page Utang).
     val totalBalance by derivedStateOf { accounts.filter { it.kind == "BIASA" }.sumOf { it.balance } }
@@ -64,7 +64,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val savings = mutableStateListOf<SavingTarget>()
     val debts = mutableStateListOf<Debt>()
 
-    /** Rencana cicilan kartu kredit aktif & selesai (ronde 2). */
+    /** Rencana cicilan kartu kredit aktif & selesai. */
     val cardInstallments = mutableStateListOf<CardInstallment>()
 
     init {
@@ -325,7 +325,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     enum class DeleteAccountResult { SUCCESS, HAS_BALANCE, HAS_TRANSACTIONS }
 
     /** Jenis akun kredit: saldo boleh minus (= tagihan berjalan) dan punya limit.
-     *  PAYLATER sejajar KARTU_KREDIT sejak ronde 7 (akun dibuat dari Settings). */
+     *  PAYLATER sejajar KARTU_KREDIT (akun dibuat dari Settings). */
     private val creditKinds = setOf("KARTU_KREDIT", "PAYLATER")
 
     /** Tambah akun baru. false bila nama kosong atau sudah ada (case-insensitive).
@@ -352,7 +352,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // ==========================================
-    // KARTU KREDIT (versi ringan + cicilan, ronde 2)
+    // KARTU KREDIT (versi ringan + cicilan)
     // ==========================================
 
     // Serialisasi pembayaran kartu/cicilan: cegah ketuk ganda memproses dua kali
@@ -440,7 +440,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** Lunasi SATU rencana cicilan lebih awal (ronde 11, model Bang):
+    /** Lunasi SATU rencana cicilan lebih awal:
      *  PAYLATER sisa bunga TETAP dibayar penuh (model flat); KARTU_KREDIT sisa bunga
      *  GUGUR, cukup sisa pokok (penalti bank tidak dimodelkan). Bunga yang dibayar
      *  diposting sebagai Pengeluaran kartu, totalnya sebagai Mutasi; rencana ditutup. */
@@ -493,7 +493,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** Lunasi SELURUH tagihan akun kredit sekaligus (ronde 11): tagihan berjalan DITAMBAH
+    /** Lunasi SELURUH tagihan akun kredit sekaligus: tagihan berjalan DITAMBAH
      *  bunga pelunasan semua rencana aktif (aturan per jenis seperti payOffCardInstallment),
      *  lalu semua rencana itu DITUTUP agar tidak menagih dua kali. Saldo kartu berakhir nol. */
     fun payOffCard(card: Account, from: Account, date: Long) {
@@ -782,7 +782,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 dao.replaceAllData(finalTxs, dedupedCats.values.toList(), savs, dbs, finalAccs, seenStores.values.toList(), data.debtPayments ?: emptyList(), data.savingDeposits ?: emptyList(), finalInsts)
                 // Pengaturan dari backup (file lama: settings null -> lewati, pengaturan saat ini dipertahankan).
                 // sync = commit(): nilai harus sudah di disk sebelum UI me-restart aplikasi sesudah restore
-                // (perbaikan ronde 7: tema restore dulu tidak terpakai karena apply() asinkron + tanpa restart).
+                // (tema restore dulu tidak terpakai karena apply() asinkron + tanpa restart).
                 data.settings?.let { s ->
                     val ctx = getApplication<Application>()
                     LocaleHelper.setLanguage(ctx, s.language ?: "system", sync = true)

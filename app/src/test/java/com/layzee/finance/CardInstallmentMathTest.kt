@@ -3,7 +3,7 @@ package com.layzee.finance
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Uji matematika cicilan kartu: contoh Bang 3 juta, 3x, bunga 1%/bulan. */
+/** Uji matematika cicilan kartu: contoh 3 juta, 3x, bunga 1%/bulan. */
 class CardInstallmentMathTest {
     @Test
     fun interest_flatOnePercentOfThreeMillion() {
@@ -56,7 +56,7 @@ class CardInstallmentMathTest {
 
     @Test
     fun remainingPrincipal_partialAndDone() {
-        // Contoh Bang: 5 juta, 6x; sesudah 1 bulan sisa pokok 5 x 833.333 + sisa bagi di bulan terakhir
+        // Contoh: 5 juta, 6x; sesudah 1 bulan sisa pokok 5 x 833.333 + sisa bagi di bulan terakhir
         assertEquals(5_000_000L, CardInstallmentMath.remainingPrincipal(5_000_000L, 6, 0))
         assertEquals(4_166_667L, CardInstallmentMath.remainingPrincipal(5_000_000L, 6, 1))
         assertEquals(0L, CardInstallmentMath.remainingPrincipal(5_000_000L, 6, 6))

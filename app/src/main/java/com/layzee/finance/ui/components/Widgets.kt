@@ -35,7 +35,7 @@ import com.layzee.finance.ui.theme.layzeeColors
 /** Icon glyph size as a fraction of the badge box. */
 private const val BADGE_ICON_RATIO = 0.52f
 
-/** Keputusan Bang 26 Nov 2026 (ronde feedback 2): semua kategori sewarna biar rapi. */
+/** Semua kategori memakai pasangan warna badge yang sama biar rapi. */
 fun categoryBadgeColors(): Pair<Color, Color> = BadgeBlueBg to BadgeBlueFg
 
 /** Category icon in its pastel tint container (one of the 3 colour places). */
