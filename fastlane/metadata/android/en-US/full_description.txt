@@ -14,4 +14,4 @@ Features:
 - Optional app lock (PIN + fingerprint)
 - 15 currencies, English & Indonesian
 
-Privacy first: 100% offline. No accounts, no ads, no tracking, no internet permission. Your data never leaves your phone.
+Privacy first: 100% offline. No accounts, no ads, no tracking, and no internet permission, so the app itself cannot send your data anywhere. The only way data leaves your phone is a backup you export yourself. Backup files are encrypted (AES-256-GCM, key derived from your password), so they stay private even in cloud storage and only you can open them.

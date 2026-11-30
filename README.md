@@ -67,7 +67,7 @@ The signed APK is published on GitHub Releases, currently the only download chan
 
 ## Privacy
 
-100% offline. No accounts, no ads, no tracking, and no internet permission. Your data never leaves your phone.
+100% offline. No accounts, no ads, no tracking, and no internet permission, so the app itself cannot send your data anywhere. The only way data leaves your phone is a backup you export yourself. Backup files are encrypted (AES-256-GCM, key derived from your password), so they stay private even in cloud storage and only you can open them.
 
 `android:allowBackup="false"` is set, so the database is not included in Android's automatic backup to Google Drive. The only way to move data is the encrypted `.lzenc` backup file you create manually.
 
