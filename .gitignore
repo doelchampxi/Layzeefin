@@ -25,3 +25,6 @@ app/release/
 
 # Python tooling cache
 __pycache__/
+
+# Kotlin daemon session data
+.kotlin/

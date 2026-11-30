@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="fastlane/metadata/android/en-US/images/icon.png" width="120" alt="Layzee Finance icon">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="120" alt="Layzeefin icon">
 </p>
 
-<h1 align="center">Layzee Finance</h1>
+<h1 align="center">Layzeefin</h1>
 
 <p align="center">
   A personal finance tracker designed for lazy people.<br>
@@ -10,13 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/doelchampxi/LayzeeFinance/releases"><img src="https://img.shields.io/github/v/release/doelchampxi/LayzeeFinance" alt="Latest release"></a>
+  <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="https://img.shields.io/github/v/release/doelchampxi/Layzeefin" alt="Latest release"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPL_v3-blue.svg" alt="License: GPL v3"></a>
-  <a href="https://github.com/doelchampxi/LayzeeFinance/actions/workflows/ci.yml"><img src="https://github.com/doelchampxi/LayzeeFinance/actions/workflows/ci.yml/badge.svg" alt="Build status"></a>
+  <a href="https://github.com/doelchampxi/Layzeefin/actions/workflows/ci.yml"><img src="https://github.com/doelchampxi/Layzeefin/actions/workflows/ci.yml/badge.svg" alt="Build status"></a>
 </p>
 
 <p align="center">
-  <img src="docs/assets/banner.png" alt="Layzee Finance screenshots" width="100%">
+  <img src="docs/assets/banner.png" alt="Layzeefin screenshots" width="100%">
 </p>
 
 <p align="center">
@@ -36,10 +36,10 @@
 <p>
   <a href="https://f-droid.org/packages/com.layzee.finance/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height="64"></a>
   <a href="https://apt.izzysoft.de/fdroid/index/apk/com.layzee.finance"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="64"></a>
-  <a href="https://github.com/doelchampxi/LayzeeFinance/releases"><img src="https://img.shields.io/badge/GitHub-Releases-black?logo=github" alt="GitHub Releases" height="28"></a>
+  <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="https://img.shields.io/badge/GitHub-Releases-black?logo=github" alt="GitHub Releases" height="28"></a>
 </p>
 
-The same signed APK is published on GitHub Releases and IzzyOnDroid. The F-Droid build is reproducible, so the APK served by F-Droid is identical to the developer-signed APK and updates can cross between sources. Layzee Finance can also be tracked with [Obtainium](https://github.com/ImranR98/Obtainium) straight from the Releases page.
+The same signed APK is published on GitHub Releases and IzzyOnDroid. The F-Droid build is reproducible, so the APK served by F-Droid is identical to the developer-signed APK and updates can cross between sources. Layzeefin can also be tracked with [Obtainium](https://github.com/ImranR98/Obtainium) straight from the Releases page.
 
 ## Features
 
@@ -83,15 +83,15 @@ The same signed APK is published on GitHub Releases and IzzyOnDroid. The F-Droid
 C7:54:F3:92:98:D6:B2:3A:72:67:02:86:A4:1D:D2:BB
 ```
 
-Every official Layzee app (Finance, Launcher, Icon, Mono) is signed with this same family certificate.
+Every official Layzee app (Layzeefin, Layzeela, Layzeecon, Layzeemon) is signed with this same family certificate.
 
 ## Build from source
 
 Requirements: JDK 21 and the Android SDK.
 
 ```bash
-git clone https://github.com/doelchampxi/LayzeeFinance.git
-cd LayzeeFinance
+git clone https://github.com/doelchampxi/Layzeefin.git
+cd Layzeefin
 ./gradlew assembleDebug
 ```
 
@@ -106,7 +106,7 @@ Release builds are reproducible. Building the same tag twice from a clean checko
 
 ## Backup file format (.lzenc)
 
-Layzee Finance uses its own `.lzenc` backup container with industry-standard encryption inside (AES-256-GCM with PBKDF2, 120,000 iterations).
+Layzeefin uses its own `.lzenc` backup container with industry-standard encryption inside (AES-256-GCM with PBKDF2, 120,000 iterations).
 
 | Part | Size | Content |
 |---|---|---|
@@ -121,7 +121,7 @@ Bug reports and feature requests are welcome in the Issues tab. Pull requests ar
 
 ## License
 
-Layzee Finance is free software, licensed under the [GNU General Public License v3.0](LICENSE).
+Layzeefin is free software, licensed under the [GNU General Public License v3.0](LICENSE).
 
 ## Acknowledgments
 

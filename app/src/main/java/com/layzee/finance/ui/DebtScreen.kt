@@ -132,7 +132,13 @@ fun DebtScreen(viewModel: MainViewModel) {
                                 Card(modifier = Modifier.fillMaxWidth().clickable { cardDetail = card }, shape = RoundedCornerShape(18.dp), elevation = CardDefaults.cardElevation(0.dp), colors = CardDefaults.cardColors(containerColor = surfaceColor)) {
                                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                         Column {
-                                            Text(card.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = textColor)
+                                            Text(
+                                                card.name,
+                                                style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
+                                                fontWeight = FontWeight.Bold,
+                                                color = textColor
+                                            )
+                                            Spacer(modifier = Modifier.height(4.dp))
                                             Text(stringResource(R.string.debt_card_bill_is, formatMoneyShort(context, outstanding), formatMoneyShort(context, card.creditLimit)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
                                             if (card.creditLimit > 0 && outstanding > card.creditLimit) {
                                                 Text(stringResource(R.string.debt_card_over_limit), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.expense)
@@ -192,7 +198,13 @@ fun DebtScreen(viewModel: MainViewModel) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(debt.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = textColor)
+                                    Text(
+                                        debt.name,
+                                        style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
+                                        fontWeight = FontWeight.Bold,
+                                        color = textColor
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
                                     Text(stringResource(R.string.debt_remaining, formatMoneyShort(context, debt.remainingAmount), formatMoneyShort(context, debt.totalAmount)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
                                 }
                                 Row {

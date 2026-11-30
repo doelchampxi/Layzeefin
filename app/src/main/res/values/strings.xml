@@ -1,6 +1,6 @@
 <resources>
     <!-- Nama Aplikasi -->
-    <string name="app_name">Layzee Finance</string>
+    <string name="app_name">Layzeefin</string>
 
     <!-- Navigasi Bawah -->
     <string name="nav_record">Catat</string>
@@ -174,7 +174,7 @@
     <string name="set_lock_repeat_pin">Ulangi PIN</string>
     <string name="set_lock_wrong">PIN salah, coba lagi</string>
     <string name="set_lock_mismatch">PIN tidak sama, ulangi</string>
-    <string name="set_lock_unlock">Buka Layzee Finance</string>
+    <string name="set_lock_unlock">Buka Layzeefin</string>
     <string name="set_backup_restore">Backup &amp; Restore Data</string>
     <string name="set_encrypted_info">File backup terenkripsi (AES-256) — aman disimpan di cloud.</string>
     <string name="set_encrypt_save">ENKRIPSI &amp; SIMPAN</string>
@@ -252,6 +252,8 @@
     <string name="chart_line">Garis</string>
     <string name="chart_avg_day">Rata-rata/hari</string>
     <string name="chart_peak">Puncak</string>
+    <string name="chart_actual">aktual</string>
+    <string name="chart_pace">pace budget</string>
     <string name="budget_title">Budget %1$s</string>
     <string name="budget_set">Atur</string>
     <string name="budget_dialog_title">Budget Bulanan</string>

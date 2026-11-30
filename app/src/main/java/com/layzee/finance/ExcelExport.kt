@@ -134,16 +134,16 @@ fun generateXlsx(
     accounts: List<Account> = emptyList()
 ): File {
     // Nama file SELALU bahasa Inggris (opsi bahasa Indonesia hanya untuk UI/UX):
-    // - Semua: LayzeeFinance_20261007.xlsx
-    // - Bulan: LayzeeFinance_October_2026.xlsx
+    // - Semua: Layzeefin_20261007.xlsx
+    // - Bulan: Layzeefin_October_2026.xlsx
     val fileName =
         if (month == null) {
             val today = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date())
-            "LayzeeFinance_$today.xlsx"
+            "Layzeefin_$today.xlsx"
         } else {
             val cal = Calendar.getInstance().apply { set(month.first, month.second, 1) }
             val monthName = SimpleDateFormat("MMMM", Locale.ENGLISH).format(cal.time)
-            "LayzeeFinance_${monthName}_${month.first}.xlsx"
+            "Layzeefin_${monthName}_${month.first}.xlsx"
         }
 
     val filtered =

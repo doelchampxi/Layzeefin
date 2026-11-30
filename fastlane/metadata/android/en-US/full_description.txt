@@ -1,4 +1,4 @@
-Layzee Finance is a personal finance tracker designed for lazy people: open the app, log a transaction in seconds, done.
+Layzeefin is a personal finance tracker designed for lazy people: open the app, log a transaction in seconds, done.
 
 Features:
 - Multiple wallets (cash, bank, e-wallet) with balance transfer

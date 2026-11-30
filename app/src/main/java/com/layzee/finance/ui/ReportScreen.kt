@@ -32,10 +32,12 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -46,6 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.layzee.finance.ui.TransactionDetailSheet
 import com.layzee.finance.ui.TxDetailData
@@ -462,11 +466,17 @@ fun ReportScreen(viewModel: MainViewModel) {
                                 if (lineBudget > 0) {
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                                        Canvas(modifier = Modifier.width(26.dp).height(4.dp)) { drawLine(lineColor, Offset(0f, 2f), Offset(size.width, 2f), 5f, StrokeCap.Round) }
-                                        Text(" aktual", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
+                                        LineLegendItem(
+                                            color = lineColor,
+                                            dashed = false,
+                                            label = stringResource(R.string.chart_actual)
+                                        )
                                         Spacer(modifier = Modifier.width(16.dp))
-                                        Canvas(modifier = Modifier.width(26.dp).height(4.dp)) { drawLine(selAccent, Offset(0f, 2f), Offset(size.width, 2f), 4f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 7f), 0f)) }
-                                        Text(" pace budget", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
+                                        LineLegendItem(
+                                            color = selAccent,
+                                            dashed = true,
+                                            label = stringResource(R.string.chart_pace)
+                                        )
                                     }
                                 }
                                 Spacer(modifier = Modifier.height(12.dp))
@@ -619,11 +629,29 @@ fun ReportScreen(viewModel: MainViewModel) {
         )
     }
 
-    // Layar penuh: semua transaksi periode berjalan dengan kolom lega
+    // Layar penuh: semua transaksi periode berjalan dengan kolom lega.
+    // Jendela dialog diberi perlakuan edge-to-edge yang sama seperti jendela utama,
+    // kalau tidak system bar-nya hitam tidak mengikuti tema.
     if (showAllTxDialog) {
         Dialog(onDismissRequest = { showAllTxDialog = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            val dialogView = LocalView.current
+            val lightBars = MaterialTheme.colorScheme.background.luminance() > LIGHT_BACKGROUND_LUMINANCE
+            SideEffect {
+                val window = (dialogView.parent as? DialogWindowProvider)?.window
+                if (window != null) {
+                    WindowCompat.setDecorFitsSystemWindows(window, false)
+                    @Suppress("DEPRECATION")
+                    window.statusBarColor = android.graphics.Color.TRANSPARENT
+                    @Suppress("DEPRECATION")
+                    window.navigationBarColor = android.graphics.Color.TRANSPARENT
+                    WindowCompat.getInsetsController(window, dialogView).apply {
+                        isAppearanceLightStatusBars = lightBars
+                        isAppearanceLightNavigationBars = lightBars
+                    }
+                }
+            }
             Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                Column(modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+                Column(modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp)) {
                     Row(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(stringResource(R.string.rep_all_tx_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = textColor)
                         IconButton(onClick = { showAllTxDialog = false }) { Icon(PhosphorIcons.Close, contentDescription = null, tint = textColor) }
@@ -901,6 +929,38 @@ fun ChartLegend(groupedDataList: List<Pair<String, Long>>, totalVal: Long, selec
             }
             Text("${formatMoney(context, amt)} (${(amt.toFloat() / totalVal * 100).toInt()}%)", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall, color = textColor)
         }
+    }
+}
+
+/** Latar di atas luminance ini dianggap terang: ikon system bar harus gelap. */
+private const val LIGHT_BACKGROUND_LUMINANCE = 0.5f
+
+/**
+ * Satu entri legenda diagram garis. Semua entri dibangun identik: kotak contoh
+ * garis sama besar, garis digambar tepat di tengah kotak, jarak ke teks sama.
+ */
+@Composable
+private fun LineLegendItem(color: Color, dashed: Boolean, label: String) {
+    val colors = MaterialTheme.layzeeColors
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Canvas(modifier = Modifier.width(24.dp).height(12.dp)) {
+            val midY = size.height / 2
+            val dashEffect = if (dashed) {
+                PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 3.5.dp.toPx()), 0f)
+            } else {
+                null
+            }
+            drawLine(
+                color = color,
+                start = Offset(0f, midY),
+                end = Offset(size.width, midY),
+                strokeWidth = 2.dp.toPx(),
+                cap = StrokeCap.Round,
+                pathEffect = dashEffect
+            )
+        }
+        Spacer(modifier = Modifier.width(6.dp))
+        Text(label, style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
     }
 }
 

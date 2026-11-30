@@ -78,7 +78,15 @@ fun SavingsScreen(viewModel: MainViewModel) {
                                     }
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column {
-                                        Text(target.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = textColor)
+                                        // Judul diringkas line height-nya (bawaan bodyLarge 24sp bikin
+                                        // nama 2 baris renggang), lalu jeda tetap 4dp ke teks angka.
+                                        Text(
+                                            target.name,
+                                            style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
+                                            fontWeight = FontWeight.Bold,
+                                            color = textColor
+                                        )
+                                        Spacer(modifier = Modifier.height(4.dp))
                                         Text("${formatMoneyShort(context, target.currentAmount)} / ${formatMoneyShort(context, target.targetAmount)}", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
                                     }
                                 }

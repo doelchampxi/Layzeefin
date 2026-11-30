@@ -121,7 +121,7 @@ fun formatMoneyShort(context: Context, amount: Long): String {
 // FIX: setiap field teks dibungkus kutip agar aman dari delimiter ';' / baris baru di dalam catatan
 fun csvField(s: String): String = "\"" + s.replace("\"", "\"\"") + "\""
 fun generateCsv(context: Context, txs: List<Transaction>, accounts: List<Account>, savings: List<SavingTarget>): File {
-    val file = File(context.cacheDir, "LayzeeFinance_Export.csv")
+    val file = File(context.cacheDir, "Layzeefin_Export.csv")
     val writer = FileWriter(file)
     writer.append("RINGKASAN SALDO\n")
     accounts.forEach { writer.append("${csvField(it.name)};${formatMoney(context, it.balance)}\n") }

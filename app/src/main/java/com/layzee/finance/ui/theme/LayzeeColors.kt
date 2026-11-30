@@ -7,7 +7,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Layer 2 — SEMANTICS. What a color MEANS in Layzee Finance (Daak-clean
+ * Layer 2 — SEMANTICS. What a color MEANS in Layzeefin (Daak-clean
  * layout, Money Manager palette, tap-first soul). Screens and components
  * read these, never raw tokens. The palette's signature: income is the
  * brand blue, expense is red, the quick-add + is coral. Selected states

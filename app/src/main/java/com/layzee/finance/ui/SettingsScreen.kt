@@ -1108,7 +1108,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
                         else -> {
                             pendingBackupPassword = pw1
                             showBackupPwDialog = false
-                            safeLaunch { backupLauncher.launch("LayzeeFinance_Backup_${System.currentTimeMillis()}.lzenc") }
+                            safeLaunch { backupLauncher.launch("Layzeefin_Backup_${System.currentTimeMillis()}.lzenc") }
                         }
                     }
                 }) { Text(stringResource(R.string.set_encrypt_save), fontWeight = FontWeight.Bold, color = colors.brand) }

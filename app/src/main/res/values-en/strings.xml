@@ -1,6 +1,6 @@
 <resources>
     <!-- App Name -->
-    <string name="app_name">Layzee Finance</string>
+    <string name="app_name">Layzeefin</string>
 
     <!-- Bottom Navigation -->
     <string name="nav_record">Record</string>
@@ -174,7 +174,7 @@
     <string name="set_lock_repeat_pin">Repeat PIN</string>
     <string name="set_lock_wrong">Wrong PIN, try again</string>
     <string name="set_lock_mismatch">PINs don\'t match, try again</string>
-    <string name="set_lock_unlock">Unlock Layzee Finance</string>
+    <string name="set_lock_unlock">Unlock Layzeefin</string>
     <string name="set_backup_restore">Backup &amp; Restore Data</string>
     <string name="set_encrypted_info">Encrypted backup file (AES-256) — safe to store in the cloud.</string>
     <string name="set_encrypt_save">ENCRYPT &amp; SAVE</string>
@@ -252,6 +252,8 @@
     <string name="chart_line">Line</string>
     <string name="chart_avg_day">Daily avg</string>
     <string name="chart_peak">Peak</string>
+    <string name="chart_actual">actual</string>
+    <string name="chart_pace">budget pace</string>
     <string name="budget_title">%1$s Budget</string>
     <string name="budget_set">Set</string>
     <string name="budget_dialog_title">Monthly Budget</string>

@@ -200,7 +200,7 @@ fun HomeScreen(viewModel: MainViewModel) {
     Column(modifier = Modifier.fillMaxSize()) {
         // Header ringkas & rapi
         // Header: total saldo jadi titik fokus
-        // di tengah layar; label TOTAL SALDO menggantikan teks Layzee Finance.
+        // di tengah layar; label TOTAL SALDO menggantikan teks Layzeefin.
         // Tombol Transfer pindah ke trio di bawah Toko.
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 11.dp),

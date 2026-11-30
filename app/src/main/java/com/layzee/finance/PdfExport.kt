@@ -28,11 +28,11 @@ fun generatePdf(
 ): File {
     val fileName = if (month == null) {
         val today = SimpleDateFormat("yyyyMMdd", Locale.US).format(Date())
-        "LayzeeFinance_$today.pdf"
+        "Layzeefin_$today.pdf"
     } else {
         val cal = Calendar.getInstance().apply { set(month.first, month.second, 1) }
         val monthName = SimpleDateFormat("MMMM", Locale.ENGLISH).format(cal.time)
-        "LayzeeFinance_${monthName}_${month.first}.pdf"
+        "Layzeefin_${monthName}_${month.first}.pdf"
     }
     val periodTitle = if (month == null) {
         "All Time"
@@ -125,7 +125,7 @@ private class PdfReport(val context: Context, val periodTitle: String) {
         curPage = doc.startPage(info)
         canvas = curPage!!.canvas
         canvas.drawRect(0f, 0f, PW.toFloat(), 56f, Paint().apply { color = HEAD_BG })
-        canvas.drawText("LAYZEE FINANCE", M, 24f, pTitle())
+        canvas.drawText("LAYZEEFIN", M, 24f, pTitle())
         canvas.drawText("Export PDF  •  $exportDate", M, 42f, pSub())
         canvas.drawText(periodTitle, PW - M, 32f, pTitle().apply { textAlign = Paint.Align.RIGHT })
         canvas.drawText("Page $pageNo", M, PH - 18f, pFoot())
