@@ -2,4 +2,11 @@
 <resources>
 
     <style name="Theme.LayzeeFinance" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Splash: icon tile green with the white flat mascot, small and centered (design approved by owner). -->
+    <style name="Theme.Layzeefin.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_mascot</item>
+        <item name="postSplashScreenTheme">@style/Theme.LayzeeFinance</item>
+    </style>
 </resources>
