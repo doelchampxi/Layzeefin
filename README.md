@@ -31,15 +31,13 @@
 
 ## Download
 
-<!-- Store badges activate when each listing goes live. -->
+<!-- F-Droid and IzzyOnDroid badges return here when those listings go live. -->
 
 <p>
-  <a href="https://f-droid.org/packages/com.layzee.finance/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height="64"></a>
-  <a href="https://apt.izzysoft.de/fdroid/index/apk/com.layzee.finance"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="64"></a>
-  <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="https://img.shields.io/badge/GitHub-Releases-black?logo=github" alt="GitHub Releases" height="28"></a>
+  <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="docs/assets/get-it-on-github.png" alt="Get it on GitHub" height="64"></a>
 </p>
 
-The same signed APK is published on GitHub Releases and IzzyOnDroid. The F-Droid build is reproducible, so the APK served by F-Droid is identical to the developer-signed APK and updates can cross between sources. Layzeefin can also be tracked with [Obtainium](https://github.com/ImranR98/Obtainium) straight from the Releases page.
+The signed APK is published on GitHub Releases, currently the only download channel. Layzeefin can also be tracked with [Obtainium](https://github.com/ImranR98/Obtainium) straight from the Releases page, so new versions are picked up automatically.
 
 ## Features
 
