@@ -4,8 +4,10 @@ import android.app.DatePickerDialog
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -32,12 +34,10 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -46,10 +46,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
-import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.layzee.finance.ui.TransactionDetailSheet
 import com.layzee.finance.ui.TxDetailData
@@ -630,58 +626,50 @@ fun ReportScreen(viewModel: MainViewModel) {
     }
 
     // Layar penuh: semua transaksi periode berjalan dengan kolom lega.
-    // Jendela dialog diberi perlakuan edge-to-edge yang sama seperti jendela utama,
-    // kalau tidak system bar-nya hitam tidak mengikuti tema.
+    // Digambar sebagai halaman di jendela utama, BUKAN Dialog: jendela dialog
+    // terpisah tidak mewarisi perlakuan edge-to-edge jendela utama, jadi area
+    // system bar-nya hitam tidak mengikuti tema (terbukti di perangkat asli
+    // 1 Des 2026; styling jendela dialog dari dalam komposisi tidak mengubah
+    // itu). Halaman di jendela utama memakai system bar yang sama seperti
+    // semua layar lain di aplikasi.
+    BackHandler(enabled = showAllTxDialog) { showAllTxDialog = false }
     if (showAllTxDialog) {
-        Dialog(onDismissRequest = { showAllTxDialog = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            val dialogView = LocalView.current
-            val lightBars = MaterialTheme.colorScheme.background.luminance() > LIGHT_BACKGROUND_LUMINANCE
-            SideEffect {
-                val window = (dialogView.parent as? DialogWindowProvider)?.window
-                if (window != null) {
-                    WindowCompat.setDecorFitsSystemWindows(window, false)
-                    @Suppress("DEPRECATION")
-                    window.statusBarColor = android.graphics.Color.TRANSPARENT
-                    @Suppress("DEPRECATION")
-                    window.navigationBarColor = android.graphics.Color.TRANSPARENT
-                    WindowCompat.getInsetsController(window, dialogView).apply {
-                        isAppearanceLightStatusBars = lightBars
-                        isAppearanceLightNavigationBars = lightBars
-                    }
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
+            color = MaterialTheme.colorScheme.background
+        ) {
+            Column(modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 16.dp)) {
+                Row(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(stringResource(R.string.rep_all_tx_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = textColor)
+                    IconButton(onClick = { showAllTxDialog = false }) { Icon(PhosphorIcons.Close, contentDescription = null, tint = textColor) }
                 }
-            }
-            Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                Column(modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp)) {
-                    Row(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(stringResource(R.string.rep_all_tx_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = textColor)
-                        IconButton(onClick = { showAllTxDialog = false }) { Icon(PhosphorIcons.Close, contentDescription = null, tint = textColor) }
-                    }
-                    Text(periodLabel, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, modifier = Modifier.padding(bottom = 12.dp))
-                    if (filteredList.isEmpty()) {
-                        Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Text(stringResource(R.string.rep_no_tx), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium) }
-                    } else {
-                        LazyColumn(modifier = Modifier.fillMaxSize()) {
-                            items(filteredList, key = { it.id }) { tx ->
-                                val color = when (tx.type) {
-                                    "Pemasukan" -> colors.income "Pengeluaran" -> colors.expense "Mutasi" -> colors.inkSecondary else -> colors.inkSecondary
-                                }
-                                Column(modifier = Modifier.fillMaxWidth().clickable { }.pointerInput(Unit) { detectTapGestures(onTap = { txDetail = tx }, onLongPress = { txToActOn = tx }) }.padding(vertical = 14.dp)) {
-                                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(tx.categoryName, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyLarge, color = textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                            if (tx.tagName.isNotBlank()) {
-                                                Text(tx.tagName, style = MaterialTheme.typography.bodyMedium, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                            }
-                                        }
-                                        Spacer(modifier = Modifier.width(12.dp))
-                                        Text(formatMoney(context, tx.amount), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Black, color = color, maxLines = 1)
-                                    }
-                                    Spacer(modifier = Modifier.height(6.dp))
-                                    val meta = listOf(formatDateShort(tx.date), walletSuffix(tx), tx.store.takeIf { it.isNotBlank() }, tx.note.takeIf { it.isNotBlank() }).filterNotNull().joinToString(" • ")
-                                    if (meta.isNotBlank()) Text(meta, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                }
-                                HorizontalDivider(color = colors.inkSecondary.copy(alpha = 0.1f), thickness = 1.dp)
+                Text(periodLabel, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, modifier = Modifier.padding(bottom = 12.dp))
+                if (filteredList.isEmpty()) {
+                    Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Text(stringResource(R.string.rep_no_tx), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium) }
+                } else {
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        items(filteredList, key = { it.id }) { tx ->
+                            val color = when (tx.type) {
+                                "Pemasukan" -> colors.income "Pengeluaran" -> colors.expense "Mutasi" -> colors.inkSecondary else -> colors.inkSecondary
                             }
+                            Column(modifier = Modifier.fillMaxWidth().clickable { }.pointerInput(Unit) { detectTapGestures(onTap = { txDetail = tx }, onLongPress = { txToActOn = tx }) }.padding(vertical = 14.dp)) {
+                                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(tx.categoryName, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyLarge, color = textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        if (tx.tagName.isNotBlank()) {
+                                            Text(tx.tagName, style = MaterialTheme.typography.bodyMedium, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        }
+                                    }
+                                    Spacer(modifier = Modifier.width(12.dp))
+                                    Text(formatMoney(context, tx.amount), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Black, color = color, maxLines = 1)
+                                }
+                                Spacer(modifier = Modifier.height(6.dp))
+                                val meta = listOf(formatDateShort(tx.date), walletSuffix(tx), tx.store.takeIf { it.isNotBlank() }, tx.note.takeIf { it.isNotBlank() }).filterNotNull().joinToString(" • ")
+                                if (meta.isNotBlank()) Text(meta, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                            HorizontalDivider(color = colors.inkSecondary.copy(alpha = 0.1f), thickness = 1.dp)
                         }
                     }
                 }
@@ -931,9 +919,6 @@ fun ChartLegend(groupedDataList: List<Pair<String, Long>>, totalVal: Long, selec
         }
     }
 }
-
-/** Latar di atas luminance ini dianggap terang: ikon system bar harus gelap. */
-private const val LIGHT_BACKGROUND_LUMINANCE = 0.5f
 
 /**
  * Satu entri legenda diagram garis. Semua entri dibangun identik: kotak contoh
