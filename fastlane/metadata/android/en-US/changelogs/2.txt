@@ -1,0 +1,3 @@
+New branded splash screen.
+Fixed the black bars on the All Transactions screen by making it a full-screen page.
+PDF and Excel exports now follow the app language, including transaction type names.
