@@ -164,7 +164,7 @@ fun generateXlsx(
         filtered.map { tx ->
             listOf(
                 XCell(excelSerial(tx.date).toString(), STYLE_DATE, false),
-                XCell(tx.type),
+                XCell(localizedTxType(context, tx.type)),
                 XCell(tx.categoryName),
                 XCell(tx.tagName),
                 XCell(tx.note),
@@ -176,7 +176,17 @@ fun generateXlsx(
         }
     val txSheet =
         xSheet(
-            listOf("Tanggal", "Tipe", "Kategori", "Subkategori", "Catatan", "Nominal", "Sumber", "Toko", "Akun"),
+            listOf(
+                context.getString(R.string.exp_date),
+                context.getString(R.string.exp_type),
+                context.getString(R.string.exp_category),
+                context.getString(R.string.exp_subcategory),
+                context.getString(R.string.exp_note),
+                context.getString(R.string.exp_amount),
+                context.getString(R.string.exp_source),
+                context.getString(R.string.exp_store),
+                context.getString(R.string.exp_account)
+            ),
             txRows,
             listOf(13.0, 13.0, 16.0, 16.0, 30.0, 15.0, 10.0, 14.0, 12.0)
         )
@@ -201,7 +211,12 @@ fun generateXlsx(
         }
     val ringSheet =
         xSheet(
-            listOf("Bulan", "Pemasukan", "Pengeluaran", "Neraca"),
+            listOf(
+                context.getString(R.string.exp_month),
+                context.getString(R.string.home_income),
+                context.getString(R.string.home_expense),
+                context.getString(R.string.exp_balance)
+            ),
             ringRows,
             listOf(10.0, 16.0, 16.0, 16.0)
         )
@@ -219,7 +234,12 @@ fun generateXlsx(
         }
     val savSheet =
         xSheet(
-            listOf("Nama", "Target", "Terkumpul", "%"),
+            listOf(
+                context.getString(R.string.exp_name),
+                context.getString(R.string.exp_goal),
+                context.getString(R.string.exp_saved),
+                "%"
+            ),
             savRows,
             listOf(24.0, 16.0, 16.0, 8.0)
         )
@@ -229,19 +249,30 @@ fun generateXlsx(
         debts.map { d ->
             listOf(
                 XCell(d.name),
-                XCell(d.type),
+                XCell(localizedDebtType(context, d.type)),
                 XCell(d.totalAmount.toString(), STYLE_NUM, false),
                 XCell(d.remainingAmount.toString(), STYLE_NUM, false)
             )
         }
     val debtSheet =
         xSheet(
-            listOf("Nama", "Tipe", "Total", "Sisa"),
+            listOf(
+                context.getString(R.string.exp_name),
+                context.getString(R.string.exp_type),
+                context.getString(R.string.exp_total),
+                context.getString(R.string.exp_remaining)
+            ),
             debtRows,
             listOf(24.0, 12.0, 16.0, 16.0)
         )
 
-    val sheets = listOf("Transaksi" to txSheet, "Ringkasan" to ringSheet, "Tabungan" to savSheet, "Hutang" to debtSheet)
+    val sheets =
+        listOf(
+            context.getString(R.string.exp_transactions) to txSheet,
+            context.getString(R.string.exp_sheet_summary) to ringSheet,
+            context.getString(R.string.exp_sheet_savings) to savSheet,
+            context.getString(R.string.exp_sheet_debts) to debtSheet
+        )
 
     val ct = StringBuilder()
     ct.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>")

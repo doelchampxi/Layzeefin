@@ -35,10 +35,10 @@ fun generatePdf(
         "Layzeefin_${monthName}_${month.first}.pdf"
     }
     val periodTitle = if (month == null) {
-        "All Time"
+        context.getString(R.string.exp_all_time)
     } else {
         val cal = Calendar.getInstance().apply { set(month.first, month.second, 1) }
-        SimpleDateFormat("MMMM yyyy", Locale.ENGLISH).format(cal.time)
+        SimpleDateFormat("MMMM yyyy", LocaleHelper.resolveLocale(context)).format(cal.time)
     }
     val r = PdfReport(context, periodTitle)
 
@@ -63,6 +63,25 @@ fun generatePdf(
     FileOutputStream(file).use { r.doc.writeTo(it) }
     r.doc.close()
     return file
+}
+
+/**
+ * Label tampilan tipe buat ekspor. Nilai tersimpan selalu kode Indonesia
+ * ("Pemasukan"/"Pengeluaran"/"Mutasi", "Hutang"/"Piutang") dan logika aplikasi
+ * bertumpu pada teks persis itu, jadi terjemahan HANYA di lapisan tampil ekspor,
+ * datanya tidak pernah diubah.
+ */
+fun localizedTxType(context: Context, type: String): String = when (type) {
+    "Pemasukan" -> context.getString(R.string.home_income)
+    "Pengeluaran" -> context.getString(R.string.home_expense)
+    "Mutasi" -> context.getString(R.string.home_mutasi)
+    else -> type
+}
+
+fun localizedDebtType(context: Context, type: String): String = when (type) {
+    "Hutang" -> context.getString(R.string.exp_debt)
+    "Piutang" -> context.getString(R.string.exp_receivable)
+    else -> type
 }
 
 /** Mesin gambar laporan PDF portrait A4 (595 x 842 pt). */
@@ -117,7 +136,7 @@ private class PdfReport(val context: Context, val periodTitle: String) {
     }
 
     val dateFmt = SimpleDateFormat("dd/MM", Locale.US)
-    val exportDate = SimpleDateFormat("d MMMM yyyy", Locale.ENGLISH).format(Date())
+    val exportDate = SimpleDateFormat("d MMMM yyyy", LocaleHelper.resolveLocale(context)).format(Date())
 
     fun beginPage() {
         pageNo++
@@ -126,9 +145,9 @@ private class PdfReport(val context: Context, val periodTitle: String) {
         canvas = curPage!!.canvas
         canvas.drawRect(0f, 0f, PW.toFloat(), 56f, Paint().apply { color = HEAD_BG })
         canvas.drawText("LAYZEEFIN", M, 24f, pTitle())
-        canvas.drawText("Export PDF  •  $exportDate", M, 42f, pSub())
+        canvas.drawText("${context.getString(R.string.exp_pdf_label)}  •  $exportDate", M, 42f, pSub())
         canvas.drawText(periodTitle, PW - M, 32f, pTitle().apply { textAlign = Paint.Align.RIGHT })
-        canvas.drawText("Page $pageNo", M, PH - 18f, pFoot())
+        canvas.drawText(context.getString(R.string.exp_page, pageNo), M, PH - 18f, pFoot())
         y = 56f + 22f
     }
     fun endPage() {
@@ -235,7 +254,7 @@ private class PdfReport(val context: Context, val periodTitle: String) {
 
     fun sectionTransactions(filtered: List<Transaction>) {
         beginPage()
-        sectionTitle("Transactions")
+        sectionTitle(context.getString(R.string.exp_transactions))
         if (filtered.isEmpty()) {
             canvas.drawText("-", M, y + 14f, pCell().apply { color = MUTED })
             y += 36f
@@ -246,7 +265,7 @@ private class PdfReport(val context: Context, val periodTitle: String) {
         val rows = filtered.map { tx ->
             listOf(
                 dateFmt.format(Date(tx.date)),
-                tx.type,
+                localizedTxType(context, tx.type),
                 tx.categoryName,
                 tx.note,
                 formatMoney(context, tx.amount)
@@ -257,19 +276,25 @@ private class PdfReport(val context: Context, val periodTitle: String) {
         }
         val colors = filtered.map { amountColor(it.type) }
         table(
-            listOf("Date", "Type", "Category", "Note", "Amount"),
+            listOf(
+                context.getString(R.string.exp_date),
+                context.getString(R.string.exp_type),
+                context.getString(R.string.exp_category),
+                context.getString(R.string.exp_note),
+                context.getString(R.string.exp_amount)
+            ),
             widths,
             rows,
             amountCol = 4,
             amountColors = colors,
             rowH = 36f,
-            continuedLabel = "Transactions (continued)",
+            continuedLabel = context.getString(R.string.exp_transactions_continued),
             subRows = subRows
         )
     }
 
     fun sectionSummary(filtered: List<Transaction>, month: Pair<Int, Int>?) {
-        sectionTitle("Monthly Summary")
+        sectionTitle(context.getString(R.string.exp_monthly_summary))
         val byMonth = filtered.groupBy {
             val c = Calendar.getInstance().apply { timeInMillis = it.date }
             String.format(Locale.US, "%04d-%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1)
@@ -277,7 +302,7 @@ private class PdfReport(val context: Context, val periodTitle: String) {
         val rows = byMonth.map { (ym, list) ->
             val parts = ym.split("-")
             val cal = Calendar.getInstance().apply { set(parts[0].toInt(), parts[1].toInt() - 1, 1) }
-            val label = SimpleDateFormat("MMMM yyyy", Locale.ENGLISH).format(cal.time)
+            val label = SimpleDateFormat("MMMM yyyy", LocaleHelper.resolveLocale(context)).format(cal.time)
             val masuk = list.filter { it.type == "Pemasukan" }.sumOf { it.amount }
             val keluar = list.filter { it.type == "Pengeluaran" }.sumOf { it.amount }
             listOf(label, formatMoney(context, masuk), formatMoney(context, keluar), formatMoney(context, masuk - keluar))
@@ -292,12 +317,23 @@ private class PdfReport(val context: Context, val periodTitle: String) {
             val keluar = list.filter { it.type == "Pengeluaran" }.sumOf { it.amount }
             if (masuk - keluar < 0) TERRA else GREEN
         }
-        table(listOf("Month", "Income", "Expense", "Balance"), listOf(160f, 121f, 121f, 121f), rows, amountCol = 3, amountColors = colors)
+        table(
+            listOf(
+                context.getString(R.string.exp_month),
+                context.getString(R.string.home_income),
+                context.getString(R.string.home_expense),
+                context.getString(R.string.exp_balance)
+            ),
+            listOf(160f, 121f, 121f, 121f),
+            rows,
+            amountCol = 3,
+            amountColors = colors
+        )
     }
 
     fun sectionSavings(savings: List<SavingTarget>) {
         if (savings.isEmpty()) return
-        sectionTitle("Savings Targets")
+        sectionTitle(context.getString(R.string.exp_savings_targets))
         val widths = listOf(170f, 95f, 95f, 163f)
         val x0 = M
         val totalW = widths.sum()
@@ -311,7 +347,12 @@ private class PdfReport(val context: Context, val periodTitle: String) {
         fun drawHead() {
             canvas.drawRect(x0, y, x0 + totalW, y + hrh, Paint().apply { color = TABLE_HEAD })
             var x = x0
-            listOf("Target", "Saved", "Goal", "Progress").forEachIndexed { i, h ->
+            listOf(
+                context.getString(R.string.exp_name),
+                context.getString(R.string.exp_saved),
+                context.getString(R.string.exp_goal),
+                context.getString(R.string.exp_progress)
+            ).forEachIndexed { i, h ->
                 canvas.drawText(h, x + 8f, y + 16f, pHead())
                 x += widths[i]
             }
@@ -357,11 +398,27 @@ private class PdfReport(val context: Context, val periodTitle: String) {
 
     fun sectionDebts(debts: List<Debt>) {
         if (debts.isEmpty()) return
-        sectionTitle("Debts & Receivables")
+        sectionTitle(context.getString(R.string.exp_debts_title))
         val rows = debts.map { d ->
-            listOf(d.name, d.type, formatMoney(context, d.totalAmount), formatMoney(context, d.remainingAmount))
+            listOf(
+                d.name,
+                localizedDebtType(context, d.type),
+                formatMoney(context, d.totalAmount),
+                formatMoney(context, d.remainingAmount)
+            )
         }
         val colors = debts.map { TERRA }
-        table(listOf("Name", "Type", "Total", "Remaining"), listOf(200f, 93f, 115f, 115f), rows, amountCol = 3, amountColors = colors)
+        table(
+            listOf(
+                context.getString(R.string.exp_name),
+                context.getString(R.string.exp_type),
+                context.getString(R.string.exp_total),
+                context.getString(R.string.exp_remaining)
+            ),
+            listOf(200f, 93f, 115f, 115f),
+            rows,
+            amountCol = 3,
+            amountColors = colors
+        )
     }
 }
