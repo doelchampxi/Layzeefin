@@ -52,7 +52,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     // saat belanja, total baru bergerak saat tagihan dibayar dari akun biasa (page Utang).
     val totalBalance by derivedStateOf { accounts.filter { it.kind == "BIASA" }.sumOf { it.balance } }
 
-    /** Akun terpilih di form Home (dipakai Yayuk fase 2). */
+    /** Akun terpilih di form Home. */
     var selectedAccountId by mutableStateOf<String?>(null)
 
     // REFACTOR: tidak ada lagi list transaksi global di memori.
@@ -318,7 +318,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // ==========================================
-    // API AKUN DOMPET (untuk UI fase 2 - Yayuk)
+    // API AKUN DOMPET (untuk UI fase 2)
     // ==========================================
 
     /** Hasil hapus akun: diblokir bila saldo != 0 atau masih ada transaksi terkait. */
@@ -607,7 +607,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // ==========================================
-    // API TOKO (untuk UI fase 2 - Yayuk)
+    // API TOKO (untuk UI fase 2)
     // ==========================================
 
     /** Daftar toko: tabel stores (terbaru) + riwayat transaksi (pengisi). Panggil dari IO. */
