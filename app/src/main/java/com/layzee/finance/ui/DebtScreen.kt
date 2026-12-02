@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -155,9 +156,10 @@ fun DebtScreen(viewModel: MainViewModel) {
                                             val perMonth = CardInstallmentMath.monthlyTotal(plan.principal, plan.monthsTotal, plan.monthsPaid.coerceAtMost(plan.monthsTotal - 1), plan.monthlyInterest)
                                             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                                 Column(modifier = Modifier.weight(1f)) {
-                                                    Text(plan.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = textColor, maxLines = 1)
-                                                    Text(stringResource(R.string.debt_inst_progress, plan.monthsPaid, plan.monthsTotal) + " • " + stringResource(R.string.debt_inst_per_month, formatMoneyShort(context, perMonth)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
+                                                    Text(plan.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                    Text(stringResource(R.string.debt_inst_progress, plan.monthsPaid, plan.monthsTotal) + " • " + stringResource(R.string.debt_inst_per_month, formatMoneyShort(context, perMonth)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                                 }
+                                                Spacer(modifier = Modifier.width(12.dp))
                                                 if (plan.monthsPaid < plan.monthsTotal) {
                                                     Button(onClick = {
                                                         cardPlanFor = plan
@@ -226,11 +228,14 @@ fun DebtScreen(viewModel: MainViewModel) {
                                         debt.name,
                                         style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
                                         fontWeight = FontWeight.Bold,
-                                        color = textColor
+                                        color = textColor,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
-                                    Text(stringResource(R.string.debt_remaining, formatMoneyShort(context, debt.remainingAmount), formatMoneyShort(context, debt.totalAmount)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
+                                    Text(stringResource(R.string.debt_remaining, formatMoneyShort(context, debt.remainingAmount), formatMoneyShort(context, debt.totalAmount)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Row {
                                     IconButton(onClick = { debtToEditWarn = debt }, modifier = Modifier.size(36.dp)) { Icon(PhosphorIcons.Edit, null, modifier = Modifier.size(16.dp), tint = colors.inkSecondary) }
                                     IconButton(onClick = { debtToDelete = debt }, modifier = Modifier.size(36.dp)) { Icon(PhosphorIcons.DeleteOutline, null, tint = colors.inkSecondary, modifier = Modifier.size(16.dp)) }

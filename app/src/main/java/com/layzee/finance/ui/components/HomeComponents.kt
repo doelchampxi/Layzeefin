@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.layzee.finance.R
 import com.layzee.finance.ui.icons.PhosphorIcons
@@ -166,10 +167,13 @@ fun TransactionRow(
                 data.title,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
-                color = colors.ink
+                color = colors.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
-            Text(data.subtitle, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
+            Text(data.subtitle, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
+        Spacer(Modifier.width(LayzeeSpacing.md))
         Text(
             data.amountText,
             style = MaterialTheme.typography.bodyLarge,
