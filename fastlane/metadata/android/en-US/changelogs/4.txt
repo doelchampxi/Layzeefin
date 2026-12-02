@@ -1,0 +1,1 @@
+Fixed crowded rows: long names and amounts no longer run into the buttons beside them on the Debts screen, in Settings, and in transaction lists.
