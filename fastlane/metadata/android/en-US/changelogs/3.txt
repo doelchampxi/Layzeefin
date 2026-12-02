@@ -1,0 +1,5 @@
+PIN entry is now smooth: the PIN is checked once at its full length instead of on every keystroke, and the app locks for a while after 5 failed attempts.
+Stronger backups: backup passwords need at least 8 characters with a strength warning, and restoring an old plaintext backup now asks first.
+Refreshed Record form with a larger total balance, slimmer action buttons, and more even spacing.
+New friendly empty states on the Debts, Savings, and Report screens and in transaction details.
+Leftover export files in the cache are now cleaned up automatically.
