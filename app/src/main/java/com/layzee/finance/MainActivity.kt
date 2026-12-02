@@ -37,6 +37,11 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        // Hash PIN format lama tidak lagi diterima: bersihkan paksa supaya
+        // pemilik membuat PIN baru, bukan terkunci selamanya.
+        if (AppLockHelper.hasLegacyPin(this)) AppLockHelper.clearPin(this)
+        // Sisa berkas ekspor teks biasa di cache dibersihkan tiap start.
+        Thread { clearExportCache(this) }.start()
         // FIX: baca mode kunci SEBELUM komposisi pertama — cegah PIN flash sekilas
         LockState.locked = AppLockHelper.getMode(this) != "none"
         enableEdgeToEdge()

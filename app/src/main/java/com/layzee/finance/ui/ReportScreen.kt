@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.layzee.finance.ui.TransactionDetailSheet
 import com.layzee.finance.ui.TxDetailData
+import com.layzee.finance.ui.components.EmptyState
 import com.layzee.finance.ui.icons.PhosphorIcons
 import com.layzee.finance.ui.theme.PieChartColors
 import com.layzee.finance.ui.theme.layzeeColors
@@ -358,7 +359,11 @@ fun ReportScreen(viewModel: MainViewModel) {
             }
 
             if (filteredList.isEmpty()) {
-                Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Text(stringResource(R.string.rep_no_tx), color = colors.inkSecondary, style = MaterialTheme.typography.bodySmall) }
+                EmptyState(
+                    icon = PhosphorIcons.ReceiptLong,
+                    title = stringResource(R.string.rep_no_tx),
+                    subtitle = stringResource(R.string.rep_empty_desc)
+                )
             } else {
                 LazyColumn {
                     items(filteredList, key = { it.id }) { tx ->
@@ -494,7 +499,11 @@ fun ReportScreen(viewModel: MainViewModel) {
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                         Text(formatMoneyShort(context, totalVal), fontWeight = FontWeight.Black, style = MaterialTheme.typography.bodyMedium, color = textColor)
-                                        Text("Total", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
+                                        Text(
+                                            stringResource(R.string.chart_total),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = colors.inkSecondary
+                                        )
                                     }
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                         Text(formatMoneyShort(context, avg), fontWeight = FontWeight.Black, style = MaterialTheme.typography.bodyMedium, color = textColor)
@@ -647,7 +656,11 @@ fun ReportScreen(viewModel: MainViewModel) {
                 }
                 Text(periodLabel, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, modifier = Modifier.padding(bottom = 12.dp))
                 if (filteredList.isEmpty()) {
-                    Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Text(stringResource(R.string.rep_no_tx), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium) }
+                    EmptyState(
+                        icon = PhosphorIcons.ReceiptLong,
+                        title = stringResource(R.string.rep_no_tx),
+                        subtitle = stringResource(R.string.rep_empty_desc)
+                    )
                 } else {
                     LazyColumn(modifier = Modifier.fillMaxSize()) {
                         items(filteredList, key = { it.id }) { tx ->

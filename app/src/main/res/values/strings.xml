@@ -42,6 +42,9 @@
     <!-- Tabungan -->
     <string name="sav_title">Tabungan</string>
     <string name="sav_active">%1$d target aktif</string>
+    <string name="sav_empty_title">Belum ada target tabungan</string>
+    <string name="sav_empty_desc">Bikin target pertamamu biar nabungnya ada arah.</string>
+    <string name="sav_empty_action">Buat Target</string>
     <string name="sav_add">+ Isi</string>
     <string name="sav_withdraw">Tarik</string>
     <string name="sav_new">Tabungan Baru</string>
@@ -79,6 +82,12 @@
     <string name="debt_inst_create">Buat Cicilan</string>
     <string name="debt_inst_pick">Pilih pembelian yang dicicilkan</string>
     <string name="debt_inst_empty">Tidak ada pembelian yang bisa dicicilkan.</string>
+    <string name="debt_empty_title_owe">Belum ada hutang</string>
+    <string name="debt_empty_desc_owe">Catat hutangmu di sini biar tidak ada yang lupa dibayar.</string>
+    <string name="debt_empty_action_owe">Catat Hutang</string>
+    <string name="debt_empty_title_recv">Belum ada piutang</string>
+    <string name="debt_empty_desc_recv">Catat uang yang dipinjam orang lain biar gampang ditagih.</string>
+    <string name="debt_empty_action_recv">Catat Piutang</string>
     <string name="debt_inst_months_label">Lama cicilan (bulan)</string>
     <string name="debt_card_over_limit">Melebihi limit</string>
     <string name="debt_card_detail_plans">RENCANA CICILAN</string>
@@ -137,6 +146,7 @@
     <string name="rep_filter_income">Hanya Pemasukan</string>
     <string name="rep_filter_expense">Hanya Pengeluaran</string>
     <string name="rep_no_tx">Belum ada transaksi.</string>
+    <string name="rep_empty_desc">Transaksi yang kamu catat akan muncul di sini.</string>
     <string name="rep_no_data">Tidak ada data di bulan ini.</string>
     <string name="rep_detail">Rincian Transaksi:</string>
     <string name="rep_total_in">Total Pemasukan: %1$s</string>
@@ -173,6 +183,7 @@
     <string name="set_lock_new_pin">Buat PIN baru (4–6 digit)</string>
     <string name="set_lock_repeat_pin">Ulangi PIN</string>
     <string name="set_lock_wrong">PIN salah, coba lagi</string>
+    <string name="set_lock_locked_out">Terlalu banyak PIN salah. Coba lagi dalam %1$d detik.</string>
     <string name="set_lock_mismatch">PIN tidak sama, ulangi</string>
     <string name="set_lock_unlock">Buka Layzeefin</string>
     <string name="set_backup_restore">Backup &amp; Restore Data</string>
@@ -252,6 +263,7 @@
     <string name="chart_line">Garis</string>
     <string name="chart_avg_day">Rata-rata/hari</string>
     <string name="chart_peak">Puncak</string>
+    <string name="chart_total">Total</string>
     <string name="chart_actual">aktual</string>
     <string name="chart_pace">pace budget</string>
     <string name="budget_title">Budget %1$s</string>
@@ -292,8 +304,12 @@
     <string name="set_backup_success">Backup Terenkripsi Berhasil!</string>
     <string name="set_restore_success">Restore Berhasil! Data Pulih.</string>
     <string name="set_restore_format_error">Format file rusak/salah!</string>
+    <string name="set_restore_plain_title">File backup tidak terenkripsi</string>
+    <string name="set_restore_plain_warn">File ini berisi seluruh data keuanganmu dalam bentuk teks biasa tanpa enkripsi. Restore akan mengganti semua data yang ada sekarang. Lanjutkan hanya bila file ini milikmu sendiri dan berasal dari sumber tepercaya.</string>
+    <string name="set_restore_anyway">Tetap Restore</string>
     <string name="set_saved_to_phone">Berhasil disimpan di memori HP!</string>
-    <string name="set_pw_min">Password minimal 4 karakter.</string>
+    <string name="set_pw_min">Password minimal 8 karakter.</string>
+    <string name="set_pw_weak">Password ini lemah. Password yang lebih panjang dengan campuran huruf, angka, dan simbol jauh lebih aman.</string>
     <string name="set_pw_mismatch">Password tidak sama, cek lagi.</string>
     <string name="set_pw_empty">Password tidak boleh kosong.</string>
     <string name="set_pw_wrong">Password salah atau file rusak.</string>
@@ -351,6 +367,7 @@
     <string name="detail_pill_receivable">PIUTANG</string>
     <string name="detail_pill_saving">TABUNGAN</string>
     <string name="detail_empty">Belum ada riwayat</string>
+    <string name="detail_empty_desc">Riwayat pembayaran akan muncul di sini.</string>
 
     <string name="set_reset_data">Reset Data</string>
     <string name="set_reset_data_sub">Hapus semua &amp; mulai dari nol</string>

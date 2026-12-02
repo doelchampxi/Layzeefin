@@ -809,7 +809,6 @@
     <ID>MaxLineLength:SettingsScreen.kt$title = { Text(stringResource(R.string.set_warning), color = colors.expense, fontWeight = FontWeight.Bold) }</ID>
     <ID>MaxLineLength:SettingsScreen.kt$trailingIcon = { IconButton(onClick = { pwVisible = !pwVisible }) { Icon(if (pwVisible) PhosphorIcons.VisibilityOff else PhosphorIcons.Visibility, contentDescription = null, tint = colors.inkSecondary) } }</ID>
     <ID>MaxLineLength:SettingsScreen.kt$val</ID>
-    <ID>MaxLineLength:SettingsScreen.kt$val tempFile = withContext(Dispatchers.IO) { generateCsv(context, txs, viewModel.accounts.toList(), viewModel.savings) }</ID>
     <ID>MaxLineLength:SettingsScreen.kt$val to = (from + (catDragOffsetY / catPitchPx).roundToInt()).coerceIn(0, dragList.size - 1)</ID>
     <ID>MaxLineLength:SettingsScreen.kt$val to = (from + (tagDragOffsetY / tagItemHeightPx).roundToInt()).coerceIn(0, tags.size - 1)</ID>
     <ID>MaxLineLength:SettingsScreen.kt$visualTransformation = if (pwVisible) VisualTransformation.None else PasswordVisualTransformation()</ID>
@@ -847,7 +846,6 @@
     <ID>UnusedParameter:PdfExport.kt$accounts: List&lt;Account&gt; = emptyList()</ID>
     <ID>UnusedPrivateProperty:ExcelExport.kt$private const val STYLE_DEFAULT = 0</ID>
     <ID>UnusedPrivateProperty:ExcelExport.kt$private const val STYLE_HEADER = 1</ID>
-    <ID>UnusedPrivateProperty:SettingsScreen.kt$val saveFileLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -&gt; uri?.let { scope.launch { try { // REFACTOR: muat transaksi sekali via DB di IO (tidak lagi dari list global di memori) val txs = viewModel.getAllTransactionsOnce() val tempFile = withContext(Dispatchers.IO) { generateCsv(context, txs, viewModel.accounts.toList(), viewModel.savings) } withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(it)?.use { outputStream -&gt; tempFile.inputStream().use { inputStream -&gt; inputStream.copyTo(outputStream) } } } Toast.makeText(context, context.getString(R.string.set_saved_to_phone), Toast.LENGTH_LONG).show() } catch (e: Exception) { Log.e("SettingsScreen", "Simpan csv gagal", e) Toast.makeText(context, context.getString(R.string.msg_save_failed), Toast.LENGTH_LONG).show() } } } }</ID>
     <ID>VariableNaming:PdfExport.kt$PdfReport$// Warna selaras aplikasi val INK = Color.rgb(30, 30, 30)</ID>
     <ID>VariableNaming:PdfExport.kt$PdfReport$val BAR_BG = Color.rgb(230, 233, 231)</ID>
     <ID>VariableNaming:PdfExport.kt$PdfReport$val EMERALD = Color.rgb(16, 122, 87)</ID>

@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.layzee.finance.ui.HistoryDetailSheet
 import com.layzee.finance.ui.HistoryRow
+import com.layzee.finance.ui.components.EmptyState
+import com.layzee.finance.ui.components.EmptyStateAction
 import com.layzee.finance.ui.icons.PhosphorIcons
 import com.layzee.finance.ui.theme.layzeeColors
 import java.util.*
@@ -103,6 +105,7 @@ fun DebtScreen(viewModel: MainViewModel) {
     }) { padding ->
         val shownDebts = viewModel.debts.filter { if (debtTab == 0) it.type == "Hutang" else it.type == "Piutang" }
         val totalSisa = shownDebts.sumOf { it.remainingAmount }
+        val hasCreditAccounts = viewModel.accounts.any { it.kind == "KARTU_KREDIT" || it.kind == "PAYLATER" }
         Column(modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 20.dp, vertical = 12.dp)) {
             Text(stringResource(R.string.debt_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = textColor)
             Text(stringResource(R.string.debt_total_remaining, formatMoneyShort(context, totalSisa)), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
@@ -189,6 +192,27 @@ fun DebtScreen(viewModel: MainViewModel) {
                                 }
                             }
                         }
+                    }
+                }
+                if (shownDebts.isEmpty() && (debtTab == 1 || !hasCreditAccounts)) {
+                    item {
+                        val owe = debtTab == 0
+                        val emptyTitle =
+                            if (owe) R.string.debt_empty_title_owe else R.string.debt_empty_title_recv
+                        val emptyDesc =
+                            if (owe) R.string.debt_empty_desc_owe else R.string.debt_empty_desc_recv
+                        val emptyAction =
+                            if (owe) R.string.debt_empty_action_owe else R.string.debt_empty_action_recv
+                        EmptyState(
+                            icon = PhosphorIcons.Payments,
+                            title = stringResource(emptyTitle),
+                            subtitle = stringResource(emptyDesc),
+                            action =
+                                EmptyStateAction(stringResource(emptyAction)) {
+                                    editProfileData = null
+                                    showProfileDialog = true
+                                }
+                        )
                     }
                 }
                 items(shownDebts) { debt ->

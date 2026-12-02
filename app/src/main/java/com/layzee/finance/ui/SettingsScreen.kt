@@ -183,6 +183,8 @@ fun SettingsScreen(viewModel: MainViewModel) {
     var showBackupPwDialog by remember { mutableStateOf(false) }
     var showRestorePwDialog by remember { mutableStateOf(false) }
     var pendingRestoreBytes by remember { mutableStateOf<ByteArray?>(null) }
+    var showPlainRestoreWarning by remember { mutableStateOf(false) }
+    var pendingPlainRestoreJson by remember { mutableStateOf<String?>(null) }
     var pendingBackupPassword by remember { mutableStateOf("") }
 
     // Loading saat backup/restore (kripto PBKDF2 berat — jangan di main thread)
@@ -253,8 +255,10 @@ fun SettingsScreen(viewModel: MainViewModel) {
                             pendingRestoreBytes = bytes
                             showRestorePwDialog = true
                         } else {
-                            // Kompatibel mundur: backup JSON lama (tanpa enkripsi)
-                            doRestoreJson(String(bytes, Charsets.UTF_8))
+                            // Kompatibel mundur: backup JSON lama (tanpa enkripsi).
+                            // Tidak lagi langsung di-restore: peringatan keras dulu.
+                            pendingPlainRestoreJson = String(bytes, Charsets.UTF_8)
+                            showPlainRestoreWarning = true
                         }
                     }
                 } catch (e: Exception) {
@@ -278,6 +282,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
             try {
                 val tempFile = File(context.cacheDir, exportFileName)
                 context.contentResolver.openOutputStream(it)?.use { outputStream -> tempFile.inputStream().use { inputStream -> inputStream.copyTo(outputStream) } }
+                tempFile.delete()
                 Toast.makeText(context, context.getString(R.string.xlsx_saved), Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
                 Log.e("SettingsScreen", "Simpan xlsx gagal", e)
@@ -290,6 +295,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
             try {
                 val tempFile = File(context.cacheDir, exportFileName)
                 context.contentResolver.openOutputStream(it)?.use { outputStream -> tempFile.inputStream().use { inputStream -> inputStream.copyTo(outputStream) } }
+                tempFile.delete()
                 Toast.makeText(context, context.getString(R.string.xlsx_saved), Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
                 Log.e("SettingsScreen", "Simpan pdf gagal", e)
@@ -297,23 +303,6 @@ fun SettingsScreen(viewModel: MainViewModel) {
             }
         }
     }
-    val saveFileLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
-        uri?.let {
-            scope.launch {
-                try {
-                    // REFACTOR: muat transaksi sekali via DB di IO (tidak lagi dari list global di memori)
-                    val txs = viewModel.getAllTransactionsOnce()
-                    val tempFile = withContext(Dispatchers.IO) { generateCsv(context, txs, viewModel.accounts.toList(), viewModel.savings) }
-                    withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(it)?.use { outputStream -> tempFile.inputStream().use { inputStream -> inputStream.copyTo(outputStream) } } }
-                    Toast.makeText(context, context.getString(R.string.set_saved_to_phone), Toast.LENGTH_LONG).show()
-                } catch (e: Exception) {
-                    Log.e("SettingsScreen", "Simpan csv gagal", e)
-                    Toast.makeText(context, context.getString(R.string.msg_save_failed), Toast.LENGTH_LONG).show()
-                }
-            }
-        }
-    }
-
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(state = outerListState, userScrollEnabled = draggingCatId == null, modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // --- Preferensi: seksi Tampilan / Keamanan (modern, tidak sesak) ---
@@ -1092,6 +1081,14 @@ fun SettingsScreen(viewModel: MainViewModel) {
                         trailingIcon = { IconButton(onClick = { pwVisible = !pwVisible }) { Icon(if (pwVisible) PhosphorIcons.VisibilityOff else PhosphorIcons.Visibility, contentDescription = null, tint = colors.inkSecondary) } },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand)
                     )
+                    if (BackupPasswordPolicy.isAcceptable(pw1) && BackupPasswordPolicy.isWeak(pw1)) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            stringResource(R.string.set_pw_weak),
+                            color = colors.expense,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
                     if (err.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(err, color = colors.expense, style = MaterialTheme.typography.bodyMedium)
@@ -1101,7 +1098,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
             confirmButton = {
                 TextButton(onClick = {
                     when {
-                        pw1.length < 4 -> err = context.getString(R.string.set_pw_min)
+                        !BackupPasswordPolicy.isAcceptable(pw1) -> err = context.getString(R.string.set_pw_min)
 
                         pw1 != pw2 -> err = context.getString(R.string.set_pw_mismatch)
 
@@ -1181,6 +1178,44 @@ fun SettingsScreen(viewModel: MainViewModel) {
                 TextButton(onClick = {
                     showRestorePwDialog = false
                     pendingRestoreBytes = null
+                }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) }
+            }
+        )
+    }
+
+    if (showPlainRestoreWarning) {
+        AlertDialog(
+            onDismissRequest = {
+                showPlainRestoreWarning = false
+                pendingPlainRestoreJson = null
+            },
+            containerColor = surfaceColor,
+            title = {
+                Text(
+                    stringResource(R.string.set_restore_plain_title),
+                    color = textColor,
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    stringResource(R.string.set_restore_plain_warn),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.inkSecondary
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val json = pendingPlainRestoreJson
+                    showPlainRestoreWarning = false
+                    pendingPlainRestoreJson = null
+                    if (json != null) doRestoreJson(json)
+                }) { Text(stringResource(R.string.set_restore_anyway), fontWeight = FontWeight.Bold, color = colors.expense) }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showPlainRestoreWarning = false
+                    pendingPlainRestoreJson = null
                 }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) }
             }
         )

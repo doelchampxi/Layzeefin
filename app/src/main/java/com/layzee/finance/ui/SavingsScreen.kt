@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.layzee.finance.ui.HistoryDetailSheet
 import com.layzee.finance.ui.HistoryRow
+import com.layzee.finance.ui.components.EmptyState
+import com.layzee.finance.ui.components.EmptyStateAction
 import com.layzee.finance.ui.icons.PhosphorIcons
 import com.layzee.finance.ui.theme.layzeeColors
 import java.util.*
@@ -66,6 +68,20 @@ fun SavingsScreen(viewModel: MainViewModel) {
             Text(stringResource(R.string.sav_active, viewModel.savings.size), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
             Spacer(modifier = Modifier.height(12.dp))
             LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (viewModel.savings.isEmpty()) {
+                    item {
+                        EmptyState(
+                            icon = PhosphorIcons.Savings,
+                            title = stringResource(R.string.sav_empty_title),
+                            subtitle = stringResource(R.string.sav_empty_desc),
+                            action =
+                                EmptyStateAction(stringResource(R.string.sav_empty_action)) {
+                                    editProfileData = null
+                                    showProfileDialog = true
+                                }
+                        )
+                    }
+                }
                 items(viewModel.savings) { target ->
                     val pct = if (target.targetAmount > 0) (target.currentAmount * 100 / target.targetAmount).toInt() else 0
                     Card(modifier = Modifier.fillMaxWidth().clickable { savingDetail = target }, shape = RoundedCornerShape(18.dp), elevation = CardDefaults.cardElevation(0.dp), colors = CardDefaults.cardColors(containerColor = surfaceColor)) {

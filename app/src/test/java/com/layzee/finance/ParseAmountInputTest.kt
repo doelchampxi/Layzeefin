@@ -32,11 +32,4 @@ class ParseAmountInputTest {
         assertEquals(7L, parseAmountInput("007"))
         assertEquals(0L, parseAmountInput("0"))
     }
-
-    @Test
-    fun csvFieldQuotesAndEscapes() {
-        assertEquals("\"a;b\"", csvField("a;b"))
-        assertEquals("\"say \"\"hi\"\"\"", csvField("say \"hi\""))
-        assertEquals("\"\"", csvField(""))
-    }
 }

@@ -42,6 +42,9 @@
     <!-- Savings -->
     <string name="sav_title">Savings</string>
     <string name="sav_active">%1$d active goals</string>
+    <string name="sav_empty_title">No savings goals yet</string>
+    <string name="sav_empty_desc">Create your first goal so saving has a direction.</string>
+    <string name="sav_empty_action">Create Goal</string>
     <string name="sav_add">+ Add</string>
     <string name="sav_withdraw">Withdraw</string>
     <string name="sav_new">New Saving Goal</string>
@@ -79,6 +82,12 @@
     <string name="debt_inst_create">Create Installment</string>
     <string name="debt_inst_pick">Choose a purchase to convert</string>
     <string name="debt_inst_empty">No purchases available to convert.</string>
+    <string name="debt_empty_title_owe">No debts yet</string>
+    <string name="debt_empty_desc_owe">Track what you owe here so no payment is ever missed.</string>
+    <string name="debt_empty_action_owe">Add Debt</string>
+    <string name="debt_empty_title_recv">No receivables yet</string>
+    <string name="debt_empty_desc_recv">Track money others borrowed so it is easy to collect.</string>
+    <string name="debt_empty_action_recv">Add Receivable</string>
     <string name="debt_inst_months_label">Installment length (months)</string>
     <string name="debt_card_over_limit">Over limit</string>
     <string name="debt_card_detail_plans">INSTALLMENT PLANS</string>
@@ -137,6 +146,7 @@
     <string name="rep_filter_income">Income Only</string>
     <string name="rep_filter_expense">Expense Only</string>
     <string name="rep_no_tx">No transactions yet.</string>
+    <string name="rep_empty_desc">Transactions you record will appear here.</string>
     <string name="rep_no_data">No data this month.</string>
     <string name="rep_detail">Transaction Details:</string>
     <string name="rep_total_in">Total Income: %1$s</string>
@@ -173,6 +183,7 @@
     <string name="set_lock_new_pin">Create new PIN (4–6 digits)</string>
     <string name="set_lock_repeat_pin">Repeat PIN</string>
     <string name="set_lock_wrong">Wrong PIN, try again</string>
+    <string name="set_lock_locked_out">Too many wrong PINs. Try again in %1$d seconds.</string>
     <string name="set_lock_mismatch">PINs don\'t match, try again</string>
     <string name="set_lock_unlock">Unlock Layzeefin</string>
     <string name="set_backup_restore">Backup &amp; Restore Data</string>
@@ -252,6 +263,7 @@
     <string name="chart_line">Line</string>
     <string name="chart_avg_day">Daily avg</string>
     <string name="chart_peak">Peak</string>
+    <string name="chart_total">Total</string>
     <string name="chart_actual">actual</string>
     <string name="chart_pace">budget pace</string>
     <string name="budget_title">%1$s Budget</string>
@@ -292,8 +304,12 @@
     <string name="set_backup_success">Encrypted backup successful!</string>
     <string name="set_restore_success">Restore successful! Data recovered.</string>
     <string name="set_restore_format_error">Invalid or corrupted file format!</string>
+    <string name="set_restore_plain_title">Unencrypted backup file</string>
+    <string name="set_restore_plain_warn">This file contains all of your financial data as plain text, without encryption. Restoring will replace all of your current data. Continue only if this file is your own and comes from a trusted source.</string>
+    <string name="set_restore_anyway">Restore Anyway</string>
     <string name="set_saved_to_phone">Saved to phone storage!</string>
-    <string name="set_pw_min">Password must be at least 4 characters.</string>
+    <string name="set_pw_min">Password must be at least 8 characters.</string>
+    <string name="set_pw_weak">This password is weak. A longer password mixing letters, numbers, and symbols is much safer.</string>
     <string name="set_pw_mismatch">Passwords don\'t match, please check again.</string>
     <string name="set_pw_empty">Password can\'t be empty.</string>
     <string name="set_pw_wrong">Wrong password or corrupted file.</string>
@@ -351,6 +367,7 @@
     <string name="detail_pill_receivable">RECEIVABLE</string>
     <string name="detail_pill_saving">SAVINGS</string>
     <string name="detail_empty">No history yet</string>
+    <string name="detail_empty_desc">Payment history will appear here.</string>
 
     <string name="set_reset_data">Reset Data</string>
     <string name="set_reset_data_sub">Erase everything &amp; start fresh</string>

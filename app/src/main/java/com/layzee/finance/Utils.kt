@@ -2,6 +2,7 @@ package com.layzee.finance
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.automirrored.filled.List
@@ -15,7 +16,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import java.io.File
-import java.io.FileWriter
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -118,24 +118,32 @@ fun formatMoneyShort(context: Context, amount: Long): String {
     }
 }
 
-// FIX: setiap field teks dibungkus kutip agar aman dari delimiter ';' / baris baru di dalam catatan
-fun csvField(s: String): String = "\"" + s.replace("\"", "\"\"") + "\""
-fun generateCsv(context: Context, txs: List<Transaction>, accounts: List<Account>, savings: List<SavingTarget>): File {
-    val file = File(context.cacheDir, "Layzeefin_Export.csv")
-    val writer = FileWriter(file)
-    writer.append("RINGKASAN SALDO\n")
-    accounts.forEach { writer.append("${csvField(it.name)};${formatMoney(context, it.balance)}\n") }
-    savings.forEach { writer.append("Tabungan ${csvField(it.name)};${formatMoney(context, it.currentAmount)}\n") }
-    writer.append("\nTanggal;Tipe;Kategori;Sub-Kategori;Keterangan;Nominal;Sumber;Toko\n")
-    val df = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
-    txs.forEach { tx ->
-        writer.append("${df.format(Date(tx.date))};${csvField(tx.type)};${csvField(tx.categoryName)};${csvField(tx.tagName)};${csvField(tx.note)};${tx.amount};${csvField(tx.source)};${csvField(tx.store)}\n")
-    }
-    writer.flush()
-    writer.close()
-    return file
+/**
+ * Nama berkas ekspor teks biasa (PDF/XLSX) yang ditulis sementara ke cacheDir.
+ * Akhiran .csv dipertahankan untuk menyapu sisa berkas ekspor CSV dari versi
+ * lama; ekspor CSV sendiri sudah dicabut (tidak pernah tersambung ke UI).
+ */
+internal fun isExportCacheFileName(name: String): Boolean {
+    if (!name.startsWith("Layzeefin_")) return false
+    return name.endsWith(".csv") || name.endsWith(".pdf") || name.endsWith(".xlsx")
 }
-fun shareFile(context: Context, file: File, mime: String = "text/csv") {
+
+/**
+ * Hapus sisa berkas ekspor dari cacheDir. Berkas ekspor berisi data keuangan teks
+ * biasa, jadi tidak boleh menetap: yang dibagikan lewat share sheet dibersihkan
+ * pada start berikutnya, yang disimpan ke HP dihapus langsung sesudah penyalinan.
+ */
+fun clearExportCache(context: Context) {
+    try {
+        context.cacheDir.listFiles()?.forEach { file ->
+            if (file.isFile && isExportCacheFileName(file.name)) file.delete()
+        }
+    } catch (e: SecurityException) {
+        Log.e("Utils", "Bersih cache ekspor gagal", e)
+    }
+}
+
+fun shareFile(context: Context, file: File, mime: String) {
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
     val intent = Intent(Intent.ACTION_SEND).apply {
         type = mime

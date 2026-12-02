@@ -28,3 +28,7 @@ __pycache__/
 
 # Kotlin daemon session data
 .kotlin/
+
+# Local scratch: build logs and one-off data tooling, never shipped
+/build-logs/
+/tools-backup/

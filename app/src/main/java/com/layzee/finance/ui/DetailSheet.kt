@@ -37,6 +37,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.layzee.finance.R
+import com.layzee.finance.ui.components.EmptyState
+import com.layzee.finance.ui.icons.PhosphorIcons
 import com.layzee.finance.ui.theme.layzeeColors
 
 /** Satu baris label-nilai di sheet detail transaksi. */
@@ -183,7 +185,11 @@ fun HistoryDetailSheet(
             }
             Spacer(modifier = Modifier.height(8.dp))
             if (rows.isEmpty()) {
-                Text(stringResource(R.string.detail_empty), style = MaterialTheme.typography.bodyMedium, color = colors.inkSecondary, modifier = Modifier.padding(vertical = 16.dp))
+                EmptyState(
+                    icon = PhosphorIcons.ReceiptLong,
+                    title = stringResource(R.string.detail_empty),
+                    subtitle = stringResource(R.string.detail_empty_desc)
+                )
             } else {
                 LazyColumn(modifier = Modifier.heightIn(max = 380.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     items(rows) { r ->

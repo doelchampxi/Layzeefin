@@ -24,6 +24,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.layzee.finance.ui.icons.PhosphorIcons
 import com.layzee.finance.ui.theme.layzeeColors
+import kotlinx.coroutines.delay
 
 /** Dialog atur PIN baru (2x input). */
 @Composable
@@ -64,11 +65,7 @@ fun PinSetupDialog(onDone: (String) -> Unit, onDismiss: () -> Unit) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 Text(if (step == 0) stringResource(R.string.set_lock_new_pin) else stringResource(R.string.set_lock_repeat_pin), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    repeat(6) { i ->
-                        Box(modifier = Modifier.size(14.dp).background(if (i < input.length) colors.brand else colors.border, CircleShape))
-                    }
-                }
+                PinDots(input.length)
                 if (error.isNotBlank()) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(error, color = colors.brand, style = MaterialTheme.typography.bodySmall)
@@ -132,6 +129,7 @@ fun LockScreen(onUnlocked: () -> Unit) {
     val ctx = LocalContext.current
     var input by remember { mutableStateOf("") }
     var error by remember { mutableStateOf("") }
+    var lockRemainingMs by rememberLockRemainingMsState()
     val mode = remember { AppLockHelper.getMode(ctx) }
 
     fun tryBio() {
@@ -166,22 +164,22 @@ fun LockScreen(onUnlocked: () -> Unit) {
         Spacer(modifier = Modifier.height(8.dp))
         Text(stringResource(R.string.set_lock_enter_pin), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium)
         Spacer(modifier = Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            repeat(6) { i ->
-                Box(modifier = Modifier.size(14.dp).background(if (i < input.length) colors.brand else colors.border, CircleShape))
-            }
-        }
+        PinDots(input.length)
         if (error.isNotBlank()) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(error, color = colors.brand, style = MaterialTheme.typography.bodySmall)
         }
+        LockoutNotice(lockRemainingMs)
         Spacer(modifier = Modifier.height(20.dp))
         PinPad(onDigit = { d ->
-            if (input.length < 6) {
+            lockRemainingMs = AppLockHelper.lockoutRemainingMs(ctx)
+            if (lockRemainingMs <= 0L && input.length < 6) {
                 input += d
-                if (input.length >= 4 && AppLockHelper.checkPin(ctx, input)) {
+                val knownLen = AppLockHelper.pinLength(ctx)
+                if (PinCheckPolicy.shouldCheck(input.length, knownLen) && AppLockHelper.checkPin(ctx, input)) {
                     onUnlocked()
-                } else if (input.length >= 6) {
+                } else if (PinCheckPolicy.shouldFailOut(input.length, knownLen)) {
+                    lockRemainingMs = AppLockHelper.lockoutRemainingMs(ctx)
                     error = ctx.getString(R.string.set_lock_wrong)
                     input = ""
                 }
@@ -201,6 +199,7 @@ fun SettingsAuthDialog(onAuthed: () -> Unit, onDismiss: () -> Unit) {
     val mode = remember { AppLockHelper.getMode(ctx) }
     var input by remember { mutableStateOf("") }
     var error by remember { mutableStateOf("") }
+    var lockRemainingMs by rememberLockRemainingMsState()
 
     fun tryBio() {
         val act = ctx as? FragmentActivity ?: return
@@ -239,23 +238,24 @@ fun SettingsAuthDialog(onAuthed: () -> Unit, onDismiss: () -> Unit) {
                 }
                 Text(stringResource(R.string.set_auth_hint), color = colors.inkSecondary, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    repeat(6) { i ->
-                        Box(modifier = Modifier.size(14.dp).background(if (i < input.length) colors.brand else colors.border, CircleShape))
-                    }
-                }
+                PinDots(input.length)
                 if (error.isNotBlank()) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(error, color = colors.expense, style = MaterialTheme.typography.bodySmall)
                 }
+                LockoutNotice(lockRemainingMs)
                 Spacer(modifier = Modifier.height(12.dp))
                 PinPad(
                     onDigit = { d ->
-                        if (input.length < 6) {
+                        lockRemainingMs = AppLockHelper.lockoutRemainingMs(ctx)
+                        if (lockRemainingMs <= 0L && input.length < 6) {
                             input += d
-                            if (input.length >= 4 && AppLockHelper.checkPin(ctx, input)) {
+                            val knownLen = AppLockHelper.pinLength(ctx)
+                            val checkNow = PinCheckPolicy.shouldCheck(input.length, knownLen)
+                            if (checkNow && AppLockHelper.checkPin(ctx, input)) {
                                 onAuthed()
-                            } else if (input.length >= 6) {
+                            } else if (PinCheckPolicy.shouldFailOut(input.length, knownLen)) {
+                                lockRemainingMs = AppLockHelper.lockoutRemainingMs(ctx)
                                 error = ctx.getString(R.string.set_lock_wrong)
                                 input = ""
                             }
@@ -271,4 +271,51 @@ fun SettingsAuthDialog(onAuthed: () -> Unit, onDismiss: () -> Unit) {
         confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) } }
     )
+}
+
+/** Baris titik indikator PIN: 6 titik, terisi sebanyak digit yang sudah diketik. */
+@Composable
+fun PinDots(
+    inputLength: Int,
+    modifier: Modifier = Modifier
+) {
+    val colors = MaterialTheme.layzeeColors
+    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        repeat(6) { i ->
+            Box(
+                modifier =
+                    Modifier.size(14.dp)
+                        .background(if (i < inputLength) colors.brand else colors.border, CircleShape)
+            )
+        }
+    }
+}
+
+/** State sisa jeda PIN yang menyegarkan dirinya sendiri tiap setengah detik selama terkunci. */
+@Composable
+fun rememberLockRemainingMsState(): MutableLongState {
+    val ctx = LocalContext.current
+    val state = remember { mutableLongStateOf(AppLockHelper.lockoutRemainingMs(ctx)) }
+    LaunchedEffect(state.longValue) {
+        if (state.longValue > 0L) {
+            delay(PinLockout.TICK_MS)
+            state.longValue = AppLockHelper.lockoutRemainingMs(ctx)
+        }
+    }
+    return state
+}
+
+/** Pemberitahuan sisa jeda sesudah PIN salah berulang; kosong bila tidak terkunci. */
+@Composable
+private fun LockoutNotice(remainingMs: Long) {
+    if (remainingMs <= 0L) return
+    val colors = MaterialTheme.layzeeColors
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            stringResource(R.string.set_lock_locked_out, PinLockout.remainingSecondsCeil(remainingMs)),
+            color = colors.expense,
+            style = MaterialTheme.typography.bodySmall
+        )
+    }
 }

@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.layzee.finance.iconForCategory
 import com.layzee.finance.ui.theme.BadgeBlueBg
@@ -141,13 +142,17 @@ fun LayzeePrimaryButton(
     }
 }
 
-/** Calm empty state: soft circle icon, title, one-line hint. */
+/** Optional call-to-action rendered under an [EmptyState]. */
+data class EmptyStateAction(val text: String, val onClick: () -> Unit)
+
+/** Calm empty state: soft circle icon, title, one-line hint, optional action. */
 @Composable
 fun EmptyState(
     icon: ImageVector,
     title: String,
     subtitle: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    action: EmptyStateAction? = null
 ) {
     val colors = MaterialTheme.layzeeColors
     Column(
@@ -163,8 +168,30 @@ fun EmptyState(
             Icon(icon, contentDescription = null, tint = colors.inkSecondary, modifier = Modifier.size(32.dp))
         }
         Spacer(Modifier.height(LayzeeSpacing.lg))
-        Text(title, style = MaterialTheme.typography.titleMedium, color = colors.ink)
+        Text(
+            title,
+            style = MaterialTheme.typography.titleMedium,
+            color = colors.ink,
+            textAlign = TextAlign.Center
+        )
         Spacer(Modifier.height(LayzeeSpacing.xs))
-        Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = colors.inkSecondary)
+        Text(
+            subtitle,
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.inkSecondary,
+            textAlign = TextAlign.Center
+        )
+        if (action != null) {
+            Spacer(Modifier.height(LayzeeSpacing.lg))
+            Button(
+                onClick = action.onClick,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.height(46.dp),
+                elevation = ButtonDefaults.buttonElevation(0.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)
+            ) {
+                Text(action.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
+            }
+        }
     }
 }

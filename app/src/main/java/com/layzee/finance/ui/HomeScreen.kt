@@ -215,7 +215,7 @@ fun HomeScreen(viewModel: MainViewModel) {
             )
             Text(
                 formatMoney(context, viewModel.totalBalance),
-                style = MaterialTheme.typography.headlineLarge,
+                style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.ExtraBold,
                 color = ink,
                 letterSpacing = (-0.5).sp
@@ -223,7 +223,7 @@ fun HomeScreen(viewModel: MainViewModel) {
         }
 
         // Kartu ringkasan bulan berjalan
-        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 5.dp).background(surface, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).background(surface, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("${stringResource(R.string.home_income)} · $monthName", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
                 Text("+ ${formatMoney(context, monthIncome)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.income)
@@ -254,7 +254,14 @@ fun HomeScreen(viewModel: MainViewModel) {
         }
 
         // Kategori: chip satu baris gulir horizontal (muat banyak, halaman tidak memanjang)
-        Text(stringResource(R.string.home_category), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+        Text(
+            stringResource(R.string.home_category),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.inkSecondary,
+            letterSpacing = 1.5.sp,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+        )
         Row(modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             filteredCats.forEach { cat ->
                 val sel = selectedCat?.id == cat.id
@@ -285,7 +292,14 @@ fun HomeScreen(viewModel: MainViewModel) {
         // Subkategori: muncul saat kategori dipilih
         val tags = selectedCat?.tags ?: emptyList()
         if (tags.isNotEmpty()) {
-            Text(stringResource(R.string.home_subcategory), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+            Text(
+                stringResource(R.string.home_subcategory),
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.inkSecondary,
+                letterSpacing = 1.5.sp,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+            )
             Row(modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 tags.forEach { tag ->
                     val sel = selectedTag?.id == tag.id
@@ -306,7 +320,14 @@ fun HomeScreen(viewModel: MainViewModel) {
         }
 
         // Toko (opsional): chip TEKS dari riwayat, 1 baris horizontal scroll
-        Text(stringResource(R.string.home_store_optional), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+        Text(
+            stringResource(R.string.home_store_optional),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.inkSecondary,
+            letterSpacing = 1.5.sp,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+        )
         // Toko yang baru diketik & dipilih ikut tampil sebagai chip meski belum ada di riwayat
         val visibleStores = remember(storeOptions, selectedStore) {
             if (selectedStore.isNotBlank() && storeOptions.none { it.equals(selectedStore, ignoreCase = true) }) {
@@ -405,7 +426,14 @@ fun HomeScreen(viewModel: MainViewModel) {
         }
 
         // Akun sumber dana: chip dinamis dari daftar akun (termasuk kartu kredit & paylater)
-        Text(stringResource(R.string.home_source), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+        Text(
+            stringResource(R.string.home_source),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.inkSecondary,
+            letterSpacing = 1.5.sp,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+        )
         Row(modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             viewModel.accounts.forEach { acc ->
                 AccountChip(
@@ -441,7 +469,7 @@ fun HomeScreen(viewModel: MainViewModel) {
         val todayCal = Calendar.getInstance()
         val selCal = Calendar.getInstance().apply { timeInMillis = selectedDate }
         val isToday = todayCal.get(Calendar.YEAR) == selCal.get(Calendar.YEAR) && todayCal.get(Calendar.DAY_OF_YEAR) == selCal.get(Calendar.DAY_OF_YEAR)
-        Row(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HomeTrioButton(icon = PhosphorIcons.SwapHoriz, label = stringResource(R.string.home_trio_transfer), accent = false, modifier = Modifier.weight(1f)) {
                 val biasaAccs = viewModel.accounts.filter { it.kind == "BIASA" }
                 mutasiFromId = biasaAccs.firstOrNull { it.id == viewModel.selectedAccountId }?.id ?: biasaAccs.firstOrNull()?.id
@@ -494,7 +522,7 @@ fun HomeScreen(viewModel: MainViewModel) {
                 IconButton(onClick = { showCalculator = true }) {
                     Icon(
                         PhosphorIcons.Calculate,
-                        contentDescription = "Kalkulator",
+                        contentDescription = stringResource(R.string.home_calculator),
                         tint = colors.inkSecondary
                     )
                 }
@@ -513,7 +541,7 @@ fun HomeScreen(viewModel: MainViewModel) {
         // Tombol SIMPAN menyatu dengan halaman, duduk di bawah pad angka
         Button(
             onClick = { doSave() },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(58.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(48.dp),
             shape = RoundedCornerShape(18.dp),
             colors =
                 ButtonDefaults.buttonColors(
@@ -524,12 +552,22 @@ fun HomeScreen(viewModel: MainViewModel) {
             if (saveSuccess) {
                 Icon(PhosphorIcons.Check, contentDescription = null, modifier = Modifier.size(20.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(R.string.home_saved), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
+                Text(
+                    stringResource(R.string.home_saved),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 1.sp
+                )
             } else {
-                Text(stringResource(R.string.home_save_btn), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
+                Text(
+                    stringResource(R.string.home_save_btn),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 1.sp
+                )
             }
         }
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(28.dp))
     }
 
     if (showCalculator) {
@@ -597,12 +635,27 @@ fun HomeScreen(viewModel: MainViewModel) {
 fun HomeTrioButton(icon: ImageVector, label: String, accent: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val colors = MaterialTheme.layzeeColors
     Column(
-        modifier = modifier.background(colors.surface, RoundedCornerShape(14.dp)).clip(RoundedCornerShape(14.dp)).clickable { onClick() }.padding(vertical = 12.dp),
+        modifier = modifier
+            .background(colors.surface, RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(14.dp))
+            .clickable { onClick() }
+            .padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp), tint = if (accent) colors.brand else colors.inkSecondary)
-        Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (accent) colors.brand else colors.inkSecondary, maxLines = 1)
+        Icon(
+            icon,
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+            tint = if (accent) colors.brand else colors.inkSecondary
+        )
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = if (accent) colors.brand else colors.inkSecondary,
+            maxLines = 1
+        )
     }
 }
 
