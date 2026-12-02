@@ -523,8 +523,21 @@ fun SettingsScreen(viewModel: MainViewModel) {
                                 }
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(acc.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium, color = textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                    Text(formatMoney(context, acc.balance), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(
+                                        acc.name,
+                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = textColor,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Text(
+                                        formatMoney(context, acc.balance),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.inkSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
                                     if (acc.kind == "KARTU_KREDIT") {
                                         Text(stringResource(R.string.set_acc_card_limit, formatMoneyShort(context, acc.creditLimit)), style = MaterialTheme.typography.bodySmall, color = colors.brand)
                                     }
@@ -623,7 +636,14 @@ fun SettingsScreen(viewModel: MainViewModel) {
                                 )
                             }
                         )
-                        Text(cat.name, color = textColor, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 4.dp))
+                        Text(
+                            cat.name,
+                            color = textColor,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(start = 4.dp)
+                        )
                         Spacer(modifier = Modifier.width(8.dp))
                         Row {
                             IconButton(onClick = { gateSensitive { showEditCatDialog = cat } }) { Icon(PhosphorIcons.Edit, null, tint = colors.inkSecondary) }
@@ -659,7 +679,15 @@ fun SettingsScreen(viewModel: MainViewModel) {
                                 ) {
                                     Icon(PhosphorIcons.Store, null, tint = colors.inkSecondary, modifier = Modifier.size(20.dp))
                                     Spacer(modifier = Modifier.width(12.dp))
-                                    Text(sc.store, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium, color = textColor, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(
+                                        sc.store,
+                                        fontWeight = FontWeight.Medium,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = textColor,
+                                        modifier = Modifier.weight(1f),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Text(context.getString(R.string.set_store_count, sc.count), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
                                     IconButton(onClick = { storeToDeleteSt = sc.store }) { Icon(PhosphorIcons.DeleteOutline, null, tint = colors.expense, modifier = Modifier.size(20.dp)) }

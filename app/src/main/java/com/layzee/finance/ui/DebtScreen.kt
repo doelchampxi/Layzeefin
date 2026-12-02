@@ -154,10 +154,32 @@ fun DebtScreen(viewModel: MainViewModel) {
                                         LinearProgressIndicator(progress = { usedPct }, modifier = Modifier.fillMaxWidth().height(8.dp), color = colors.expense, trackColor = trackBg, strokeCap = StrokeCap.Round)
                                         plans.forEach { plan ->
                                             val perMonth = CardInstallmentMath.monthlyTotal(plan.principal, plan.monthsTotal, plan.monthsPaid.coerceAtMost(plan.monthsTotal - 1), plan.monthlyInterest)
+                                            val progressText = stringResource(
+                                                R.string.debt_inst_progress,
+                                                plan.monthsPaid,
+                                                plan.monthsTotal
+                                            )
+                                            val perMonthText = stringResource(
+                                                R.string.debt_inst_per_month,
+                                                formatMoneyShort(context, perMonth)
+                                            )
                                             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                                 Column(modifier = Modifier.weight(1f)) {
-                                                    Text(plan.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                                    Text(stringResource(R.string.debt_inst_progress, plan.monthsPaid, plan.monthsTotal) + " • " + stringResource(R.string.debt_inst_per_month, formatMoneyShort(context, perMonth)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                    Text(
+                                                        plan.title,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = textColor,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis
+                                                    )
+                                                    Text(
+                                                        "$progressText • $perMonthText",
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = colors.inkSecondary,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis
+                                                    )
                                                 }
                                                 Spacer(modifier = Modifier.width(12.dp))
                                                 if (plan.monthsPaid < plan.monthsTotal) {
@@ -233,7 +255,17 @@ fun DebtScreen(viewModel: MainViewModel) {
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
-                                    Text(stringResource(R.string.debt_remaining, formatMoneyShort(context, debt.remainingAmount), formatMoneyShort(context, debt.totalAmount)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(
+                                        stringResource(
+                                            R.string.debt_remaining,
+                                            formatMoneyShort(context, debt.remainingAmount),
+                                            formatMoneyShort(context, debt.totalAmount)
+                                        ),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = colors.inkSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
                                 }
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Row {
