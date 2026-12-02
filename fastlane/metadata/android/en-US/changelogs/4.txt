@@ -1,1 +1,2 @@
-Fixed crowded rows: long names and amounts no longer run into the buttons beside them on the Debts screen, in Settings, and in transaction lists.
+Crowded rows fixed: long names and amounts no longer run into the buttons beside them on the Debts screen, in Settings, and in transaction lists.
+Report charts and labels now fully follow the app language: the expense and income toggle, month names, peak labels, and the from and to notes no longer stay in Indonesian when the app is set to English. Auto-generated notes for debt payments and manual savings entries follow the app language too.

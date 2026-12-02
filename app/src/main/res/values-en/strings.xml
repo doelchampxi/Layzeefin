@@ -408,4 +408,19 @@
     <string name="exp_sheet_summary">Summary</string>
     <string name="exp_sheet_savings">Savings</string>
     <string name="exp_sheet_debts">Debts</string>
+    <string name="wallet_from">from %1$s</string>
+    <string name="wallet_to">to %1$s</string>
+    <string name="chart_peak_hour">Hour %1$d</string>
+    <string name="chart_peak_day">Day %1$d</string>
+    <string name="cat_other">Other</string>
+    <string name="cat_savings">Savings</string>
+    <string name="tag_debt">Debt/Receivable</string>
+    <string name="note_debt_payoff">Debt paid off: %1$s</string>
+    <string name="note_debt_installment">Debt installment: %1$s</string>
+    <string name="note_recv_payoff">Receivable paid off: %1$s</string>
+    <string name="note_recv_installment">Receivable installment: %1$s</string>
+    <string name="note_debt_received">Borrowed: %1$s</string>
+    <string name="note_recv_given">Lent: %1$s</string>
+    <string name="note_savings_add">Manual top-up</string>
+    <string name="note_savings_withdraw">Manual withdrawal</string>
 </resources>

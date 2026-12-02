@@ -47,13 +47,12 @@ data class BudgetPlan(
     }
 
     /** Label periode, mis. "Oktober 2026" atau "Okt 2026 – Jan 2027". */
-    fun label(): String {
-        val id = Locale("id", "ID")
+    fun label(locale: Locale): String {
         val (st, en) = rangeMillis()
         return if (durationMonths == 1) {
-            SimpleDateFormat("MMMM yyyy", id).format(st)
+            SimpleDateFormat("MMMM yyyy", locale).format(st)
         } else {
-            SimpleDateFormat("MMM yyyy", id).format(st) + " – " + SimpleDateFormat("MMM yyyy", id).format(en)
+            SimpleDateFormat("MMM yyyy", locale).format(st) + " – " + SimpleDateFormat("MMM yyyy", locale).format(en)
         }
     }
 }

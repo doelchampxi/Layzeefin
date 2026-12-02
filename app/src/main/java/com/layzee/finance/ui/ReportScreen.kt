@@ -1,6 +1,7 @@
 package com.layzee.finance
 
 import android.app.DatePickerDialog
+import android.content.Context
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.widget.Toast
@@ -47,6 +48,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.layzee.finance.LocaleHelper
 import com.layzee.finance.ui.TransactionDetailSheet
 import com.layzee.finance.ui.TxDetailData
 import com.layzee.finance.ui.components.EmptyState
@@ -60,13 +62,19 @@ import kotlin.math.sin
 
 // --- LAYAR 4: LAPORAN ---
 
+// 1 Januari 2024 jatuh pada hari Senin; dipakai sebagai jangkar nama hari buat label puncak mingguan.
+private const val WEEKDAY_REF_YEAR = 2024
+
 /** Tambahan subtitle dompet: "dari X" (uang keluar) / "ke X" (uang masuk).
  *  Dilewati untuk Mutasi (catatan sudah "A -> B") & Paylater (bukan dompet). */
-private fun walletSuffix(tx: Transaction): String? {
-    if (tx.type == "Mutasi") return null
+private fun walletSuffix(tx: Transaction, context: Context): String? {
     val src = tx.source.trim()
-    if (src.isBlank() || src.startsWith("Paylater")) return null
-    return if (tx.type == "Pemasukan") "ke $src" else "dari $src"
+    if (tx.type == "Mutasi" || src.isBlank() || src.startsWith("Paylater")) return null
+    return if (tx.type == "Pemasukan") {
+        context.getString(R.string.wallet_to, src)
+    } else {
+        context.getString(R.string.wallet_from, src)
+    }
 }
 
 @Composable
@@ -110,7 +118,7 @@ fun ReportScreen(viewModel: MainViewModel) {
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }
-        val id = Locale("id", "ID")
+        val id = LocaleHelper.resolveLocale(context)
         when (periodType) {
             "Hari" -> {
                 val st = atStartOfDay(cal.clone() as Calendar)
@@ -380,7 +388,11 @@ fun ReportScreen(viewModel: MainViewModel) {
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(tx.tagName, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
-                                val subLine = listOf(walletSuffix(tx), tx.store.takeIf { it.isNotBlank() }, tx.note.takeIf { it.isNotBlank() }).filterNotNull().joinToString(" • ")
+                                val subLine = listOf(
+                                    walletSuffix(tx, context),
+                                    tx.store.takeIf { it.isNotBlank() },
+                                    tx.note.takeIf { it.isNotBlank() }
+                                ).filterNotNull().joinToString(" • ")
                                 if (subLine.isNotBlank()) {
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(subLine, style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -399,7 +411,15 @@ fun ReportScreen(viewModel: MainViewModel) {
                         listOf("Pengeluaran", "Pemasukan").forEach { t ->
                             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { chartViewType = t }.padding(8.dp)) {
                                 RadioButton(selected = chartViewType == t, onClick = { chartViewType = t }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))
-                                Text(t, color = textColor, fontWeight = FontWeight.Medium)
+                                Text(
+                                    if (t == "Pengeluaran") {
+                                        stringResource(R.string.rep_expense)
+                                    } else {
+                                        stringResource(R.string.rep_income)
+                                    },
+                                    color = textColor,
+                                    fontWeight = FontWeight.Medium
+                                )
                             }
                         }
                     }
@@ -426,7 +446,14 @@ fun ReportScreen(viewModel: MainViewModel) {
                                 else -> ((todayMs - pStart) / 86400000L + 1).toInt()
                             }
                             val remainingDays = (totalDays - elapsedDays).coerceAtLeast(0)
-                            BudgetCard(monthLabel = activePlan.label(), spent = spentInPlan, budget = activePlan.amount, remainingDays = remainingDays, onSetBudget = { showBudgetDialog = true }, context = context)
+                            BudgetCard(
+                                monthLabel = activePlan.label(LocaleHelper.resolveLocale(context)),
+                                spent = spentInPlan,
+                                budget = activePlan.amount,
+                                remainingDays = remainingDays,
+                                onSetBudget = { showBudgetDialog = true },
+                                context = context
+                            )
                         } else {
                             BudgetCard(monthLabel = periodLabel, spent = 0L, budget = 0L, remainingDays = 0, onSetBudget = { showBudgetDialog = true }, context = context)
                         }
@@ -457,7 +484,11 @@ fun ReportScreen(viewModel: MainViewModel) {
                                 }
                                 val lineColor = if (chartViewType == "Pemasukan") colors.income else colors.expense
                                 val lineBudget = if (chartViewType == "Pengeluaran" && periodType == "Bulan" && activePlan != null) activePlan.amount else 0L
-                                val monthAbbr = (0..11).map { SimpleDateFormat("MMM", Locale("id", "ID")).format(Calendar.getInstance().apply { set(Calendar.MONTH, it) }.time) }
+                                val monthAbbr = (0..11).map {
+                                    SimpleDateFormat("MMM", LocaleHelper.resolveLocale(context)).format(
+                                        Calendar.getInstance().apply { set(Calendar.MONTH, it) }.time
+                                    )
+                                }
                                 val xLabels = if (periodType == "Tahun") monthAbbr else null
                                 // Pace & aktual memperhitungkan hari/belanja sebelum bulan ini dalam plan multi-bulan
                                 val (paceStart, _) = activePlan?.rangeMillis() ?: (0L to 0L)
@@ -490,10 +521,18 @@ fun ReportScreen(viewModel: MainViewModel) {
                                     "-"
                                 } else {
                                     when (periodType) {
-                                        "Hari" -> "Jam ${maxDay.first - 1}"
-                                        "Minggu" -> listOf("Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min")[maxDay.first - 1]
+                                        "Hari" -> stringResource(R.string.chart_peak_hour, maxDay.first - 1)
+
+                                        "Minggu" -> {
+                                            val monday = Calendar.getInstance().apply { set(WEEKDAY_REF_YEAR, 0, 1) }
+                                            monday.add(Calendar.DAY_OF_MONTH, maxDay.first - 1)
+                                            SimpleDateFormat("EEE", LocaleHelper.resolveLocale(context))
+                                                .format(monday.time)
+                                        }
+
                                         "Tahun" -> monthAbbr[maxDay.first - 1]
-                                        else -> "Tgl ${maxDay.first}"
+
+                                        else -> stringResource(R.string.chart_peak_day, maxDay.first)
                                     }
                                 }
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -543,7 +582,11 @@ fun ReportScreen(viewModel: MainViewModel) {
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(tx.tagName, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
-                                val subLine = listOf(walletSuffix(tx), tx.store.takeIf { it.isNotBlank() }, tx.note.takeIf { it.isNotBlank() }).filterNotNull().joinToString(" • ")
+                                val subLine = listOf(
+                                    walletSuffix(tx, context),
+                                    tx.store.takeIf { it.isNotBlank() },
+                                    tx.note.takeIf { it.isNotBlank() }
+                                ).filterNotNull().joinToString(" • ")
                                 if (subLine.isNotBlank()) {
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(subLine, style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -679,7 +722,12 @@ fun ReportScreen(viewModel: MainViewModel) {
                                     Text(formatMoney(context, tx.amount), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Black, color = color, maxLines = 1)
                                 }
                                 Spacer(modifier = Modifier.height(6.dp))
-                                val meta = listOf(formatDateShort(tx.date), walletSuffix(tx), tx.store.takeIf { it.isNotBlank() }, tx.note.takeIf { it.isNotBlank() }).filterNotNull().joinToString(" • ")
+                                val meta = listOf(
+                                    formatDateShort(tx.date),
+                                    walletSuffix(tx, context),
+                                    tx.store.takeIf { it.isNotBlank() },
+                                    tx.note.takeIf { it.isNotBlank() }
+                                ).filterNotNull().joinToString(" • ")
                                 if (meta.isNotBlank()) Text(meta, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             HorizontalDivider(color = colors.inkSecondary.copy(alpha = 0.1f), thickness = 1.dp)
@@ -709,7 +757,7 @@ fun ReportScreen(viewModel: MainViewModel) {
                     "Pengeluaran" -> stringResource(R.string.rep_expense)
                     else -> stringResource(R.string.home_transfer_title)
                 },
-                sourceText = walletSuffix(tx) ?: tx.source.ifBlank { null },
+                sourceText = walletSuffix(tx, context) ?: tx.source.ifBlank { null },
                 storeText = tx.store.ifBlank { null },
                 noteText = tx.note.ifBlank { null }
             ),

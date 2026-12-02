@@ -398,4 +398,19 @@
     <string name="exp_sheet_summary">Ringkasan</string>
     <string name="exp_sheet_savings">Tabungan</string>
     <string name="exp_sheet_debts">Hutang</string>
+    <string name="wallet_from">dari %1$s</string>
+    <string name="wallet_to">ke %1$s</string>
+    <string name="chart_peak_hour">Jam %1$d</string>
+    <string name="chart_peak_day">Tgl %1$d</string>
+    <string name="cat_other">Lain-lain</string>
+    <string name="cat_savings">Tabungan</string>
+    <string name="tag_debt">Hutang/Piutang</string>
+    <string name="note_debt_payoff">Pelunasan Utang: %1$s</string>
+    <string name="note_debt_installment">Pembayaran Cicilan Utang: %1$s</string>
+    <string name="note_recv_payoff">Pelunasan Piutang: %1$s</string>
+    <string name="note_recv_installment">Terima Cicilan Piutang: %1$s</string>
+    <string name="note_debt_received">Terima Hutang: %1$s</string>
+    <string name="note_recv_given">Beri Piutang: %1$s</string>
+    <string name="note_savings_add">Isi Manual</string>
+    <string name="note_savings_withdraw">Tarik Manual</string>
 </resources>

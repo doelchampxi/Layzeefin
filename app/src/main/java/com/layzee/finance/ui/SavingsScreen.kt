@@ -140,6 +140,9 @@ fun SavingsScreen(viewModel: MainViewModel) {
         // dikeluarkan, sama seperti dialog Transfer. Nabung bukan cara membayar kartu,
         // dan menarik tabungan bukan cara memakai limit paylater.
         val biasaAccs = viewModel.accounts.filter { it.kind == "BIASA" }
+        val savCat = stringResource(R.string.cat_savings)
+        val savNoteAdd = stringResource(R.string.note_savings_add)
+        val savNoteWithdraw = stringResource(R.string.note_savings_withdraw)
         AlertDialog(onDismissRequest = { showTxDialog = false }, containerColor = surfaceColor, title = { Text(if (isAdding) stringResource(R.string.sav_add_dialog) else stringResource(R.string.sav_withdraw_dialog), color = textColor, fontWeight = FontWeight.Bold) }, text = {
             Column {
                 OutlinedTextField(value = inputAmount, onValueChange = { inputAmount = formatAmountField(context, it) }, label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
@@ -181,7 +184,18 @@ fun SavingsScreen(viewModel: MainViewModel) {
                             viewModel.addSaving(currentSaving.copy(currentAmount = currentSaving.currentAmount + amt))
                             viewModel.recordSavingDeposit(activeTarget!!.id, amt, txDate)
                             viewModel.adjustAccountBalance(acc.id, -amt)
-                            viewModel.addTransaction(Transaction(date = txDate, categoryName = "Savings", tagName = activeTarget!!.name, note = "Isi Manual", amount = amt, source = acc.name, accountId = acc.id, type = "Pengeluaran"))
+                            viewModel.addTransaction(
+                                Transaction(
+                                    date = txDate,
+                                    categoryName = savCat,
+                                    tagName = activeTarget!!.name,
+                                    note = savNoteAdd,
+                                    amount = amt,
+                                    source = acc.name,
+                                    accountId = acc.id,
+                                    type = "Pengeluaran"
+                                )
+                            )
                         } else {
                             Toast.makeText(context, context.getString(R.string.msg_insufficient_balance), Toast.LENGTH_SHORT).show()
                         }
@@ -190,7 +204,18 @@ fun SavingsScreen(viewModel: MainViewModel) {
                             viewModel.addSaving(currentSaving.copy(currentAmount = currentSaving.currentAmount - amt))
                             viewModel.recordSavingDeposit(activeTarget!!.id, -amt, txDate)
                             viewModel.adjustAccountBalance(acc.id, amt)
-                            viewModel.addTransaction(Transaction(date = txDate, categoryName = "Savings", tagName = activeTarget!!.name, note = "Tarik Manual", amount = amt, source = acc.name, accountId = acc.id, type = "Pemasukan"))
+                            viewModel.addTransaction(
+                                Transaction(
+                                    date = txDate,
+                                    categoryName = savCat,
+                                    tagName = activeTarget!!.name,
+                                    note = savNoteWithdraw,
+                                    amount = amt,
+                                    source = acc.name,
+                                    accountId = acc.id,
+                                    type = "Pemasukan"
+                                )
+                            )
                         }
                     }
                 }

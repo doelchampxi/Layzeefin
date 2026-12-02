@@ -293,6 +293,12 @@ fun DebtScreen(viewModel: MainViewModel) {
     }
 
     if (showPayDialog != null) {
+        val payCatOther = stringResource(R.string.cat_other)
+        val payTagDebt = stringResource(R.string.tag_debt)
+        val payNotePayoff = stringResource(R.string.note_debt_payoff, showPayDialog!!.name)
+        val payNoteInstallment = stringResource(R.string.note_debt_installment, showPayDialog!!.name)
+        val payNoteRecvPayoff = stringResource(R.string.note_recv_payoff, showPayDialog!!.name)
+        val payNoteRecvInstallment = stringResource(R.string.note_recv_installment, showPayDialog!!.name)
         AlertDialog(onDismissRequest = { showPayDialog = null }, containerColor = surfaceColor, title = { Text(stringResource(R.string.debt_pay_title, debtTypeLabel(showPayDialog!!.type)), color = textColor, fontWeight = FontWeight.Bold) }, text = {
             Column {
                 Text(stringResource(R.string.debt_remaining_is, formatMoney(context, showPayDialog!!.remainingAmount)), color = textColor)
@@ -356,16 +362,27 @@ fun DebtScreen(viewModel: MainViewModel) {
                 run {
                     val isLunas = (currentDebt.remainingAmount - amt == 0L)
                     val noteText = if (debt.type == "Hutang") {
-                        if (isLunas) "Pelunasan Utang: ${debt.name}" else "Pembayaran Cicilan Utang: ${debt.name}"
+                        if (isLunas) payNotePayoff else payNoteInstallment
                     } else {
-                        if (isLunas) "Pelunasan Piutang: ${debt.name}" else "Terima Cicilan Piutang: ${debt.name}"
+                        if (isLunas) payNoteRecvPayoff else payNoteRecvInstallment
                     }
                     if (tType == "Pengeluaran") {
                         viewModel.adjustAccountBalance(pAcc.id, -amt)
                     } else {
                         viewModel.adjustAccountBalance(pAcc.id, amt)
                     }
-                    viewModel.addTransaction(Transaction(date = payDate, categoryName = "Lain-lain", tagName = "Hutang/Piutang", note = noteText, amount = amt, source = pAcc.name, accountId = pAcc.id, type = tType))
+                    viewModel.addTransaction(
+                        Transaction(
+                            date = payDate,
+                            categoryName = payCatOther,
+                            tagName = payTagDebt,
+                            note = noteText,
+                            amount = amt,
+                            source = pAcc.name,
+                            accountId = pAcc.id,
+                            type = tType
+                        )
+                    )
                 }
                 showPayDialog = null
                 payAmount = TextFieldValue("")
@@ -634,6 +651,10 @@ fun DebtScreen(viewModel: MainViewModel) {
         // FIX: default tipe ngikut tab yang lagi aktif (biar piutang ga nyasar ke tab hutang)
         var pType by remember { mutableStateOf(editProfileData?.type ?: if (debtTab == 0) "Hutang" else "Piutang") }
         var pAccountId by remember { mutableStateOf<String?>(null) }
+        val newCatOther = stringResource(R.string.cat_other)
+        val newTagDebt = stringResource(R.string.tag_debt)
+        val newNoteReceived = stringResource(R.string.note_debt_received, pName)
+        val newNoteGiven = stringResource(R.string.note_recv_given, pName)
 
         AlertDialog(onDismissRequest = { showProfileDialog = false }, containerColor = surfaceColor, title = { Text(if (editProfileData == null) stringResource(R.string.debt_new) else stringResource(R.string.debt_edit), color = textColor, fontWeight = FontWeight.Bold) }, text = {
             Column {
@@ -690,10 +711,32 @@ fun DebtScreen(viewModel: MainViewModel) {
                         viewModel.addDebt(Debt(name = pName, totalAmount = totalL, remainingAmount = totalL, type = pType, date = pDate))
                         if (pType == "Hutang") {
                             viewModel.adjustAccountBalance(newAcc.id, totalL)
-                            viewModel.addTransaction(Transaction(date = pDate, categoryName = "Lain-lain", tagName = "Hutang/Piutang", note = "Terima Hutang: $pName", amount = totalL, source = newAcc.name, accountId = newAcc.id, type = "Pemasukan"))
+                            viewModel.addTransaction(
+                                Transaction(
+                                    date = pDate,
+                                    categoryName = newCatOther,
+                                    tagName = newTagDebt,
+                                    note = newNoteReceived,
+                                    amount = totalL,
+                                    source = newAcc.name,
+                                    accountId = newAcc.id,
+                                    type = "Pemasukan"
+                                )
+                            )
                         } else {
                             viewModel.adjustAccountBalance(newAcc.id, -totalL)
-                            viewModel.addTransaction(Transaction(date = pDate, categoryName = "Lain-lain", tagName = "Hutang/Piutang", note = "Beri Piutang: $pName", amount = totalL, source = newAcc.name, accountId = newAcc.id, type = "Pengeluaran"))
+                            viewModel.addTransaction(
+                                Transaction(
+                                    date = pDate,
+                                    categoryName = newCatOther,
+                                    tagName = newTagDebt,
+                                    note = newNoteGiven,
+                                    amount = totalL,
+                                    source = newAcc.name,
+                                    accountId = newAcc.id,
+                                    type = "Pengeluaran"
+                                )
+                            )
                         }
                     } else {
                         val current = viewModel.debts.find { it.id == editProfileData!!.id }
