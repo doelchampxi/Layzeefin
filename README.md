@@ -22,6 +22,7 @@
 <p align="center">
   <a href="#download">Download</a> &bull;
   <a href="#features">Features</a> &bull;
+  <a href="#screenshots">Screenshots</a> &bull;
   <a href="#privacy">Privacy</a> &bull;
   <a href="#verify-the-apk">Verify the APK</a> &bull;
   <a href="#build-from-source">Build from source</a> &bull;
@@ -50,6 +51,19 @@ The signed APK is published on GitHub Releases, currently the only download chan
 - **Backup and restore**: a single encrypted file you create and keep yourself
 - **App lock**: PIN and fingerprint
 - 15 currencies, English and Indonesian UI, light and dark themes
+
+## Screenshots
+
+<p>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="180" alt="Log a transaction"></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="180" alt="Debts and installments"></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="180" alt="Reports and balance"></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="180" alt="Reports"></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="180" alt="Log a transaction, dark theme"></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="180" alt="Savings goals, dark theme"></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="180" alt="All transactions, dark theme"></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="180" alt="Reports, dark theme"></a>
+</p>
 
 ## Privacy
 
