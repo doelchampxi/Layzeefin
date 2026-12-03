@@ -57,77 +57,102 @@ fun SavingsScreen(viewModel: MainViewModel) {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    Scaffold(containerColor = Color.Transparent, snackbarHost = { SnackbarHost(snackbarHostState) }, floatingActionButton = {
-        FloatingActionButton(onClick = {
-            editProfileData = null
-            showProfileDialog = true
-        }, containerColor = colors.fab, contentColor = colors.selectedFg) { Icon(PhosphorIcons.Add, null) }
-    }) { padding ->
-        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 20.dp, vertical = 12.dp)) {
-            Text(stringResource(R.string.sav_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = textColor)
-            Text(stringResource(R.string.sav_active, viewModel.savings.size), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
-            Spacer(modifier = Modifier.height(12.dp))
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (viewModel.savings.isEmpty()) {
-                    item {
-                        EmptyState(
-                            icon = PhosphorIcons.Savings,
-                            title = stringResource(R.string.sav_empty_title),
-                            subtitle = stringResource(R.string.sav_empty_desc),
-                            action =
-                                EmptyStateAction(stringResource(R.string.sav_empty_action)) {
-                                    editProfileData = null
-                                    showProfileDialog = true
-                                }
-                        )
-                    }
+    // Insets jendela dikosongkan: Scaffold utama sudah menanganinya, supaya
+    // padding di sini tidak menggandakan jarak atas dan bawah page.
+    Scaffold(
+        containerColor = Color.Transparent,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            FloatingActionButton(onClick = {
+                editProfileData = null
+                showProfileDialog = true
+            }, containerColor = colors.fab, contentColor = colors.selectedFg) { Icon(PhosphorIcons.Add, null) }
+        }
+    ) { padding ->
+        // Satu LazyColumn buat seluruh page (header jadi item), supaya di
+        // landscape semua bisa digeser dan tidak ada scroll di dalam scroll.
+        LazyColumn(
+            // Jarak page sebagai contentPadding (bukan modifier) supaya tepi
+            // scroll mentok persis ke tepi layar, sama seperti page Report.
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item {
+                Text(
+                    stringResource(R.string.sav_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = textColor
+                )
+            }
+            item {
+                Text(
+                    stringResource(R.string.sav_active, viewModel.savings.size),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.inkSecondary
+                )
+            }
+            if (viewModel.savings.isEmpty()) {
+                item {
+                    EmptyState(
+                        icon = PhosphorIcons.Savings,
+                        title = stringResource(R.string.sav_empty_title),
+                        subtitle = stringResource(R.string.sav_empty_desc),
+                        action =
+                            EmptyStateAction(stringResource(R.string.sav_empty_action)) {
+                                editProfileData = null
+                                showProfileDialog = true
+                            }
+                    )
                 }
-                items(viewModel.savings) { target ->
-                    val pct = if (target.targetAmount > 0) (target.currentAmount * 100 / target.targetAmount).toInt() else 0
-                    Card(modifier = Modifier.fillMaxWidth().clickable { savingDetail = target }, shape = RoundedCornerShape(18.dp), elevation = CardDefaults.cardElevation(0.dp), colors = CardDefaults.cardColors(containerColor = surfaceColor)) {
-                        // FIX: spacing tegas antar seksi, tombol bebas dari garis kartu
-                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                                    Box(modifier = Modifier.background(colors.surfaceSoft, RoundedCornerShape(12.dp)).size(40.dp), contentAlignment = Alignment.Center) {
-                                        Icon(PhosphorIcons.Savings, null, tint = selAccent, modifier = Modifier.size(22.dp))
-                                    }
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Column {
-                                        // Judul diringkas line height-nya (bawaan bodyLarge 24sp bikin
-                                        // nama 2 baris renggang), lalu jeda tetap 4dp ke teks angka.
-                                        Text(
-                                            target.name,
-                                            style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
-                                            fontWeight = FontWeight.Bold,
-                                            color = textColor
-                                        )
-                                        Spacer(modifier = Modifier.height(4.dp))
-                                        Text("${formatMoneyShort(context, target.currentAmount)} / ${formatMoneyShort(context, target.targetAmount)}", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
-                                    }
+            }
+            items(viewModel.savings) { target ->
+                val pct = if (target.targetAmount > 0) (target.currentAmount * 100 / target.targetAmount).toInt() else 0
+                Card(modifier = Modifier.fillMaxWidth().clickable { savingDetail = target }, shape = RoundedCornerShape(18.dp), elevation = CardDefaults.cardElevation(0.dp), colors = CardDefaults.cardColors(containerColor = surfaceColor)) {
+                    // FIX: spacing tegas antar seksi, tombol bebas dari garis kartu
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                                Box(modifier = Modifier.background(colors.surfaceSoft, RoundedCornerShape(12.dp)).size(40.dp), contentAlignment = Alignment.Center) {
+                                    Icon(PhosphorIcons.Savings, null, tint = selAccent, modifier = Modifier.size(22.dp))
                                 }
-                                Text("$pct%", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Black, color = if (pct >= 100) colors.success else textColor)
-                                IconButton(onClick = { savToEditWarn = target }, modifier = Modifier.size(40.dp)) { Icon(PhosphorIcons.Edit, null, modifier = Modifier.size(18.dp), tint = colors.inkSecondary) }
-                                IconButton(onClick = { savToDelete = target }, modifier = Modifier.size(40.dp)) { Icon(PhosphorIcons.DeleteOutline, null, modifier = Modifier.size(18.dp), tint = colors.inkSecondary) }
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column {
+                                    // Judul diringkas line height-nya (bawaan bodyLarge 24sp bikin
+                                    // nama 2 baris renggang), lalu jeda tetap 4dp ke teks angka.
+                                    Text(
+                                        target.name,
+                                        style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
+                                        fontWeight = FontWeight.Bold,
+                                        color = textColor
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text("${formatMoneyShort(context, target.currentAmount)} / ${formatMoneyShort(context, target.targetAmount)}", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
+                                }
                             }
-                            val progress = if (target.targetAmount > 0) target.currentAmount.toFloat() / target.targetAmount else 0f
-                            LinearProgressIndicator(progress = { progress.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().height(8.dp), color = if (pct >= 100) colors.success else selAccent, trackColor = trackBg, strokeCap = StrokeCap.Round)
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Button(onClick = {
-                                    activeTarget = target
-                                    isAdding = true
-                                    txDate = System.currentTimeMillis()
-                                    inputAmount = TextFieldValue("")
-                                    showTxDialog = true
-                                }, modifier = Modifier.weight(1f).height(46.dp), shape = RoundedCornerShape(12.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)) { Text(stringResource(R.string.sav_add), fontWeight = FontWeight.Bold) }
-                                Button(onClick = {
-                                    activeTarget = target
-                                    isAdding = false
-                                    txDate = System.currentTimeMillis()
-                                    inputAmount = TextFieldValue("")
-                                    showTxDialog = true
-                                }, modifier = Modifier.weight(1f).height(46.dp), shape = RoundedCornerShape(12.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.surfaceSoft, contentColor = textColor)) { Text(stringResource(R.string.sav_withdraw), fontWeight = FontWeight.Medium) }
-                            }
+                            Text("$pct%", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Black, color = if (pct >= 100) colors.success else textColor)
+                            IconButton(onClick = { savToEditWarn = target }, modifier = Modifier.size(40.dp)) { Icon(PhosphorIcons.Edit, null, modifier = Modifier.size(18.dp), tint = colors.inkSecondary) }
+                            IconButton(onClick = { savToDelete = target }, modifier = Modifier.size(40.dp)) { Icon(PhosphorIcons.DeleteOutline, null, modifier = Modifier.size(18.dp), tint = colors.inkSecondary) }
+                        }
+                        val progress = if (target.targetAmount > 0) target.currentAmount.toFloat() / target.targetAmount else 0f
+                        LinearProgressIndicator(progress = { progress.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().height(8.dp), color = if (pct >= 100) colors.success else selAccent, trackColor = trackBg, strokeCap = StrokeCap.Round)
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Button(onClick = {
+                                activeTarget = target
+                                isAdding = true
+                                txDate = System.currentTimeMillis()
+                                inputAmount = TextFieldValue("")
+                                showTxDialog = true
+                            }, modifier = Modifier.weight(1f).height(46.dp), shape = RoundedCornerShape(12.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)) { Text(stringResource(R.string.sav_add), fontWeight = FontWeight.Bold) }
+                            Button(onClick = {
+                                activeTarget = target
+                                isAdding = false
+                                txDate = System.currentTimeMillis()
+                                inputAmount = TextFieldValue("")
+                                showTxDialog = true
+                            }, modifier = Modifier.weight(1f).height(46.dp), shape = RoundedCornerShape(12.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.surfaceSoft, contentColor = textColor)) { Text(stringResource(R.string.sav_withdraw), fontWeight = FontWeight.Medium) }
                         }
                     }
                 }

@@ -98,192 +98,218 @@ fun DebtScreen(viewModel: MainViewModel) {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    Scaffold(containerColor = Color.Transparent, snackbarHost = { SnackbarHost(snackbarHostState) }, floatingActionButton = {
-        FloatingActionButton(onClick = {
-            editProfileData = null
-            showProfileDialog = true
-        }, containerColor = colors.fab, contentColor = colors.selectedFg) { Icon(PhosphorIcons.Add, null) }
-    }) { padding ->
+    // Insets jendela dikosongkan: Scaffold utama sudah menanganinya, supaya
+    // padding di sini tidak menggandakan jarak atas dan bawah page.
+    Scaffold(
+        containerColor = Color.Transparent,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            FloatingActionButton(onClick = {
+                editProfileData = null
+                showProfileDialog = true
+            }, containerColor = colors.fab, contentColor = colors.selectedFg) { Icon(PhosphorIcons.Add, null) }
+        }
+    ) { padding ->
         val shownDebts = viewModel.debts.filter { if (debtTab == 0) it.type == "Hutang" else it.type == "Piutang" }
         val totalSisa = shownDebts.sumOf { it.remainingAmount }
         val hasCreditAccounts = viewModel.accounts.any { it.kind == "KARTU_KREDIT" || it.kind == "PAYLATER" }
-        Column(modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 20.dp, vertical = 12.dp)) {
-            Text(stringResource(R.string.debt_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = textColor)
-            Text(stringResource(R.string.debt_total_remaining, formatMoneyShort(context, totalSisa)), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
-            Spacer(modifier = Modifier.height(12.dp))
-            Row(modifier = Modifier.fillMaxWidth().background(trackBg, RoundedCornerShape(999.dp)).padding(4.dp)) {
-                listOf(stringResource(R.string.debt_tab_owe), stringResource(R.string.debt_tab_receivable)).forEachIndexed { i, label ->
-                    val sel = debtTab == i
-                    Box(modifier = Modifier.weight(1f).background(if (sel) textColor else Color.Transparent, RoundedCornerShape(999.dp)).clip(RoundedCornerShape(999.dp)).clickable { debtTab = i }.padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
-                        Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (sel) surfaceColor else colors.inkSecondary)
+        // Satu LazyColumn buat seluruh page (header jadi item), supaya di
+        // landscape semua bisa digeser dan tidak ada scroll di dalam scroll.
+        LazyColumn(
+            // Jarak page sebagai contentPadding (bukan modifier) supaya tepi
+            // scroll mentok persis ke tepi layar, sama seperti page Report.
+            modifier = Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item {
+                Text(
+                    stringResource(R.string.debt_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = textColor
+                )
+            }
+            item {
+                Text(
+                    stringResource(R.string.debt_total_remaining, formatMoneyShort(context, totalSisa)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.inkSecondary
+                )
+            }
+            item {
+                Row(modifier = Modifier.fillMaxWidth().background(trackBg, RoundedCornerShape(999.dp)).padding(4.dp)) {
+                    listOf(stringResource(R.string.debt_tab_owe), stringResource(R.string.debt_tab_receivable)).forEachIndexed { i, label ->
+                        val sel = debtTab == i
+                        Box(modifier = Modifier.weight(1f).background(if (sel) textColor else Color.Transparent, RoundedCornerShape(999.dp)).clip(RoundedCornerShape(999.dp)).clickable { debtTab = i }.padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
+                            Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (sel) surfaceColor else colors.inkSecondary)
+                        }
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(12.dp))
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                // Seksi akun kredit (KARTU KREDIT + PAYLATER): hanya di tab Hutang, per jenis bila ada akunnya
-                if (debtTab == 0) {
-                    listOf("KARTU_KREDIT" to R.string.debt_card_section, "PAYLATER" to R.string.debt_paylater_section).forEach { (kind, titleRes) ->
-                        val groupCards = viewModel.accounts.filter { it.kind == kind }
-                        if (groupCards.isNotEmpty()) {
-                            item {
-                                Text(stringResource(titleRes), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp)
-                            }
-                            items(groupCards) { card ->
-                                val outstanding = (-card.balance).coerceAtLeast(0L)
-                                val usedPct = if (card.creditLimit > 0) (outstanding.toFloat() / card.creditLimit).coerceIn(0f, 1f) else 0f
-                                val plans = viewModel.cardInstallments.filter { it.accountId == card.id }
-                                Card(modifier = Modifier.fillMaxWidth().clickable { cardDetail = card }, shape = RoundedCornerShape(18.dp), elevation = CardDefaults.cardElevation(0.dp), colors = CardDefaults.cardColors(containerColor = surfaceColor)) {
-                                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        Column {
-                                            Text(
-                                                card.name,
-                                                style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
-                                                fontWeight = FontWeight.Bold,
-                                                color = textColor
-                                            )
-                                            Spacer(modifier = Modifier.height(4.dp))
-                                            Text(stringResource(R.string.debt_card_bill_is, formatMoneyShort(context, outstanding), formatMoneyShort(context, card.creditLimit)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
-                                            if (card.creditLimit > 0 && outstanding > card.creditLimit) {
-                                                Text(stringResource(R.string.debt_card_over_limit), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.expense)
-                                            }
-                                            if (card.dueDay in 1..31) {
-                                                Text(stringResource(R.string.debt_card_due, card.dueDay), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
-                                            }
+            // Seksi akun kredit (KARTU KREDIT + PAYLATER): hanya di tab Hutang, per jenis bila ada akunnya
+            if (debtTab == 0) {
+                listOf("KARTU_KREDIT" to R.string.debt_card_section, "PAYLATER" to R.string.debt_paylater_section).forEach { (kind, titleRes) ->
+                    val groupCards = viewModel.accounts.filter { it.kind == kind }
+                    if (groupCards.isNotEmpty()) {
+                        item {
+                            Text(stringResource(titleRes), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.inkSecondary, letterSpacing = 1.5.sp)
+                        }
+                        items(groupCards) { card ->
+                            val outstanding = (-card.balance).coerceAtLeast(0L)
+                            val usedPct = if (card.creditLimit > 0) (outstanding.toFloat() / card.creditLimit).coerceIn(0f, 1f) else 0f
+                            val plans = viewModel.cardInstallments.filter { it.accountId == card.id }
+                            Card(modifier = Modifier.fillMaxWidth().clickable { cardDetail = card }, shape = RoundedCornerShape(18.dp), elevation = CardDefaults.cardElevation(0.dp), colors = CardDefaults.cardColors(containerColor = surfaceColor)) {
+                                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Column {
+                                        Text(
+                                            card.name,
+                                            style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
+                                            fontWeight = FontWeight.Bold,
+                                            color = textColor
+                                        )
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text(stringResource(R.string.debt_card_bill_is, formatMoneyShort(context, outstanding), formatMoneyShort(context, card.creditLimit)), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
+                                        if (card.creditLimit > 0 && outstanding > card.creditLimit) {
+                                            Text(stringResource(R.string.debt_card_over_limit), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = colors.expense)
                                         }
-                                        LinearProgressIndicator(progress = { usedPct }, modifier = Modifier.fillMaxWidth().height(8.dp), color = colors.expense, trackColor = trackBg, strokeCap = StrokeCap.Round)
-                                        plans.forEach { plan ->
-                                            val perMonth = CardInstallmentMath.monthlyTotal(plan.principal, plan.monthsTotal, plan.monthsPaid.coerceAtMost(plan.monthsTotal - 1), plan.monthlyInterest)
-                                            val progressText = stringResource(
-                                                R.string.debt_inst_progress,
-                                                plan.monthsPaid,
-                                                plan.monthsTotal
-                                            )
-                                            val perMonthText = stringResource(
-                                                R.string.debt_inst_per_month,
-                                                formatMoneyShort(context, perMonth)
-                                            )
-                                            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                                Column(modifier = Modifier.weight(1f)) {
-                                                    Text(
-                                                        plan.title,
-                                                        style = MaterialTheme.typography.bodyMedium,
-                                                        fontWeight = FontWeight.Bold,
-                                                        color = textColor,
-                                                        maxLines = 1,
-                                                        overflow = TextOverflow.Ellipsis
-                                                    )
-                                                    Text(
-                                                        "$progressText • $perMonthText",
-                                                        style = MaterialTheme.typography.labelSmall,
-                                                        color = colors.inkSecondary,
-                                                        maxLines = 1,
-                                                        overflow = TextOverflow.Ellipsis
-                                                    )
-                                                }
-                                                Spacer(modifier = Modifier.width(12.dp))
-                                                if (plan.monthsPaid < plan.monthsTotal) {
-                                                    Button(onClick = {
-                                                        cardPlanFor = plan
-                                                        cardFromId = null
-                                                        cardPayDate = System.currentTimeMillis()
-                                                    }, shape = RoundedCornerShape(12.dp), modifier = Modifier.height(38.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)) { Text(stringResource(R.string.debt_inst_pay), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium) }
-                                                    TextButton(onClick = {
-                                                        cardPayoffFor = plan
-                                                        cardFromId = null
-                                                        cardPayDate = System.currentTimeMillis()
-                                                    }) { Text(stringResource(R.string.debt_payoff_short), fontWeight = FontWeight.Bold, color = selAccent, style = MaterialTheme.typography.labelMedium) }
-                                                } else {
-                                                    Text(stringResource(R.string.debt_inst_done), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = colors.success, letterSpacing = 1.sp)
-                                                }
-                                            }
+                                        if (card.dueDay in 1..31) {
+                                            Text(stringResource(R.string.debt_card_due, card.dueDay), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
                                         }
-                                        if (outstanding > 0) {
-                                            Button(onClick = {
-                                                cardBillFor = card
-                                                cardBillAmount = TextFieldValue("")
-                                                cardFromId = null
-                                                cardPayDate = System.currentTimeMillis()
-                                            }, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().height(46.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)) { Text(stringResource(R.string.debt_card_pay_bill), fontWeight = FontWeight.Bold) }
-                                        }
-                                        Button(onClick = {
-                                            cardInstFor = card
-                                            instTxId = null
-                                            instTenorInput = "12"
-                                            instPctInput = ""
-                                        }, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().height(46.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.surfaceSoft, contentColor = textColor)) { Text(stringResource(R.string.debt_inst_create), fontWeight = FontWeight.Bold) }
                                     }
+                                    LinearProgressIndicator(progress = { usedPct }, modifier = Modifier.fillMaxWidth().height(8.dp), color = colors.expense, trackColor = trackBg, strokeCap = StrokeCap.Round)
+                                    plans.forEach { plan ->
+                                        val perMonth = CardInstallmentMath.monthlyTotal(plan.principal, plan.monthsTotal, plan.monthsPaid.coerceAtMost(plan.monthsTotal - 1), plan.monthlyInterest)
+                                        val progressText = stringResource(
+                                            R.string.debt_inst_progress,
+                                            plan.monthsPaid,
+                                            plan.monthsTotal
+                                        )
+                                        val perMonthText = stringResource(
+                                            R.string.debt_inst_per_month,
+                                            formatMoneyShort(context, perMonth)
+                                        )
+                                        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    plan.title,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = textColor,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                Text(
+                                                    "$progressText • $perMonthText",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = colors.inkSecondary,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            }
+                                            Spacer(modifier = Modifier.width(12.dp))
+                                            if (plan.monthsPaid < plan.monthsTotal) {
+                                                Button(onClick = {
+                                                    cardPlanFor = plan
+                                                    cardFromId = null
+                                                    cardPayDate = System.currentTimeMillis()
+                                                }, shape = RoundedCornerShape(12.dp), modifier = Modifier.height(38.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)) { Text(stringResource(R.string.debt_inst_pay), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium) }
+                                                TextButton(onClick = {
+                                                    cardPayoffFor = plan
+                                                    cardFromId = null
+                                                    cardPayDate = System.currentTimeMillis()
+                                                }) { Text(stringResource(R.string.debt_payoff_short), fontWeight = FontWeight.Bold, color = selAccent, style = MaterialTheme.typography.labelMedium) }
+                                            } else {
+                                                Text(stringResource(R.string.debt_inst_done), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = colors.success, letterSpacing = 1.sp)
+                                            }
+                                        }
+                                    }
+                                    if (outstanding > 0) {
+                                        Button(onClick = {
+                                            cardBillFor = card
+                                            cardBillAmount = TextFieldValue("")
+                                            cardFromId = null
+                                            cardPayDate = System.currentTimeMillis()
+                                        }, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().height(46.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)) { Text(stringResource(R.string.debt_card_pay_bill), fontWeight = FontWeight.Bold) }
+                                    }
+                                    Button(onClick = {
+                                        cardInstFor = card
+                                        instTxId = null
+                                        instTenorInput = "12"
+                                        instPctInput = ""
+                                    }, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().height(46.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.surfaceSoft, contentColor = textColor)) { Text(stringResource(R.string.debt_inst_create), fontWeight = FontWeight.Bold) }
                                 }
                             }
                         }
                     }
                 }
-                if (shownDebts.isEmpty() && (debtTab == 1 || !hasCreditAccounts)) {
-                    item {
-                        val owe = debtTab == 0
-                        val emptyTitle =
-                            if (owe) R.string.debt_empty_title_owe else R.string.debt_empty_title_recv
-                        val emptyDesc =
-                            if (owe) R.string.debt_empty_desc_owe else R.string.debt_empty_desc_recv
-                        val emptyAction =
-                            if (owe) R.string.debt_empty_action_owe else R.string.debt_empty_action_recv
-                        EmptyState(
-                            icon = PhosphorIcons.Payments,
-                            title = stringResource(emptyTitle),
-                            subtitle = stringResource(emptyDesc),
-                            action =
-                                EmptyStateAction(stringResource(emptyAction)) {
-                                    editProfileData = null
-                                    showProfileDialog = true
-                                }
-                        )
-                    }
-                }
-                items(shownDebts) { debt ->
-                    val paidPct = if (debt.totalAmount > 0) ((debt.totalAmount - debt.remainingAmount).toFloat() / debt.totalAmount).coerceIn(0f, 1f) else 0f
-                    Card(modifier = Modifier.fillMaxWidth().clickable { debtDetail = debt }, shape = RoundedCornerShape(18.dp), elevation = CardDefaults.cardElevation(0.dp), colors = CardDefaults.cardColors(containerColor = surfaceColor)) {
-                        // FIX: spacing tegas, tombol bayar bebas dari garis kartu
-                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        debt.name,
-                                        style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
-                                        fontWeight = FontWeight.Bold,
-                                        color = textColor,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        stringResource(
-                                            R.string.debt_remaining,
-                                            formatMoneyShort(context, debt.remainingAmount),
-                                            formatMoneyShort(context, debt.totalAmount)
-                                        ),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = colors.inkSecondary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Row {
-                                    IconButton(onClick = { debtToEditWarn = debt }, modifier = Modifier.size(36.dp)) { Icon(PhosphorIcons.Edit, null, modifier = Modifier.size(16.dp), tint = colors.inkSecondary) }
-                                    IconButton(onClick = { debtToDelete = debt }, modifier = Modifier.size(36.dp)) { Icon(PhosphorIcons.DeleteOutline, null, tint = colors.inkSecondary, modifier = Modifier.size(16.dp)) }
-                                }
+            }
+            if (shownDebts.isEmpty() && (debtTab == 1 || !hasCreditAccounts)) {
+                item {
+                    val owe = debtTab == 0
+                    val emptyTitle =
+                        if (owe) R.string.debt_empty_title_owe else R.string.debt_empty_title_recv
+                    val emptyDesc =
+                        if (owe) R.string.debt_empty_desc_owe else R.string.debt_empty_desc_recv
+                    val emptyAction =
+                        if (owe) R.string.debt_empty_action_owe else R.string.debt_empty_action_recv
+                    EmptyState(
+                        icon = PhosphorIcons.Payments,
+                        title = stringResource(emptyTitle),
+                        subtitle = stringResource(emptyDesc),
+                        action =
+                            EmptyStateAction(stringResource(emptyAction)) {
+                                editProfileData = null
+                                showProfileDialog = true
                             }
-                            LinearProgressIndicator(progress = { paidPct }, modifier = Modifier.fillMaxWidth().height(8.dp), color = selAccent, trackColor = trackBg, strokeCap = StrokeCap.Round)
-                            if (debt.remainingAmount > 0) {
-                                Button(onClick = {
-                                    showPayDialog = debt
-                                    payDate = System.currentTimeMillis()
-                                    payAmount = TextFieldValue("")
-                                }, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().height(46.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)) { Text(if (debt.type == "Hutang") stringResource(R.string.debt_pay) else stringResource(R.string.debt_receive), fontWeight = FontWeight.Bold) }
-                            } else {
-                                Box(modifier = Modifier.fillMaxWidth().background(colors.success.copy(alpha = 0.1f), RoundedCornerShape(12.dp)).padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
-                                    Text(stringResource(R.string.debt_paid_off), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = colors.success, letterSpacing = 1.sp)
-                                }
+                    )
+                }
+            }
+            items(shownDebts) { debt ->
+                val paidPct = if (debt.totalAmount > 0) ((debt.totalAmount - debt.remainingAmount).toFloat() / debt.totalAmount).coerceIn(0f, 1f) else 0f
+                Card(modifier = Modifier.fillMaxWidth().clickable { debtDetail = debt }, shape = RoundedCornerShape(18.dp), elevation = CardDefaults.cardElevation(0.dp), colors = CardDefaults.cardColors(containerColor = surfaceColor)) {
+                    // FIX: spacing tegas, tombol bayar bebas dari garis kartu
+                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    debt.name,
+                                    style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 20.sp),
+                                    fontWeight = FontWeight.Bold,
+                                    color = textColor,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    stringResource(
+                                        R.string.debt_remaining,
+                                        formatMoneyShort(context, debt.remainingAmount),
+                                        formatMoneyShort(context, debt.totalAmount)
+                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = colors.inkSecondary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Row {
+                                IconButton(onClick = { debtToEditWarn = debt }, modifier = Modifier.size(36.dp)) { Icon(PhosphorIcons.Edit, null, modifier = Modifier.size(16.dp), tint = colors.inkSecondary) }
+                                IconButton(onClick = { debtToDelete = debt }, modifier = Modifier.size(36.dp)) { Icon(PhosphorIcons.DeleteOutline, null, tint = colors.inkSecondary, modifier = Modifier.size(16.dp)) }
+                            }
+                        }
+                        LinearProgressIndicator(progress = { paidPct }, modifier = Modifier.fillMaxWidth().height(8.dp), color = selAccent, trackColor = trackBg, strokeCap = StrokeCap.Round)
+                        if (debt.remainingAmount > 0) {
+                            Button(onClick = {
+                                showPayDialog = debt
+                                payDate = System.currentTimeMillis()
+                                payAmount = TextFieldValue("")
+                            }, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().height(46.dp), elevation = ButtonDefaults.buttonElevation(0.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.brand, contentColor = colors.selectedFg)) { Text(if (debt.type == "Hutang") stringResource(R.string.debt_pay) else stringResource(R.string.debt_receive), fontWeight = FontWeight.Bold) }
+                        } else {
+                            Box(modifier = Modifier.fillMaxWidth().background(colors.success.copy(alpha = 0.1f), RoundedCornerShape(12.dp)).padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
+                                Text(stringResource(R.string.debt_paid_off), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, color = colors.success, letterSpacing = 1.sp)
                             }
                         }
                     }
