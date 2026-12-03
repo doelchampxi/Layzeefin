@@ -2,6 +2,7 @@ package com.layzee.finance
 
 import android.app.DatePickerDialog
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -22,6 +23,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -195,15 +199,29 @@ fun HomeScreen(viewModel: MainViewModel) {
         }
     }
 
-    // Formulir utama: satu-satunya pintu input. Ronde 11: TANPA scroll sama sekali;
-    // jarak vertikal dirapikan supaya seluruh formulir muat tepat satu layar.
-    Column(modifier = Modifier.fillMaxSize()) {
+    // Formulir utama: satu-satunya pintu input. Di portrait TANPA scroll:
+    // jarak vertikal dikompresi otomatis lewat gapScale bila tumpukan tidak
+    // muat satu layar (font sistem besar atau layar pendek), supaya tombol
+    // SIMPAN tidak pernah terpotong. Di landscape formulir boleh digeser,
+    // karena tingginya tidak akan pernah cukup untuk satu layar penuh.
+    var gapScale by remember { mutableFloatStateOf(1f) }
+    var formHeightPx by remember { mutableIntStateOf(0) }
+    val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val formScrollState = rememberScrollState()
+    LaunchedEffect(isLandscape) {
+        if (isLandscape) gapScale = 1f
+    }
+    Column(
+        modifier = Modifier.fillMaxSize()
+            .onGloballyPositioned { coords -> formHeightPx = coords.size.height }
+            .then(if (isLandscape) Modifier.verticalScroll(formScrollState) else Modifier)
+    ) {
         // Header ringkas & rapi
         // Header: total saldo jadi titik fokus
         // di tengah layar; label TOTAL SALDO menggantikan teks Layzeefin.
         // Tombol Transfer pindah ke trio di bawah Toko.
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 11.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 11.dp * gapScale),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -223,7 +241,13 @@ fun HomeScreen(viewModel: MainViewModel) {
         }
 
         // Kartu ringkasan bulan berjalan
-        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).background(surface, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 8.dp * gapScale)
+                .background(surface, RoundedCornerShape(20.dp))
+                .padding(horizontal = 16.dp, vertical = 12.dp * gapScale),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("${stringResource(R.string.home_income)} · $monthName", style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary)
                 Text("+ ${formatMoney(context, monthIncome)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.income)
@@ -236,7 +260,12 @@ fun HomeScreen(viewModel: MainViewModel) {
         }
 
         // Segmented: Pengeluaran / Pemasukan
-        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 9.dp).background(trackBg, RoundedCornerShape(999.dp)).padding(4.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 9.dp * gapScale)
+                .background(trackBg, RoundedCornerShape(999.dp))
+                .padding(4.dp)
+        ) {
             listOf("Pengeluaran" to expenseLabel, "Pemasukan" to incomeLabel).forEach { (typeVal, label) ->
                 val isSelected = typeSelection == typeVal
                 Box(
@@ -245,7 +274,7 @@ fun HomeScreen(viewModel: MainViewModel) {
                         .clickable {
                             typeSelection = typeVal
                         }
-                        .padding(vertical = 10.dp),
+                        .padding(vertical = 10.dp * gapScale),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(label, fontWeight = FontWeight.Bold, color = if (isSelected) onSelAccent else colors.inkSecondary, style = MaterialTheme.typography.bodyMedium)
@@ -260,7 +289,7 @@ fun HomeScreen(viewModel: MainViewModel) {
             fontWeight = FontWeight.Bold,
             color = colors.inkSecondary,
             letterSpacing = 1.5.sp,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp * gapScale)
         )
         Row(modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             filteredCats.forEach { cat ->
@@ -273,7 +302,7 @@ fun HomeScreen(viewModel: MainViewModel) {
                             selectedCat = cat
                             selectedTag = if (cat.tags.isNotEmpty()) cat.tags[0] else null
                         }
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                        .padding(horizontal = 12.dp, vertical = 8.dp * gapScale),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -298,7 +327,7 @@ fun HomeScreen(viewModel: MainViewModel) {
                 fontWeight = FontWeight.Bold,
                 color = colors.inkSecondary,
                 letterSpacing = 1.5.sp,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp * gapScale)
             )
             Row(modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 tags.forEach { tag ->
@@ -310,7 +339,7 @@ fun HomeScreen(viewModel: MainViewModel) {
                         modifier = Modifier
                             .background(chipBg, RoundedCornerShape(999.dp)).clip(RoundedCornerShape(999.dp))
                             .clickable { selectedTag = tag }
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                            .padding(horizontal = 16.dp, vertical = 10.dp * gapScale),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(tag.name, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = chipText)
@@ -326,7 +355,7 @@ fun HomeScreen(viewModel: MainViewModel) {
             fontWeight = FontWeight.Bold,
             color = colors.inkSecondary,
             letterSpacing = 1.5.sp,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp * gapScale)
         )
         // Toko yang baru diketik & dipilih ikut tampil sebagai chip meski belum ada di riwayat
         val visibleStores = remember(storeOptions, selectedStore) {
@@ -345,7 +374,7 @@ fun HomeScreen(viewModel: MainViewModel) {
                     modifier = Modifier
                         .background(chipBg, RoundedCornerShape(999.dp)).clip(RoundedCornerShape(999.dp))
                         .combinedClickable(onClick = { selectedStore = if (selSt) "" else st }, onLongClick = { storeToDelete = st })
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                        .padding(horizontal = 16.dp, vertical = 10.dp * gapScale),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(st, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = chipText, maxLines = 1)
@@ -358,7 +387,7 @@ fun HomeScreen(viewModel: MainViewModel) {
                         showNewStoreField = !showNewStoreField
                         newStoreInput = ""
                     }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = 16.dp, vertical = 10.dp * gapScale),
                 contentAlignment = Alignment.Center
             ) {
                 Text(stringResource(R.string.home_store_new), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = colors.inkSecondary)
@@ -367,7 +396,7 @@ fun HomeScreen(viewModel: MainViewModel) {
         if (showNewStoreField) {
             val querySt = newStoreInput.trim()
             val suggestions = allStores.filter { it.contains(querySt, ignoreCase = true) && !it.equals(querySt, ignoreCase = true) }.take(5)
-            Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+            Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp * gapScale)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(value = newStoreInput, onValueChange = { newStoreInput = it }, placeholder = { Text(stringResource(R.string.home_store_hint), color = colors.inkSecondary, style = MaterialTheme.typography.labelMedium) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = ink), shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f), singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.ink, unfocusedBorderColor = colors.border))
                     Button(onClick = {
@@ -393,7 +422,7 @@ fun HomeScreen(viewModel: MainViewModel) {
                                 selectedStore = sg
                                 showNewStoreField = false
                                 newStoreInput = ""
-                            }.padding(vertical = 8.dp, horizontal = 4.dp)
+                            }.padding(vertical = 8.dp * gapScale, horizontal = 4.dp)
                         )
                     }
                 }
@@ -432,7 +461,7 @@ fun HomeScreen(viewModel: MainViewModel) {
             fontWeight = FontWeight.Bold,
             color = colors.inkSecondary,
             letterSpacing = 1.5.sp,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp * gapScale)
         )
         Row(modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             viewModel.accounts.forEach { acc ->
@@ -469,7 +498,11 @@ fun HomeScreen(viewModel: MainViewModel) {
         val todayCal = Calendar.getInstance()
         val selCal = Calendar.getInstance().apply { timeInMillis = selectedDate }
         val isToday = todayCal.get(Calendar.YEAR) == selCal.get(Calendar.YEAR) && todayCal.get(Calendar.DAY_OF_YEAR) == selCal.get(Calendar.DAY_OF_YEAR)
-        Row(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .padding(start = 20.dp, end = 20.dp, top = 16.dp * gapScale, bottom = 10.dp * gapScale),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             HomeTrioButton(icon = PhosphorIcons.SwapHoriz, label = stringResource(R.string.home_trio_transfer), accent = false, modifier = Modifier.weight(1f)) {
                 val biasaAccs = viewModel.accounts.filter { it.kind == "BIASA" }
                 mutasiFromId = biasaAccs.firstOrNull { it.id == viewModel.selectedAccountId }?.id ?: biasaAccs.firstOrNull()?.id
@@ -541,7 +574,7 @@ fun HomeScreen(viewModel: MainViewModel) {
         // Tombol SIMPAN menyatu dengan halaman, duduk di bawah pad angka
         Button(
             onClick = { doSave() },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(48.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp * gapScale).height(48.dp),
             shape = RoundedCornerShape(18.dp),
             colors =
                 ButtonDefaults.buttonColors(
@@ -567,7 +600,14 @@ fun HomeScreen(viewModel: MainViewModel) {
                 )
             }
         }
-        Spacer(modifier = Modifier.height(28.dp))
+        Spacer(
+            modifier = Modifier.height(28.dp * gapScale).onGloballyPositioned { coords ->
+                val contentBottom = coords.positionInParent().y + coords.size.height
+                if (!isLandscape && formHeightPx > 0 && contentBottom > formHeightPx + 2) {
+                    gapScale = compressedGapScale(gapScale, contentBottom.toFloat(), formHeightPx.toFloat())
+                }
+            }
+        )
     }
 
     if (showCalculator) {
@@ -628,6 +668,19 @@ fun HomeScreen(viewModel: MainViewModel) {
             TextButton(onClick = { showMutasiDialog = false }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) }
         })
     }
+}
+
+/** Skala jarak vertikal minimum; di bawah ini teks antarbaris jadi terlalu rapat. */
+private const val MIN_GAP_SCALE = 0.3f
+
+/**
+ * Skala jarak vertikal berikutnya. Bila tumpukan konten lebih tinggi dari
+ * ruang yang tersedia, skala diturunkan sebanding dengan lubernya. Skala
+ * tidak pernah naik dan tidak pernah di bawah [MIN_GAP_SCALE].
+ */
+fun compressedGapScale(current: Float, contentBottomPx: Float, availablePx: Float): Float {
+    if (availablePx <= 0f || contentBottomPx <= availablePx) return current
+    return (current * availablePx / contentBottomPx).coerceAtLeast(MIN_GAP_SCALE)
 }
 
 /** Tombol trio Record (Transfer / Tanggal / Catatan): ikon + label; aksen brand saat aktif atau terisi. */
