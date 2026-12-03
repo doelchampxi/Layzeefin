@@ -23,8 +23,8 @@ android {
         applicationId = "com.layzee.finance"
         minSdk = 24
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 5
+        versionName = "1.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -54,6 +54,17 @@ android {
         unitTests {
             // Wajib untuk Robolectric (akses resources + manifest di unit test)
             isIncludeAndroidResources = true
+        }
+    }
+}
+
+// Release output file name: Layzeefin.<version>.release.apk, so a finished
+// build is easy to recognize in Android Studio and in the downloads folder.
+val layzeefinVersionName = android.defaultConfig.versionName ?: "unknown"
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.outputs.forEach { output ->
+            output.outputFileName.set("Layzeefin.$layzeefinVersionName.release.apk")
         }
     }
 }
