@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="https://img.shields.io/github/v/release/doelchampxi/Layzeefin" alt="Latest release"></a>
-  <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPL_v3-blue.svg" alt="License: GPL v3"></a>
+  <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPL_v3%2B-blue.svg" alt="License: GPL v3+"></a>
   <a href="https://github.com/doelchampxi/Layzeefin/actions/workflows/ci.yml"><img src="https://github.com/doelchampxi/Layzeefin/actions/workflows/ci.yml/badge.svg" alt="Build status"></a>
 </p>
 
@@ -119,7 +119,7 @@ Bug reports and feature requests are welcome in the Issues tab. Pull requests ar
 
 ## License
 
-Layzeefin is free software, licensed under the [GNU General Public License v3.0](LICENSE).
+Layzeefin is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
 ## Acknowledgments
 
