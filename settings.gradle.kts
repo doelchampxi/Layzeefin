@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LayzeeFinance"
+rootProject.name = "Layzeefin"
 include(":app")
