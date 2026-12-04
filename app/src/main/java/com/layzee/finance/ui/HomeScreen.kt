@@ -23,8 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -32,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.layzee.finance.ui.components.AccountChip
@@ -200,21 +200,55 @@ fun HomeScreen(viewModel: MainViewModel) {
     }
 
     // Formulir utama: satu-satunya pintu input. Di portrait TANPA scroll:
-    // jarak vertikal dikompresi otomatis lewat gapScale bila tumpukan tidak
-    // muat satu layar (font sistem besar atau layar pendek), supaya tombol
-    // SIMPAN tidak pernah terpotong. Di landscape formulir boleh digeser,
-    // karena tingginya tidak akan pernah cukup untuk satu layar penuh.
+    // tinggi alami tumpukan diukur pada tahap layout (batas atas dilonggarkan)
+    // lalu jarak vertikal dikompresi sekali lewat gapScale sampai pas satu
+    // layar, supaya tidak ada elemen yang teremas Column (font sistem besar
+    // atau layar pendek). Bila skala menyentuh lantai, mode ringkas mengecilkan
+    // teks saldo dan nominal. Di landscape formulir boleh digeser, karena
+    // tingginya tidak akan pernah cukup untuk satu layar penuh.
     var gapScale by remember { mutableFloatStateOf(1f) }
-    var formHeightPx by remember { mutableIntStateOf(0) }
+    var compact by remember { mutableStateOf(false) }
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val formScrollState = rememberScrollState()
     LaunchedEffect(isLandscape) {
         if (isLandscape) gapScale = 1f
     }
     Column(
-        modifier = Modifier.fillMaxSize()
-            .onGloballyPositioned { coords -> formHeightPx = coords.size.height }
-            .then(if (isLandscape) Modifier.verticalScroll(formScrollState) else Modifier)
+        modifier = Modifier.layout { measurable, constraints ->
+            // Ukur tumpukan pada tinggi alaminya (batas atas dilonggarkan),
+            // lalu hitung skala celah dari defisit terhadap ruang induk.
+            val placeable = measurable.measure(
+                if (isLandscape) {
+                    constraints
+                } else {
+                    constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity)
+                }
+            )
+            if (!isLandscape && constraints.maxHeight != Constraints.Infinity && placeable.height > 0) {
+                // Total celah vertikal berskala pada skala 1 (dp),
+                // mengikuti seksi yang sedang tampil.
+                var totalGapDp = BASE_VERTICAL_GAP_DP
+                if (selectedCat?.tags?.isNotEmpty() == true) totalGapDp += SUBCATEGORY_GAP_DP
+                if (showNewStoreField) totalGapDp += NEW_STORE_GAP_DP
+                val target = adaptiveGapScale(
+                    placeable.height.toFloat(),
+                    constraints.maxHeight.toFloat(),
+                    totalGapDp.dp.toPx(),
+                    gapScale
+                )
+                if (kotlin.math.abs(target - gapScale) > GAP_SCALE_EPSILON) gapScale = target
+                if (!compact && target <= COMPACT_ON_SCALE) {
+                    compact = true
+                } else if (compact && target >= COMPACT_OFF_SCALE) {
+                    compact = false
+                }
+            }
+            layout(placeable.width, minOf(placeable.height, constraints.maxHeight)) {
+                placeable.placeRelative(0, 0)
+            }
+        }
+            .fillMaxWidth()
+            .then(if (isLandscape) Modifier.fillMaxSize().verticalScroll(formScrollState) else Modifier)
     ) {
         // Header ringkas & rapi
         // Header: total saldo jadi titik fokus
@@ -233,7 +267,11 @@ fun HomeScreen(viewModel: MainViewModel) {
             )
             Text(
                 formatMoney(context, viewModel.totalBalance),
-                style = MaterialTheme.typography.displaySmall,
+                style = if (compact) {
+                    MaterialTheme.typography.headlineMedium
+                } else {
+                    MaterialTheme.typography.displaySmall
+                },
                 fontWeight = FontWeight.ExtraBold,
                 color = ink,
                 letterSpacing = (-0.5).sp
@@ -529,12 +567,22 @@ fun HomeScreen(viewModel: MainViewModel) {
                     Text(
                         "0",
                         color = colors.inkSecondary.copy(alpha = 0.4f),
-                        style = MaterialTheme.typography.displayMedium
+                        style = if (compact) {
+                            MaterialTheme.typography.displaySmall
+                        } else {
+                            MaterialTheme.typography.displayMedium
+                        }
                     )
                 }
             },
             textStyle =
-                MaterialTheme.typography.displayMedium.copy(color = ink, textAlign = TextAlign.Center),
+                (
+                    if (compact) {
+                        MaterialTheme.typography.displaySmall
+                    } else {
+                        MaterialTheme.typography.displayMedium
+                    }
+                    ).copy(color = ink, textAlign = TextAlign.Center),
             modifier =
                 Modifier
                     .fillMaxWidth()
@@ -600,14 +648,7 @@ fun HomeScreen(viewModel: MainViewModel) {
                 )
             }
         }
-        Spacer(
-            modifier = Modifier.height(28.dp * gapScale).onGloballyPositioned { coords ->
-                val contentBottom = coords.positionInParent().y + coords.size.height
-                if (!isLandscape && formHeightPx > 0 && contentBottom > formHeightPx + 2) {
-                    gapScale = compressedGapScale(gapScale, contentBottom.toFloat(), formHeightPx.toFloat())
-                }
-            }
-        )
+        Spacer(modifier = Modifier.height(28.dp * gapScale))
     }
 
     if (showCalculator) {
@@ -673,14 +714,36 @@ fun HomeScreen(viewModel: MainViewModel) {
 /** Skala jarak vertikal minimum; di bawah ini teks antarbaris jadi terlalu rapat. */
 private const val MIN_GAP_SCALE = 0.3f
 
+/** Total celah vertikal formulir yang selalu tampil, pada skala 1 (dp). */
+private const val BASE_VERTICAL_GAP_DP = 274f
+
+/** Tambahan celah vertikal saat baris subkategori tampil, pada skala 1 (dp). */
+private const val SUBCATEGORY_GAP_DP = 40f
+
+/** Tambahan celah vertikal saat formulir toko baru terbuka, pada skala 1 (dp). */
+private const val NEW_STORE_GAP_DP = 16f
+
+/** Selisih skala terkecil yang dianggap perubahan; di bawah ini state tidak ditulis ulang. */
+private const val GAP_SCALE_EPSILON = 0.01f
+
+/** Mode ringkas menyala saat skala hasil hitung menyentuh lantai minimum. */
+private const val COMPACT_ON_SCALE = 0.31f
+
+/** Mode ringkas baru mati setelah skala pulih jauh di atas lantai (hysteresis). */
+private const val COMPACT_OFF_SCALE = 0.45f
+
 /**
- * Skala jarak vertikal berikutnya. Bila tumpukan konten lebih tinggi dari
- * ruang yang tersedia, skala diturunkan sebanding dengan lubernya. Skala
- * tidak pernah naik dan tidak pernah di bawah [MIN_GAP_SCALE].
+ * Skala jarak vertikal yang membuat tumpukan formulir pas mengisi ruang yang
+ * tersedia, dihitung sekali dari tinggi alami konten. Tinggi alami terurai
+ * jadi bagian tetap dan celah yang diskala: alami = tetap + skala * total
+ * celah. Skala target menyelesaikan tetap + skala * total celah = ruang
+ * tersedia, dibatasi [MIN_GAP_SCALE]..1. Idempoten: pengukuran ulang pada
+ * skala hasil memberi skala yang sama, jadi tidak ada osilasi antar frame.
  */
-fun compressedGapScale(current: Float, contentBottomPx: Float, availablePx: Float): Float {
-    if (availablePx <= 0f || contentBottomPx <= availablePx) return current
-    return (current * availablePx / contentBottomPx).coerceAtLeast(MIN_GAP_SCALE)
+fun adaptiveGapScale(naturalPx: Float, availablePx: Float, totalGapPx: Float, currentScale: Float): Float {
+    if (availablePx <= 0f || totalGapPx <= 0f) return currentScale
+    val fixedPx = naturalPx - currentScale * totalGapPx
+    return ((availablePx - fixedPx) / totalGapPx).coerceIn(MIN_GAP_SCALE, 1f)
 }
 
 /** Tombol trio Record (Transfer / Tanggal / Catatan): ikon + label; aksen brand saat aktif atau terisi. */
