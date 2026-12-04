@@ -108,6 +108,8 @@ dependencies {
     // Tahap 2: LeakCanary (debug saja, tanpa perubahan kode) + Robolectric (unit test di JVM)
     debugImplementation(libs.leakcanary.android)
     testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
 // Paparazzi: workaround untuk Gradle 9 (https://github.com/cashapp/paparazzi/issues/2111)
 // — HTML test report memakai internal Gradle API yang sudah pindah di Gradle 9.
