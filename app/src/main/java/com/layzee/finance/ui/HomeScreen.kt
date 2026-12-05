@@ -213,6 +213,22 @@ fun HomeScreen(viewModel: MainViewModel) {
     // tingginya tidak akan pernah cukup untuk satu layar penuh.
     var gapScale by remember { mutableFloatStateOf(1f) }
     var compact by remember { mutableStateOf(false) }
+    // Saran toko buat field toko baru; dihitung di sini (bukan di dalam
+    // konten) supaya jumlahnya bisa masuk tanda tangan skala celah.
+    val newStoreSuggestions = if (!showNewStoreField) {
+        emptyList()
+    } else {
+        val querySt = newStoreInput.trim()
+        allStores.filter { it.contains(querySt, ignoreCase = true) && !it.equals(querySt, ignoreCase = true) }.take(5)
+    }
+
+    // Tanda tangan input yang menentukan skala celah (ruang tersedia, total
+    // celah, orientasi, seksi yang tampil). Skala hanya dihitung ulang bila
+    // tanda tangan ini berubah: tinggi alami yang terukur berayun ~12-14dp
+    // tiap frame tanpa sebab yang jelas, dan bila tiap ayunan menulis ulang
+    // gapScale, layar berkedip 60x/detik. Dengan pembekuan ini goyangan
+    // pengukuran tidak bisa lagi menggerakkan UI; posisi tiap elemen jadi batu.
+    var gapSignature by remember { mutableStateOf<GapSignature?>(null) }
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val formScrollState = rememberScrollState()
     LaunchedEffect(isLandscape) {
@@ -235,22 +251,33 @@ fun HomeScreen(viewModel: MainViewModel) {
                 var totalGapDp = BASE_VERTICAL_GAP_DP
                 if (selectedCat?.tags?.isNotEmpty() == true) totalGapDp += SUBCATEGORY_GAP_DP
                 if (showNewStoreField) totalGapDp += NEW_STORE_GAP_DP
-                val target = adaptiveGapScale(
-                    placeable.height.toFloat(),
-                    constraints.maxHeight.toFloat(),
-                    totalGapDp.dp.toPx(),
-                    gapScale
+                val signature = GapSignature(
+                    availablePx = constraints.maxHeight,
+                    totalGapDp = totalGapDp,
+                    isLandscape = isLandscape,
+                    hasCategories = filteredCats.isNotEmpty(),
+                    hasAccounts = viewModel.accounts.isNotEmpty(),
+                    suggestionCount = newStoreSuggestions.size
                 )
-                if (kotlin.math.abs(target - gapScale) > GAP_SCALE_EPSILON) {
-                    gapScale = target
-                    if (BuildConfig.DEBUG) FlickerDebug.scaleWrites++
-                }
-                if (!compact && target <= COMPACT_ON_SCALE) {
-                    compact = true
-                    if (BuildConfig.DEBUG) FlickerDebug.compactToggles++
-                } else if (compact && target >= COMPACT_OFF_SCALE) {
-                    compact = false
-                    if (BuildConfig.DEBUG) FlickerDebug.compactToggles++
+                if (signature != gapSignature) {
+                    gapSignature = signature
+                    val target = adaptiveGapScale(
+                        placeable.height.toFloat(),
+                        constraints.maxHeight.toFloat(),
+                        totalGapDp.dp.toPx(),
+                        gapScale
+                    )
+                    if (kotlin.math.abs(target - gapScale) > GAP_SCALE_EPSILON) {
+                        gapScale = target
+                        if (BuildConfig.DEBUG) FlickerDebug.scaleWrites++
+                    }
+                    if (!compact && target <= COMPACT_ON_SCALE) {
+                        compact = true
+                        if (BuildConfig.DEBUG) FlickerDebug.compactToggles++
+                    } else if (compact && target >= COMPACT_OFF_SCALE) {
+                        compact = false
+                        if (BuildConfig.DEBUG) FlickerDebug.compactToggles++
+                    }
                 }
                 if (BuildConfig.DEBUG) {
                     FlickerDebug.gapScale = gapScale
@@ -454,8 +481,7 @@ fun HomeScreen(viewModel: MainViewModel) {
             }
         }
         if (showNewStoreField) {
-            val querySt = newStoreInput.trim()
-            val suggestions = allStores.filter { it.contains(querySt, ignoreCase = true) && !it.equals(querySt, ignoreCase = true) }.take(5)
+            val suggestions = newStoreSuggestions
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp * gapScale)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(value = newStoreInput, onValueChange = { newStoreInput = it }, placeholder = { Text(stringResource(R.string.home_store_hint), color = colors.inkSecondary, style = MaterialTheme.typography.labelMedium) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = ink), shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f), singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.ink, unfocusedBorderColor = colors.border))
@@ -735,6 +761,21 @@ fun HomeScreen(viewModel: MainViewModel) {
 
 /** Skala jarak vertikal minimum; di bawah ini teks antarbaris jadi terlalu rapat. */
 private const val MIN_GAP_SCALE = 0.3f
+
+/**
+ * Tanda tangan bentuk formulir yang menentukan skala celah: ruang tersedia,
+ * total celah, orientasi, dan seksi mana saja yang tampil. Baris chip
+ * kategori/akun dan jumlah saran toko mengubah tinggi isi tanpa mengubah
+ * total celah, jadi ketiganya harus ikut tanda tangan.
+ */
+private data class GapSignature(
+    val availablePx: Int,
+    val totalGapDp: Float,
+    val isLandscape: Boolean,
+    val hasCategories: Boolean,
+    val hasAccounts: Boolean,
+    val suggestionCount: Int
+)
 
 /** Tag logcat buat pelacakan flicker (debug only). */
 private const val FLICKER_LOG_TAG = "LayzeeFlicker"
