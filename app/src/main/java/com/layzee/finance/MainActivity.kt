@@ -7,17 +7,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -135,27 +132,7 @@ fun MainApp(viewModel: MainViewModel = viewModel()) {
                     3 -> ReportScreen(viewModel)
                     4 -> SettingsScreen(viewModel)
                 }
-                // DEBUG ONLY: overlay nilai pengukuran live buat lacak flicker Home.
-                if (BuildConfig.DEBUG) FlickerDebugOverlay(Modifier.align(Alignment.TopCenter))
             }
         }
     }
-}
-
-/** DEBUG ONLY: strip angka pengukuran live (gapScale, compact, tinggi) di atas layar. */
-@Composable
-private fun FlickerDebugOverlay(modifier: Modifier = Modifier) {
-    val density = LocalDensity.current.density
-    Text(
-        text = "DBG g=${"%.2f".format(FlickerDebug.gapScale)}" +
-            " c=${if (FlickerDebug.compact) 1 else 0}" +
-            " av=${(FlickerDebug.availPx / density).toInt()}" +
-            " nat=${(FlickerDebug.naturalPx / density).toInt()}" +
-            " w=${FlickerDebug.scaleWrites} t=${FlickerDebug.compactToggles}",
-        color = Color.White,
-        style = MaterialTheme.typography.labelSmall,
-        modifier = modifier
-            .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(8.dp))
-            .padding(horizontal = 8.dp, vertical = 4.dp)
-    )
 }
