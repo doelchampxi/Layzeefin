@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -107,7 +108,11 @@ fun HomeScreen(viewModel: MainViewModel) {
             set(Calendar.MILLISECOND, 0)
         }.timeInMillis
     }
-    val monthTxs by viewModel.transactionsBetween(monthStart, monthEnd).collectAsState(initial = emptyList())
+    // Flow bulan diingat sekali: transactionsBetween() membuat Flow baru tiap
+    // pemanggilan, jadi tanpa remember, collectAsState restart tanpa henti
+    // (angka bulan flip $0 <-> nilai asli dan layar recompose terus).
+    val monthFlow = remember(monthStart, monthEnd) { viewModel.transactionsBetween(monthStart, monthEnd) }
+    val monthTxs by monthFlow.collectAsState(initial = emptyList())
     val monthIncome = monthTxs.filter { it.type == "Pemasukan" }.sumOf { it.amount }
     val monthExpense = monthTxs.filter { it.type == "Pengeluaran" }.sumOf { it.amount }
     val monthName = remember { java.text.SimpleDateFormat("MMMM", Locale.getDefault()).format(Date()) }
@@ -236,11 +241,28 @@ fun HomeScreen(viewModel: MainViewModel) {
                     totalGapDp.dp.toPx(),
                     gapScale
                 )
-                if (kotlin.math.abs(target - gapScale) > GAP_SCALE_EPSILON) gapScale = target
+                if (kotlin.math.abs(target - gapScale) > GAP_SCALE_EPSILON) {
+                    gapScale = target
+                    if (BuildConfig.DEBUG) FlickerDebug.scaleWrites++
+                }
                 if (!compact && target <= COMPACT_ON_SCALE) {
                     compact = true
+                    if (BuildConfig.DEBUG) FlickerDebug.compactToggles++
                 } else if (compact && target >= COMPACT_OFF_SCALE) {
                     compact = false
+                    if (BuildConfig.DEBUG) FlickerDebug.compactToggles++
+                }
+                if (BuildConfig.DEBUG) {
+                    FlickerDebug.gapScale = gapScale
+                    FlickerDebug.compact = compact
+                    if (constraints.maxHeight != FlickerDebug.availPx || placeable.height != FlickerDebug.naturalPx) {
+                        FlickerDebug.availPx = constraints.maxHeight
+                        FlickerDebug.naturalPx = placeable.height
+                        Log.d(
+                            FLICKER_LOG_TAG,
+                            "av=${constraints.maxHeight} nat=${placeable.height} g=$gapScale c=$compact"
+                        )
+                    }
                 }
             }
             layout(placeable.width, minOf(placeable.height, constraints.maxHeight)) {
@@ -713,6 +735,24 @@ fun HomeScreen(viewModel: MainViewModel) {
 
 /** Skala jarak vertikal minimum; di bawah ini teks antarbaris jadi terlalu rapat. */
 private const val MIN_GAP_SCALE = 0.3f
+
+/** Tag logcat buat pelacakan flicker (debug only). */
+private const val FLICKER_LOG_TAG = "LayzeeFlicker"
+
+/**
+ * DEBUG ONLY: nilai pengukuran live buat investigasi flicker Home.
+ * Ditulis dari blok layout HomeScreen, dibaca overlay debug di MainApp.
+ * Semua tulis dijaga BuildConfig.DEBUG; build rilis tidak terpengaruh.
+ * Hapus sesudah flicker beres.
+ */
+object FlickerDebug {
+    var gapScale by mutableFloatStateOf(1f)
+    var compact by mutableStateOf(false)
+    var availPx by mutableIntStateOf(0)
+    var naturalPx by mutableIntStateOf(0)
+    var scaleWrites by mutableIntStateOf(0)
+    var compactToggles by mutableIntStateOf(0)
+}
 
 /** Total celah vertikal formulir yang selalu tampil, pada skala 1 (dp). */
 private const val BASE_VERTICAL_GAP_DP = 274f
