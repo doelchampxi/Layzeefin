@@ -44,6 +44,7 @@ import com.layzee.finance.ui.theme.layzeeColors
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
+import javax.crypto.AEADBadTagException
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -187,6 +188,13 @@ fun SettingsScreen(viewModel: MainViewModel) {
     var showPlainRestoreWarning by remember { mutableStateOf(false) }
     var pendingPlainRestoreJson by remember { mutableStateOf<String?>(null) }
     var pendingBackupPassword by remember { mutableStateOf("") }
+    // Konfirmasi restore + undo: JSON hasil dekripsi menunggu persetujuan user.
+    var showRestoreConfirmDialog by remember { mutableStateOf(false) }
+    var pendingRestoreJson by remember { mutableStateOf<String?>(null) }
+    var snapshotAvailable by remember { mutableStateOf(RestoreSnapshot.hasSnapshot(context)) }
+    // Teks toast dekripsi di-hoist (lint LocalContextGetResourceValueCall).
+    val pwWrongText = stringResource(R.string.set_pw_wrong)
+    val formatErrorText = stringResource(R.string.set_restore_format_error)
 
     // Loading saat backup/restore (kripto PBKDF2 berat — jangan di main thread)
     var backupWorking by remember { mutableStateOf(false) }
@@ -248,8 +256,20 @@ fun SettingsScreen(viewModel: MainViewModel) {
             backupWorking = true
             CoroutineScope(Dispatchers.IO).launch {
                 try {
-                    val bytes = context.contentResolver.openInputStream(it)?.use { input -> input.readBytes() }
+                    val stream = context.contentResolver.openInputStream(it)
                         ?: throw Exception("Tidak bisa membaca file")
+                    val bytes = stream.use { input -> readCappedBytes(input) }
+                    if (bytes == null) {
+                        withContext(Dispatchers.Main) {
+                            backupWorking = false
+                            Toast.makeText(
+                                context,
+                                context.getString(R.string.set_restore_too_large),
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                        return@launch
+                    }
                     withContext(Dispatchers.Main) {
                         backupWorking = false
                         if (CryptoUtils.isEncryptedBackup(bytes)) {
@@ -708,6 +728,32 @@ fun SettingsScreen(viewModel: MainViewModel) {
                         HorizontalDivider(color = colors.border.copy(alpha = 0.5f))
                         SettingNavRow(icon = PhosphorIcons.Restore, title = stringResource(R.string.set_restore), subtitle = stringResource(R.string.set_restore_info), onClick = { gateSensitive { safeLaunch { restoreLauncher.launch(arrayOf("*/*")) } } })
                         HorizontalDivider(color = colors.border.copy(alpha = 0.5f))
+                        // Undo restore terakhir — hanya bila snapshot pengaman tersedia.
+                        if (snapshotAvailable) {
+                            SettingNavRow(
+                                icon = PhosphorIcons.Restore,
+                                title = stringResource(R.string.set_restore_undo),
+                                subtitle = stringResource(R.string.set_restore_undo_info),
+                                onClick = {
+                                    gateSensitive {
+                                        val json = RestoreSnapshot.loadJson(context)
+                                        if (json == null) {
+                                            RestoreSnapshot.clear(context)
+                                            snapshotAvailable = false
+                                            Toast.makeText(
+                                                context,
+                                                context.getString(R.string.msg_restore_failed),
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        } else {
+                                            pendingRestoreJson = json
+                                            showRestoreConfirmDialog = true
+                                        }
+                                    }
+                                }
+                            )
+                            HorizontalDivider(color = colors.border.copy(alpha = 0.5f))
+                        }
                         // RESET DATA — zona merah (lewat gate PIN/sidik jari dulu)
                         Row(
                             modifier = Modifier.fillMaxWidth().clickable {
@@ -1187,20 +1233,40 @@ fun SettingsScreen(viewModel: MainViewModel) {
                         err = context.getString(R.string.set_pw_empty)
                         return@TextButton
                     }
+                    // File terlalu pendek untuk jadi backup terenkripsi yang sah ->
+                    // rusak, bukan password salah.
+                    if (bytes.size < CryptoUtils.MIN_ENCRYPTED_SIZE) {
+                        err = formatErrorText
+                        return@TextButton
+                    }
                     showRestorePwDialog = false
                     backupWorking = true
                     CoroutineScope(Dispatchers.IO).launch {
                         try {
                             val json = CryptoUtils.decrypt(bytes, pw)
                             withContext(Dispatchers.Main) {
+                                backupWorking = false
                                 pendingRestoreBytes = null
-                                doRestoreJson(json)
+                                pendingRestoreJson = json
+                                showRestoreConfirmDialog = true
                             }
-                        } catch (e: Exception) {
+                        } catch (e: AEADBadTagException) {
+                            Log.w("SettingsScreen", "Dekripsi backup gagal: password salah", e)
                             withContext(Dispatchers.Main) {
                                 backupWorking = false
                                 pendingRestoreBytes = null
-                                Toast.makeText(context, context.getString(R.string.set_pw_wrong), Toast.LENGTH_LONG).show()
+                                Toast.makeText(context, pwWrongText, Toast.LENGTH_LONG).show()
+                            }
+                        } catch (e: Exception) {
+                            Log.e("SettingsScreen", "Dekripsi backup gagal", e)
+                            withContext(Dispatchers.Main) {
+                                backupWorking = false
+                                pendingRestoreBytes = null
+                                Toast.makeText(
+                                    context,
+                                    formatErrorText,
+                                    Toast.LENGTH_LONG
+                                ).show()
                             }
                         }
                     }
@@ -1248,6 +1314,52 @@ fun SettingsScreen(viewModel: MainViewModel) {
                 TextButton(onClick = {
                     showPlainRestoreWarning = false
                     pendingPlainRestoreJson = null
+                }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) }
+            }
+        )
+    }
+
+    // Konfirmasi restore: data saat ini akan diganti total; snapshot pengaman
+    // sudah disimpan otomatis dan bisa dikembalikan lewat Undo restore terakhir.
+    if (showRestoreConfirmDialog) {
+        AlertDialog(
+            onDismissRequest = {
+                showRestoreConfirmDialog = false
+                pendingRestoreJson = null
+            },
+            containerColor = surfaceColor,
+            title = {
+                Text(
+                    stringResource(R.string.set_restore_confirm_title),
+                    color = textColor,
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    stringResource(R.string.set_restore_confirm_text),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.inkSecondary
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val json = pendingRestoreJson
+                    showRestoreConfirmDialog = false
+                    pendingRestoreJson = null
+                    if (json != null) doRestoreJson(json)
+                }) {
+                    Text(
+                        stringResource(R.string.set_restore_confirm),
+                        fontWeight = FontWeight.Bold,
+                        color = colors.expense
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showRestoreConfirmDialog = false
+                    pendingRestoreJson = null
                 }) { Text(stringResource(R.string.btn_cancel), color = colors.inkSecondary) }
             }
         )

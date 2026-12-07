@@ -2,6 +2,7 @@ package com.layzee.finance
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.automirrored.filled.List
@@ -698,6 +699,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         AppLockHelper.setMode(context, "none")
     }
 
+    /** Blok budget dari backup hanya diterapkan bila tanggalnya valid dan nominal/durasi > 0. */
+    private fun shouldApplyBudget(
+        budgetStart: String,
+        amount: Long,
+        duration: Int
+    ): Boolean = BudgetHelper.isValidYearMonth(budgetStart) && amount > 0 && duration > 0
+
     /** Restore dari JSON. Semua kerja di IO; hasil via callback SETELAH selesai.
      *  try-catch di dalam coroutine agar tidak ada crash tak tertangkap. */
     fun restoreFromBackupData(jsonStr: String, onDone: (Boolean) -> Unit) {
@@ -779,6 +787,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val finalInsts = (data.cardInstallments ?: emptyList()).map { inst ->
                     if (inst.accountId !in validAccIds) inst.copy(accountId = firstAccId) else inst
                 }
+                // Pengaman restore: simpan snapshot data saat ini sebelum ditimpa,
+                // supaya restore bisa di-undo. Gagal snapshot tidak menggagalkan restore.
+                try {
+                    RestoreSnapshot.save(getApplication(), generateBackupData())
+                } catch (e: Exception) {
+                    Log.w("MainViewModel", "Snapshot pra-restore gagal", e)
+                }
                 dao.replaceAllData(finalTxs, dedupedCats.values.toList(), savs, dbs, finalAccs, seenStores.values.toList(), data.debtPayments ?: emptyList(), data.savingDeposits ?: emptyList(), finalInsts)
                 // Pengaturan dari backup (file lama: settings null -> lewati, pengaturan saat ini dipertahankan).
                 // sync = commit(): nilai harus sudah di disk sebelum UI me-restart aplikasi sesudah restore
@@ -788,8 +803,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     LocaleHelper.setLanguage(ctx, s.language ?: "system", sync = true)
                     CurrencyHelper.setCode(ctx, s.currency ?: "USD", sync = true)
                     ThemeHelper.setTheme(ctx, s.theme ?: "system", sync = true)
-                    if (s.budgetStart != null && (s.budgetAmount ?: 0) > 0 && (s.budgetDuration ?: 0) > 0) {
-                        BudgetHelper.setBudgetPlan(ctx, s.budgetStart, s.budgetAmount, s.budgetDuration, sync = true)
+                    // budgetStart rusak (mis. "x" dari file bikinan) -> blok budget dilewati;
+                    // bahasa/mata uang/tema tetap diterapkan.
+                    val budgetStart = s.budgetStart
+                    if (budgetStart != null &&
+                        shouldApplyBudget(budgetStart, s.budgetAmount ?: 0, s.budgetDuration ?: 0)
+                    ) {
+                        BudgetHelper.setBudgetPlan(ctx, budgetStart, s.budgetAmount, s.budgetDuration, sync = true)
                     }
                 }
                 true

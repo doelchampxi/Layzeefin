@@ -1,9 +1,15 @@
 package com.layzee.finance
 
+import android.app.Application
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
+@RunWith(RobolectricTestRunner::class)
 class PinCheckPolicyTest {
     @Test
     fun `panjang diketahui 6 - cek hanya di angka terakhir`() {
@@ -30,5 +36,19 @@ class PinCheckPolicyTest {
         assertFalse(PinCheckPolicy.shouldFailOut(4, 0))
         assertFalse(PinCheckPolicy.shouldFailOut(5, 0))
         assertTrue(PinCheckPolicy.shouldFailOut(6, 0))
+    }
+
+    @Test
+    fun `pin baru minimal 6 digit`() {
+        assertEquals(6, PinCheckPolicy.MIN_NEW_PIN_LENGTH)
+    }
+
+    @Test
+    fun `pin 4 digit lama tetap terverifikasi`() {
+        val ctx = ApplicationProvider.getApplicationContext<Application>()
+        AppLockHelper.setPin(ctx, "1234")
+        assertEquals(4, AppLockHelper.pinLength(ctx))
+        assertTrue(AppLockHelper.checkPin(ctx, "1234"))
+        assertFalse(AppLockHelper.checkPin(ctx, "1235"))
     }
 }

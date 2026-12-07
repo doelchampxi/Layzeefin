@@ -20,6 +20,9 @@ object CryptoUtils {
     private const val KEY_BITS = 256
     private const val TAG_BITS = 128
 
+    /** Ukuran minimum file backup terenkripsi yang sah: header 32 byte + tag GCM 16 byte. */
+    const val MIN_ENCRYPTED_SIZE = 32 + 16
+
     fun isEncryptedBackup(data: ByteArray): Boolean {
         if (data.size < MAGIC.size) return false
         return data.copyOfRange(0, MAGIC.size).contentEquals(MAGIC)

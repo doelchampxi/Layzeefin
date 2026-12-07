@@ -15,7 +15,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.InputStream
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -126,6 +128,31 @@ fun formatMoneyShort(context: Context, amount: Long): String {
 internal fun isExportCacheFileName(name: String): Boolean {
     if (!name.startsWith("Layzeefin_")) return false
     return name.endsWith(".csv") || name.endsWith(".pdf") || name.endsWith(".xlsx")
+}
+
+/** Batas ukuran file restore: 20 MB (backup 10 tahun pemakaian berat ~11 MB). */
+const val MAX_RESTORE_BYTES = 20 * 1024 * 1024
+private const val READ_CHUNK_BYTES = 8192
+
+/**
+ * Baca stream sampai habis dengan batas ukuran; null bila stream melebihi
+ * [maxBytes] (dipakai untuk file restore — jangan muat ratusan MB ke RAM).
+ */
+fun readCappedBytes(
+    input: InputStream,
+    maxBytes: Int = MAX_RESTORE_BYTES
+): ByteArray? {
+    val out = ByteArrayOutputStream()
+    val chunk = ByteArray(READ_CHUNK_BYTES)
+    var total = 0
+    while (true) {
+        val read = input.read(chunk)
+        if (read < 0) break
+        total += read
+        if (total > maxBytes) return null
+        out.write(chunk, 0, read)
+    }
+    return out.toByteArray()
 }
 
 /**

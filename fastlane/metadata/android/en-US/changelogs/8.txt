@@ -1,0 +1,6 @@
+Restoring a backup now asks for confirmation first, since it replaces all current data.
+A safety snapshot of the current data is saved automatically before every restore and can be brought back with Undo last restore.
+A malformed budget date in a backup file can no longer break the Report tab.
+New PINs must now be 6 digits (existing 4-digit PINs keep working).
+Biometric unlock now requires a strong biometric.
+Restore rejects backup files larger than 20 MB, and tells a corrupt file apart from a wrong password.

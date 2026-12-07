@@ -180,7 +180,7 @@
     <string name="set_lock_biometric">Sidik Jari</string>
     <string name="set_lock_set_pin">Atur PIN</string>
     <string name="set_lock_enter_pin">Masukkan PIN</string>
-    <string name="set_lock_new_pin">Buat PIN baru (4–6 digit)</string>
+    <string name="set_lock_new_pin">Buat PIN baru (6 digit)</string>
     <string name="set_lock_repeat_pin">Ulangi PIN</string>
     <string name="set_lock_wrong">PIN salah, coba lagi</string>
     <string name="set_lock_locked_out">Terlalu banyak PIN salah. Coba lagi dalam %1$d detik.</string>
@@ -307,6 +307,12 @@
     <string name="set_restore_plain_title">File backup tidak terenkripsi</string>
     <string name="set_restore_plain_warn">File ini berisi seluruh data keuanganmu dalam bentuk teks biasa tanpa enkripsi. Restore akan mengganti semua data yang ada sekarang. Lanjutkan hanya bila file ini milikmu sendiri dan berasal dari sumber tepercaya.</string>
     <string name="set_restore_anyway">Tetap Restore</string>
+    <string name="set_restore_confirm_title">Restore akan mengganti semua data</string>
+    <string name="set_restore_confirm_text">Restore akan mengganti SEMUA data yang ada sekarang (transaksi, akun, kategori, tabungan, dan utang). Sebagai pengaman, salinan data saat ini sudah disimpan otomatis dan bisa dikembalikan lewat menu Kembalikan data sebelum restore.</string>
+    <string name="set_restore_confirm">Ya, Restore</string>
+    <string name="set_restore_undo">Kembalikan data sebelum restore</string>
+    <string name="set_restore_undo_info">Pulihkan data sebelum restore terakhir</string>
+    <string name="set_restore_too_large">File backup terlalu besar (maksimal 20 MB).</string>
     <string name="set_saved_to_phone">Berhasil disimpan di memori HP!</string>
     <string name="set_pw_min">Password minimal 8 karakter.</string>
     <string name="set_pw_weak">Password ini lemah. Password yang lebih panjang dengan campuran huruf, angka, dan simbol jauh lebih aman.</string>

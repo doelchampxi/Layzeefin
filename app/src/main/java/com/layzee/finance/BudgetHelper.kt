@@ -60,6 +60,19 @@ data class BudgetPlan(
 /** Budget pengeluaran — satu plan aktif (durasi 1/3/6/12 bulan). */
 object BudgetHelper {
     private const val PREF = "layzee_finance_budget_pref"
+    private const val MIN_MONTH = 1
+    private const val MAX_MONTH = 12
+    private val YEAR_MONTH_REGEX = Regex("(\\d{4})-(\\d{2})")
+
+    /** "YYYY-MM" dengan bulan 01-12; false untuk format lain ("x", "2026-13", ...). */
+    fun isValidYearMonth(value: String): Boolean = parseYearMonth(value) != null
+
+    /** Parse "YYYY-MM" -> (tahun, bulan 1-12); null bila format atau bulan rusak. */
+    private fun parseYearMonth(value: String): Pair<Int, Int>? {
+        val match = YEAR_MONTH_REGEX.matchEntire(value) ?: return null
+        val month = match.groupValues[2].toInt()
+        return if (month in MIN_MONTH..MAX_MONTH) match.groupValues[1].toInt() to month else null
+    }
 
     fun monthKey(
         year: Int,
@@ -76,14 +89,13 @@ object BudgetHelper {
         val amount = pref.getLong("budget_plan_amount", 0L)
         val dur = pref.getInt("budget_plan_duration", 0)
         if (start != null && amount > 0 && dur > 0) {
-            val (y, m) = start.split("-").map { it.toInt() }
-            return BudgetPlan(y, m - 1, amount, dur)
+            // Nilai rusak (mis. dari file backup bikinan) -> plan diabaikan, bukan crash.
+            parseYearMonth(start)?.let { (y, m) -> return BudgetPlan(y, m - 1, amount, dur) }
         }
         if (fallbackYearMonth != null) {
             val old = pref.getLong("budget_$fallbackYearMonth", 0L)
             if (old > 0) {
-                val (y, m) = fallbackYearMonth.split("-").map { it.toInt() }
-                return BudgetPlan(y, m - 1, old, 1)
+                parseYearMonth(fallbackYearMonth)?.let { (y, m) -> return BudgetPlan(y, m - 1, old, 1) }
             }
         }
         return null

@@ -1,5 +1,6 @@
 package com.layzee.finance
 
+import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -39,7 +40,7 @@ fun PinSetupDialog(onDone: (String) -> Unit, onDismiss: () -> Unit) {
     val textColor = colors.ink
 
     fun confirm() {
-        if (input.length < 4) return
+        if (input.length < PinCheckPolicy.MIN_NEW_PIN_LENGTH) return
         if (step == 0) {
             first = input
             input = ""
@@ -80,7 +81,7 @@ fun PinSetupDialog(onDone: (String) -> Unit, onDismiss: () -> Unit) {
                     },
                     onBack = { if (input.isNotEmpty()) input = input.dropLast(1) },
                     onConfirm = ::confirm,
-                    confirmEnabled = input.length >= 4
+                    confirmEnabled = input.length >= PinCheckPolicy.MIN_NEW_PIN_LENGTH
                 )
             }
         },
@@ -146,6 +147,7 @@ fun LockScreen(onUnlocked: () -> Unit) {
         prompt.authenticate(
             BiometricPrompt.PromptInfo.Builder()
                 .setTitle(ctx.getString(R.string.set_lock_unlock))
+                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
                 .setNegativeButtonText(ctx.getString(R.string.btn_cancel))
                 .build()
         )
@@ -215,6 +217,7 @@ fun SettingsAuthDialog(onAuthed: () -> Unit, onDismiss: () -> Unit) {
         prompt.authenticate(
             BiometricPrompt.PromptInfo.Builder()
                 .setTitle(ctx.getString(R.string.set_auth_title))
+                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
                 .setNegativeButtonText(ctx.getString(R.string.btn_cancel))
                 .build()
         )

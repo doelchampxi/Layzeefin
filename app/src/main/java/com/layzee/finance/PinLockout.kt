@@ -74,6 +74,9 @@ object PinCheckPolicy {
     const val MIN_PIN_LENGTH = 4
     const val MAX_PIN_LENGTH = 6
 
+    /** PIN baru minimal 6 digit. PIN lama 4 digit tetap terverifikasi (cek hash + panjang tercatat). */
+    const val MIN_NEW_PIN_LENGTH = 6
+
     fun shouldCheck(
         inputLength: Int,
         knownPinLength: Int

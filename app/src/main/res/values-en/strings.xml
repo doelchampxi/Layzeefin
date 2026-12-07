@@ -180,7 +180,7 @@
     <string name="set_lock_biometric">Fingerprint</string>
     <string name="set_lock_set_pin">Set PIN</string>
     <string name="set_lock_enter_pin">Enter PIN</string>
-    <string name="set_lock_new_pin">Create new PIN (4–6 digits)</string>
+    <string name="set_lock_new_pin">Create new PIN (6 digits)</string>
     <string name="set_lock_repeat_pin">Repeat PIN</string>
     <string name="set_lock_wrong">Wrong PIN, try again</string>
     <string name="set_lock_locked_out">Too many wrong PINs. Try again in %1$d seconds.</string>
@@ -307,6 +307,12 @@
     <string name="set_restore_plain_title">Unencrypted backup file</string>
     <string name="set_restore_plain_warn">This file contains all of your financial data as plain text, without encryption. Restoring will replace all of your current data. Continue only if this file is your own and comes from a trusted source.</string>
     <string name="set_restore_anyway">Restore Anyway</string>
+    <string name="set_restore_confirm_title">Restore will replace all data</string>
+    <string name="set_restore_confirm_text">Restoring will replace ALL of your current data (transactions, accounts, categories, savings, and debts). As a safety net, a copy of your current data was saved automatically and can be brought back with Undo last restore.</string>
+    <string name="set_restore_confirm">Yes, Restore</string>
+    <string name="set_restore_undo">Undo last restore</string>
+    <string name="set_restore_undo_info">Bring back the data from before the last restore</string>
+    <string name="set_restore_too_large">Backup file is too large (maximum 20 MB).</string>
     <string name="set_saved_to_phone">Saved to phone storage!</string>
     <string name="set_pw_min">Password must be at least 8 characters.</string>
     <string name="set_pw_weak">This password is weak. A longer password mixing letters, numbers, and symbols is much safer.</string>

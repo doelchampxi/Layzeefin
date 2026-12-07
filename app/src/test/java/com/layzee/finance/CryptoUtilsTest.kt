@@ -38,6 +38,18 @@ class CryptoUtilsTest {
     }
 
     @Test
+    fun truncatedEncryptedFileFailsDecryption() {
+        val data = CryptoUtils.encrypt("rahasia", "benar")
+        val cut = data.copyOfRange(0, 20)
+        assertThrows(Exception::class.java) { CryptoUtils.decrypt(cut, "benar") }
+    }
+
+    @Test
+    fun minEncryptedSizeIsHeaderPlusTag() {
+        assertEquals(48, CryptoUtils.MIN_ENCRYPTED_SIZE)
+    }
+
+    @Test
     fun tamperedCiphertextFails() {
         val data = CryptoUtils.encrypt("rahasia", "benar")
         val tampered = data.copyOf()
