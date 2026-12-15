@@ -1,0 +1,2 @@
+The Record form now fits short screens: in portrait it compresses its spacing adaptively so the save button stays reachable at large font sizes, and in landscape the form scrolls.
+Report, Debts and Savings pages now scroll as a single list, so nothing is clipped below the fold in landscape.

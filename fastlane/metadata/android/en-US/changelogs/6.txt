@@ -1,0 +1,2 @@
+Fixed the Record form on short screens with a large system font: the form measures its content and scales its spacing to fit, so the amount field and the Save button always keep their full size.
+When spacing alone is not enough, the balance header and amount text step down one size so everything still fits on one screen without scrolling.

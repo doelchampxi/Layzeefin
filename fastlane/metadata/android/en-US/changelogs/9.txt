@@ -1,0 +1,6 @@
+Settings has been redesigned as one seamless page, with no more half-empty sub-pages.
+Automatic daily backup around 02:00, plus a Quick Backup button.
+The restore picker now only shows backup files.
+Accounts and stores can be reordered by dragging, and the order sticks.
+The calculator gained a delete-one-digit button, and using a result now evaluates the expression first.
+Fixed flickering in Settings and in dialogs with long text fields.

@@ -1,0 +1,2 @@
+Fixed the record form flickering on some devices: the adaptive spacing is now calculated once per form shape instead of being recalculated every frame.
+Fixed the monthly totals on the record form occasionally flashing back to zero while data loads.
