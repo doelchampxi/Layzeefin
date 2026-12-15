@@ -96,6 +96,14 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1")
     implementation("com.google.code.gson:gson:2.15.0")
 
+    // Ronde 1.8: auto backup terjadwal (WorkManager) + password tersimpan terenkripsi (Keystore).
+    // work-runtime-ktx 2.12.0 dan security-crypto 1.1.0 adalah rilis stabil terbaru
+    // saat eksekusi (Des 2026); fragment tetap dipin 1.9.1 (lihat komentar di atas).
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.security.crypto)
+    implementation(libs.androidx.documentfile)
+    testImplementation(libs.androidx.work.testing)
+
     // 2. INI TAMBAHAN MESIN ROOM DATABASE
     val room_version = "2.8.5"
     implementation("androidx.room:room-runtime:$room_version")
@@ -115,6 +123,11 @@ dependencies {
 // — HTML test report memakai internal Gradle API yang sudah pindah di Gradle 9.
 tasks.withType<Test>().configureEach {
     reports.html.required.set(false)
+    // SATU JVM per kelas test: test Robolectric yang jalan sebelum test Paparazzi
+    // di JVM yang sama meracuni inisialisasi bridge layoutlib Paparazzi
+    // ("Failed to init Bridge", 28 test screenshot gagal massal). Tiap kelas
+    // dapat JVM segar supaya urutan alfabetis tidak menentukan hasil.
+    forkEvery = 1
     // Robolectric mengunduh android-all dari Maven saat test jalan; teruskan
     // properti proxy milik daemon Gradle ke JVM test agar unduhan itu lolos.
     listOf(

@@ -468,7 +468,32 @@ fun HomeScreen(viewModel: MainViewModel) {
             val suggestions = newStoreSuggestions
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp * gapScale)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(value = newStoreInput, onValueChange = { newStoreInput = it }, placeholder = { Text(stringResource(R.string.home_store_hint), color = colors.inkSecondary, style = MaterialTheme.typography.labelMedium) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = ink), shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f), singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.ink, unfocusedBorderColor = colors.border))
+                    OutlinedTextField(
+                        value = newStoreInput,
+                        onValueChange = { newStoreInput = it },
+                        placeholder = {
+                            Text(
+
+                                stringResource(R.string.home_store_hint),
+
+                                color = colors.inkSecondary,
+
+                                style = MaterialTheme.typography.labelMedium
+
+                            )
+                        },
+                        textStyle = MaterialTheme.typography.bodyMedium.copy(color = ink),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.weight(1f),
+                        singleLine = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+
+                            focusedBorderColor = colors.ink,
+
+                            unfocusedBorderColor = colors.border
+
+                        )
+                    )
                     Button(onClick = {
                         val clean = newStoreInput.trim()
                         if (clean.isNotEmpty()) {
@@ -692,7 +717,34 @@ fun HomeScreen(viewModel: MainViewModel) {
             containerColor = surface,
             title = { Text(stringResource(R.string.home_trio_note), color = ink, fontWeight = FontWeight.Bold) },
             text = {
-                OutlinedTextField(value = noteDraft, onValueChange = { noteDraft = it }, placeholder = { Text(stringResource(R.string.home_note_placeholder), color = colors.inkSecondary, style = MaterialTheme.typography.labelMedium) }, textStyle = MaterialTheme.typography.bodyMedium.copy(color = ink), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth(), singleLine = false, minLines = 3, maxLines = 6, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.ink, unfocusedBorderColor = colors.border))
+                OutlinedTextField(
+                    value = noteDraft,
+                    onValueChange = { noteDraft = it },
+                    placeholder = {
+                        Text(
+
+                            stringResource(R.string.home_note_placeholder),
+
+                            color = colors.inkSecondary,
+
+                            style = MaterialTheme.typography.labelMedium
+
+                        )
+                    },
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = ink),
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = false,
+                    minLines = 3,
+                    maxLines = 6,
+                    colors = OutlinedTextFieldDefaults.colors(
+
+                        focusedBorderColor = colors.ink,
+
+                        unfocusedBorderColor = colors.border
+
+                    )
+                )
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -718,7 +770,23 @@ fun HomeScreen(viewModel: MainViewModel) {
                     Icon(PhosphorIcons.ArrowDownward, contentDescription = null, tint = selAccent, modifier = Modifier.size(22.dp))
                 }
                 AccountPickerRow(label = stringResource(R.string.home_transfer_to), accounts = biasaAccs.filter { it.id != transferFromId }, selectedId = mutasiToId, onSelect = { mutasiToId = it })
-                OutlinedTextField(value = mutasiAmount, onValueChange = { mutasiAmount = formatAmountField(context, it) }, label = { Text(stringResource(R.string.home_transfer_amount), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = ink), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.ink, unfocusedBorderColor = colors.border))
+                OutlinedTextField(
+                    value = mutasiAmount,
+                    onValueChange = { mutasiAmount = formatAmountField(context, it) },
+                    label = { Text(stringResource(R.string.home_transfer_amount), color = colors.inkSecondary) },
+                    textStyle = LocalTextStyle.current.copy(color = ink),
+                    shape = RoundedCornerShape(12.dp),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = OutlinedTextFieldDefaults.colors(
+
+                        focusedBorderColor = colors.ink,
+
+                        unfocusedBorderColor = colors.border
+
+                    ),
+                    singleLine = true
+                )
             }
         }, confirmButton = {
             TextButton(onClick = {
@@ -860,84 +928,229 @@ fun AccountPickerRow(label: String, accounts: List<Account>, selectedId: String?
     }
 }
 
+/**
+ * Mesin kalkulator nominal (logika murni, bisa diuji tanpa UI).
+ *
+ * Perbaikan atas perintah Bang:
+ * - Backspace menghapus satu karakter terakhir (digit/operator), tombol C
+ *   tetap menghapus semua. Salah ketik satu angka tidak perlu tulis ulang.
+ * - "Pakai hasil" mengevaluasi ekspresi yang sedang berjalan dulu:
+ *   50000 + 20000 tanpa pencet "=" menghasilkan 70000, bukan angka
+ *   terakhir. Ekspresi berakhir operator (belum ada operand kedua)
+ *   operator terakhirnya diabaikan, hasilnya nilai sebelum operator.
+ */
+internal class CalculatorEngine {
+    var display by mutableStateOf("0")
+        private set
+    var history by mutableStateOf("")
+        private set
+    private var accumulator = 0.0
+    private var currentOperator = ""
+    private var isNewInput = true
+
+    private fun performCalculation(a: Double, b: Double, op: String): Double = when (op) {
+        "+" -> a + b
+        "-" -> a - b
+        "*" -> a * b
+        "/" -> if (b != 0.0) a / b else 0.0
+        else -> b
+    }
+
+    private fun formatResult(value: Double): String = value.toLong().toString()
+
+    fun press(btn: String) {
+        when (btn) {
+            "C" -> clear()
+            BACKSPACE -> backspace()
+            "=" -> equals()
+            "+", "-", "*", "/" -> operator(btn)
+            else -> digit(btn)
+        }
+    }
+
+    private fun clear() {
+        display = "0"
+        history = ""
+        accumulator = 0.0
+        currentOperator = ""
+        isNewInput = true
+    }
+
+    /**
+     * Hapus satu karakter terakhir. Saat mengetik angka: digit terakhir
+     * hilang, sampai kosong jadi "0" dengan aman. Baru saja pencet
+     * operator: operatornya yang hilang dan angka sebelumnya bisa
+     * diedit lagi. Di hasil akhir: digit terakhir hasil yang hilang.
+     */
+    private fun backspace() {
+        when {
+            isNewInput && currentOperator.isNotEmpty() -> {
+                currentOperator = ""
+                history = history.dropLast(OPERATOR_HISTORY_SUFFIX)
+                isNewInput = false
+            }
+
+            display.length > 1 && display != "-0" -> {
+                display = display.dropLast(1).ifEmpty { "0" }
+                if (display == "-") display = "0"
+                isNewInput = false
+            }
+
+            else -> {
+                display = "0"
+                isNewInput = true
+            }
+        }
+    }
+
+    private fun equals() {
+        if (currentOperator.isEmpty()) return
+        accumulator = evaluatedValue()
+        display = formatResult(accumulator)
+        history = ""
+        currentOperator = ""
+        isNewInput = true
+    }
+
+    private fun operator(btn: String) {
+        val currentValue = display.toDoubleOrNull() ?: 0.0
+        if (isNewInput && currentOperator.isNotEmpty()) {
+            currentOperator = btn
+            if (history.length >= OPERATOR_HISTORY_SUFFIX) {
+                history = history.dropLast(OPERATOR_HISTORY_SUFFIX) + "$btn "
+            }
+        } else {
+            if (currentOperator.isEmpty()) {
+                accumulator = currentValue
+            } else {
+                accumulator = performCalculation(accumulator, currentValue, currentOperator)
+                display = formatResult(accumulator)
+            }
+            currentOperator = btn
+            history += "${formatResult(currentValue)} $btn "
+            isNewInput = true
+        }
+    }
+
+    private fun digit(btn: String) {
+        if (isNewInput) {
+            display = btn
+            isNewInput = false
+        } else {
+            if (display == "0") display = btn else display += btn
+        }
+    }
+
+    /**
+     * Nilai ekspresi saat ini: operand kedua sudah diketik berarti hitung
+     * dulu; berakhir operator berarti operator terakhir diabaikan.
+     */
+    private fun evaluatedValue(): Double = when {
+        currentOperator.isEmpty() -> display.toDoubleOrNull() ?: 0.0
+
+        isNewInput -> accumulator
+
+        else -> performCalculation(
+            accumulator,
+            display.toDoubleOrNull() ?: 0.0,
+            currentOperator
+        )
+    }
+
+    /** Nilai untuk "Pakai hasil": selalu hasil evaluasi ekspresi berjalan. */
+    fun useResult(): String = formatResult(evaluatedValue())
+
+    companion object {
+        const val BACKSPACE = "⌫"
+        private const val OPERATOR_HISTORY_SUFFIX = 2
+    }
+}
+
 @Composable
 fun CalculatorDialog(onDismiss: () -> Unit, onResult: (String) -> Unit) {
     val colors = MaterialTheme.layzeeColors
     val surface = colors.surface
     val ink = colors.ink
-    var display by remember { mutableStateOf("0") }
-    var history by remember { mutableStateOf("") }
-    var accumulator by remember { mutableStateOf(0.0) }
-    var currentOperator by remember { mutableStateOf("") }
-    var isNewInput by remember { mutableStateOf(true) }
-
-    fun performCalculation(a: Double, b: Double, op: String): Double = when (op) {
-        "+" -> a + b "-" -> a - b "*" -> a * b "/" -> if (b != 0.0) a / b else 0.0 else -> b
-    }
-    val formatResult = { value: Double -> value.toLong().toString() }
-    val buttons = listOf(listOf("7", "8", "9", "/"), listOf("4", "5", "6", "*"), listOf("1", "2", "3", "-"), listOf("C", "0", "=", "+"))
+    val engine = remember { CalculatorEngine() }
+    val buttons = listOf(
+        listOf("7", "8", "9", "/"),
+        listOf("4", "5", "6", "*"),
+        listOf("1", "2", "3", "-"),
+        listOf("C", "0", "=", "+")
+    )
+    val operatorButtons = listOf("C", "=", "+", "-", "*", "/")
 
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = surface,
-        title = { Text(stringResource(R.string.home_calculator), fontWeight = FontWeight.Bold, color = ink) },
+        title = {
+            Text(
+                stringResource(R.string.home_calculator),
+                fontWeight = FontWeight.Bold,
+                color = ink
+            )
+        },
         text = {
             Column {
-                Text(history, style = MaterialTheme.typography.bodyLarge, color = colors.inkSecondary, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp), textAlign = TextAlign.End, maxLines = 1)
-                Text(display, style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, color = ink, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), textAlign = TextAlign.End, maxLines = 1)
+                Text(
+                    engine.history,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colors.inkSecondary,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                    textAlign = TextAlign.End,
+                    maxLines = 1
+                )
+                // Tombol hapus di samping display, sejajar angka di kanan
+                // atas (opsi mockup yang dipilih Bang); grid keypad 4x4
+                // tidak berubah.
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        engine.display,
+                        style = MaterialTheme.typography.displaySmall,
+                        fontWeight = FontWeight.Bold,
+                        color = ink,
+                        modifier = Modifier.weight(1f)
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                        textAlign = TextAlign.End,
+                        maxLines = 1
+                    )
+                    IconButton(onClick = { engine.press(CalculatorEngine.BACKSPACE) }) {
+                        Icon(
+                            PhosphorIcons.Backspace,
+                            contentDescription = stringResource(
+                                R.string.home_calculator_backspace
+                            ),
+                            tint = ink
+                        )
+                    }
+                }
                 Spacer(modifier = Modifier.height(8.dp))
                 buttons.forEach { row ->
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
                         row.forEach { btn ->
-                            Button(onClick = {
-                                when (btn) {
-                                    "C" -> {
-                                        display = "0"
-                                        history = ""
-                                        accumulator = 0.0
-                                        currentOperator = ""
-                                        isNewInput = true
-                                    }
-
-                                    "=" -> {
-                                        val currentValue = display.toDoubleOrNull() ?: 0.0
-                                        if (currentOperator.isNotEmpty()) {
-                                            accumulator = performCalculation(accumulator, currentValue, currentOperator)
-                                            display = formatResult(accumulator)
-                                            history = ""
-                                            currentOperator = ""
-                                            isNewInput = true
-                                        }
-                                    }
-
-                                    "+", "-", "*", "/" -> {
-                                        val currentValue = display.toDoubleOrNull() ?: 0.0
-                                        if (isNewInput && currentOperator.isNotEmpty()) {
-                                            currentOperator = btn
-                                            if (history.length >= 2) history = history.dropLast(2) + "$btn "
-                                        } else {
-                                            if (currentOperator.isEmpty()) {
-                                                accumulator = currentValue
-                                            } else {
-                                                accumulator = performCalculation(accumulator, currentValue, currentOperator)
-                                                display = formatResult(accumulator)
-                                            }
-                                            currentOperator = btn
-                                            history += "${formatResult(currentValue)} $btn "
-                                            isNewInput = true
-                                        }
-                                    }
-
-                                    else -> {
-                                        if (isNewInput) {
-                                            display = btn
-                                            isNewInput = false
-                                        } else {
-                                            if (display == "0") display = btn else display += btn
-                                        }
-                                    }
-                                }
-                            }, modifier = Modifier.size(56.dp).padding(4.dp), shape = RoundedCornerShape(12.dp), colors = ButtonDefaults.buttonColors(containerColor = if (btn in listOf("C", "=", "+", "-", "*", "/")) colors.ink.copy(alpha = 0.1f) else surface, contentColor = if (btn in listOf("C", "=", "+", "-", "*", "/")) colors.ink else ink), contentPadding = PaddingValues(0.dp)) { Text(btn, style = MaterialTheme.typography.titleLarge) }
+                            val isOperator = btn in operatorButtons
+                            Button(
+                                onClick = { engine.press(btn) },
+                                modifier = Modifier.size(56.dp).padding(4.dp),
+                                shape = RoundedCornerShape(12.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (isOperator) {
+                                        colors.ink.copy(alpha = 0.1f)
+                                    } else {
+                                        surface
+                                    },
+                                    contentColor = ink
+                                ),
+                                contentPadding = PaddingValues(0.dp)
+                            ) {
+                                Text(btn, style = MaterialTheme.typography.titleLarge)
+                            }
                         }
                     }
                 }
@@ -945,9 +1158,15 @@ fun CalculatorDialog(onDismiss: () -> Unit, onResult: (String) -> Unit) {
         },
         confirmButton = {
             TextButton(onClick = {
-                onResult(display)
+                onResult(engine.useResult())
                 onDismiss()
-            }) { Text(stringResource(R.string.home_calculator_use), fontWeight = FontWeight.Bold, color = colors.ink) }
+            }) {
+                Text(
+                    stringResource(R.string.home_calculator_use),
+                    fontWeight = FontWeight.Bold,
+                    color = colors.ink
+                )
+            }
         }
     )
 }

@@ -170,7 +170,16 @@ fun SavingsScreen(viewModel: MainViewModel) {
         val savNoteWithdraw = stringResource(R.string.note_savings_withdraw)
         AlertDialog(onDismissRequest = { showTxDialog = false }, containerColor = surfaceColor, title = { Text(if (isAdding) stringResource(R.string.sav_add_dialog) else stringResource(R.string.sav_withdraw_dialog), color = textColor, fontWeight = FontWeight.Bold) }, text = {
             Column {
-                OutlinedTextField(value = inputAmount, onValueChange = { inputAmount = formatAmountField(context, it) }, label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                OutlinedTextField(
+                    value = inputAmount,
+                    onValueChange = { inputAmount = formatAmountField(context, it) },
+                    label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) },
+                    textStyle = LocalTextStyle.current.copy(color = textColor),
+                    shape = RoundedCornerShape(12.dp),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent),
+                    singleLine = true
+                )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(stringResource(R.string.sav_use_account), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)
                 val moveAccId = biasaAccs.firstOrNull { it.id == (moveAccountId ?: viewModel.selectedAccountId) }?.id ?: biasaAccs.firstOrNull()?.id
@@ -257,9 +266,26 @@ fun SavingsScreen(viewModel: MainViewModel) {
 
         AlertDialog(onDismissRequest = { showProfileDialog = false }, containerColor = surfaceColor, title = { Text(if (editProfileData == null) stringResource(R.string.sav_new) else stringResource(R.string.sav_edit), color = textColor, fontWeight = FontWeight.Bold) }, text = {
             Column {
-                OutlinedTextField(value = pName, onValueChange = { pName = it }, label = { Text(stringResource(R.string.sav_name), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                OutlinedTextField(
+                    value = pName,
+                    onValueChange = { pName = it },
+                    label = { Text(stringResource(R.string.sav_name), color = colors.inkSecondary) },
+                    textStyle = LocalTextStyle.current.copy(color = textColor),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent),
+                    singleLine = true
+                )
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = pTarget, onValueChange = { pTarget = formatAmountField(context, it) }, label = { Text(stringResource(R.string.sav_target), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                OutlinedTextField(
+                    value = pTarget,
+                    onValueChange = { pTarget = formatAmountField(context, it) },
+                    label = { Text(stringResource(R.string.sav_target), color = colors.inkSecondary) },
+                    textStyle = LocalTextStyle.current.copy(color = textColor),
+                    shape = RoundedCornerShape(12.dp),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent),
+                    singleLine = true
+                )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(stringResource(R.string.pick_date), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)
                 Spacer(modifier = Modifier.height(4.dp))

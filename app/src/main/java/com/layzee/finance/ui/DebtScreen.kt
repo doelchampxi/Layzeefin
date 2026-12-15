@@ -329,7 +329,16 @@ fun DebtScreen(viewModel: MainViewModel) {
             Column {
                 Text(stringResource(R.string.debt_remaining_is, formatMoney(context, showPayDialog!!.remainingAmount)), color = textColor)
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = payAmount, onValueChange = { payAmount = formatAmountField(context, it) }, label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                OutlinedTextField(
+                    value = payAmount,
+                    onValueChange = { payAmount = formatAmountField(context, it) },
+                    label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) },
+                    textStyle = LocalTextStyle.current.copy(color = textColor),
+                    shape = RoundedCornerShape(12.dp),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent),
+                    singleLine = true
+                )
                 TextButton(onClick = {
                     val raw = showPayDialog!!.remainingAmount.toString()
                     payAmount = formatAmountField(context, TextFieldValue(raw, TextRange(raw.length)))
@@ -435,7 +444,16 @@ fun DebtScreen(viewModel: MainViewModel) {
                     }
                 }
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = cardBillAmount, onValueChange = { cardBillAmount = formatAmountField(context, it) }, label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                OutlinedTextField(
+                    value = cardBillAmount,
+                    onValueChange = { cardBillAmount = formatAmountField(context, it) },
+                    label = { Text(stringResource(R.string.sav_amount), color = colors.inkSecondary) },
+                    textStyle = LocalTextStyle.current.copy(color = textColor),
+                    shape = RoundedCornerShape(12.dp),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent),
+                    singleLine = true
+                )
                 TextButton(onClick = {
                     val raw = payoffTotal.toString()
                     cardBillAmount = formatAmountField(context, TextFieldValue(raw, TextRange(raw.length)))
@@ -638,9 +656,31 @@ fun DebtScreen(viewModel: MainViewModel) {
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     // Tenor diketik bebas seperti bunga : berapa bulan pun sah selama >= 1
-                    OutlinedTextField(value = instTenorInput, onValueChange = { v -> instTenorInput = v.filter { it.isDigit() }.take(3) }, label = { Text(stringResource(R.string.debt_inst_months_label), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                    OutlinedTextField(
+                        value = instTenorInput,
+                        onValueChange = { v -> instTenorInput = v.filter { it.isDigit() }.take(3) },
+                        label = { Text(stringResource(R.string.debt_inst_months_label), color = colors.inkSecondary) },
+                        textStyle = LocalTextStyle.current.copy(color = textColor),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent)
+                    )
                     Spacer(modifier = Modifier.height(8.dp))
-                    OutlinedTextField(value = instPctInput, onValueChange = { v -> instPctInput = v.filter { it.isDigit() || it == '.' || it == ',' }.take(5) }, label = { Text(stringResource(R.string.home_installment_rate), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                    OutlinedTextField(
+                        value = instPctInput,
+                        onValueChange = { v ->
+                            instPctInput = v.filter { it.isDigit() || it == '.' || it == ',' }.take(5)
+                        },
+                        label = { Text(stringResource(R.string.home_installment_rate), color = colors.inkSecondary) },
+                        textStyle = LocalTextStyle.current.copy(color = textColor),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent)
+                    )
                     if (selectedTx != null && tenorParsed != null) {
                         val pct = instPctInput.replace(",", ".").toDoubleOrNull() ?: 0.0
                         val perMonth = CardInstallmentMath.monthlyTotal(selectedTx.amount, tenorParsed, 0, CardInstallmentMath.monthlyInterest(selectedTx.amount, pct))
@@ -698,9 +738,26 @@ fun DebtScreen(viewModel: MainViewModel) {
                     }
                 }
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = pName, onValueChange = { pName = it }, label = { Text(stringResource(R.string.debt_name), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                OutlinedTextField(
+                    value = pName,
+                    onValueChange = { pName = it },
+                    label = { Text(stringResource(R.string.debt_name), color = colors.inkSecondary) },
+                    textStyle = LocalTextStyle.current.copy(color = textColor),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent),
+                    singleLine = true
+                )
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = pTotal, onValueChange = { pTotal = formatAmountField(context, it) }, label = { Text(stringResource(R.string.debt_total), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                OutlinedTextField(
+                    value = pTotal,
+                    onValueChange = { pTotal = formatAmountField(context, it) },
+                    label = { Text(stringResource(R.string.debt_total), color = colors.inkSecondary) },
+                    textStyle = LocalTextStyle.current.copy(color = textColor),
+                    shape = RoundedCornerShape(12.dp),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent),
+                    singleLine = true
+                )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(stringResource(R.string.pick_date), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = textColor)
                 Spacer(modifier = Modifier.height(4.dp))

@@ -107,18 +107,23 @@ data class CardInstallment(
     val startDate: Long = System.currentTimeMillis()
 )
 
-/** Agregat toko + jumlah pemakaian (untuk Kelola Toko). */
+/** Agregat toko + jumlah pemakaian (untuk Kelola Toko).
+ *  [sortOrder] -1 = belum diurutkan manual (tampil sesudah yang manual,
+ *  urut jumlah pemakaian); >= 0 = posisi urutan manual user. */
 data class StoreCount(
     val store: String,
-    val count: Int
+    val count: Int,
+    val sortOrder: Int = -1
 )
 
 /** Toko tersimpan permanen (bukan hanya dari riwayat transaksi).
- *  Dibuat saat user "+ New" / menyimpan transaksi bertoko. */
+ *  Dibuat saat user "+ New" / menyimpan transaksi bertoko / menambah dari
+ *  Kelola Toko. [sortOrder] -1 = belum diurutkan manual di Kelola Toko. */
 @Entity(tableName = "stores")
 data class Store(
     @PrimaryKey val name: String,
-    val lastUsed: Long = 0L
+    val lastUsed: Long = 0L,
+    val sortOrder: Int = -1
 )
 
 // ==========================================
@@ -213,6 +218,10 @@ interface AppDao {
     @Query("SELECT * FROM categories ORDER BY sortOrder ASC")
     fun getAllCategories(): Flow<List<CategoryConfig>>
 
+    // Satu tembak untuk backup (panggil dari Dispatchers.IO).
+    @Query("SELECT * FROM categories ORDER BY sortOrder ASC")
+    fun getAllCategoriesOnce(): List<CategoryConfig>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertCategory(cat: CategoryConfig)
 
@@ -251,6 +260,10 @@ interface AppDao {
     @Query("SELECT * FROM savings")
     fun getAllSavings(): Flow<List<SavingTarget>>
 
+    // Satu tembak untuk backup (panggil dari Dispatchers.IO).
+    @Query("SELECT * FROM savings")
+    fun getAllSavingsOnce(): List<SavingTarget>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertSaving(saving: SavingTarget)
 
@@ -260,6 +273,10 @@ interface AppDao {
     // --- UTANG ---
     @Query("SELECT * FROM debts")
     fun getAllDebts(): Flow<List<Debt>>
+
+    // Satu tembak untuk backup (panggil dari Dispatchers.IO).
+    @Query("SELECT * FROM debts")
+    fun getAllDebtsOnce(): List<Debt>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertDebt(debt: Debt)
@@ -286,6 +303,10 @@ interface AppDao {
     // --- AKUN DOMPET (multi-akun) ---
     @Query("SELECT * FROM accounts ORDER BY sortOrder ASC")
     fun getAllAccounts(): Flow<List<Account>>
+
+    // Satu tembak untuk backup (panggil dari Dispatchers.IO).
+    @Query("SELECT * FROM accounts ORDER BY sortOrder ASC")
+    fun getAllAccountsOnce(): List<Account>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAccount(account: Account)
@@ -361,8 +382,20 @@ interface AppDao {
     @Query("SELECT store FROM (SELECT name AS store, lastUsed AS rec FROM stores UNION ALL SELECT store AS store, date AS rec FROM transactions WHERE store != '') GROUP BY store ORDER BY MAX(rec) DESC LIMIT :limit")
     fun getRecentStores(limit: Int): List<String>
 
-    /** Daftar toko + jumlah pemakaian untuk Kelola Toko: gabungan tabel stores & riwayat. */
-    @Query("SELECT s.name AS store, (SELECT COUNT(*) FROM transactions t WHERE t.store = s.name) AS count FROM stores s UNION SELECT store AS store, COUNT(*) AS count FROM transactions WHERE store != '' AND store NOT IN (SELECT name FROM stores) GROUP BY store ORDER BY count DESC")
+    /** Daftar toko + jumlah pemakaian untuk Kelola Toko: gabungan tabel stores & riwayat.
+     *  Urutan: yang sudah diurutkan manual (sortOrder >= 0) duluan sesuai posisinya,
+     *  sisanya (sortOrder -1, termasuk toko yang hanya ada di riwayat) urut jumlah
+     *  pemakaian seperti perilaku lama. */
+    @Query(
+        "SELECT * FROM (" +
+            "SELECT s.name AS store, " +
+            "(SELECT COUNT(*) FROM transactions t WHERE t.store = s.name) AS count, " +
+            "s.sortOrder AS sortOrder FROM stores s " +
+            "UNION SELECT store AS store, COUNT(*) AS count, -1 AS sortOrder " +
+            "FROM transactions WHERE store != '' " +
+            "AND store NOT IN (SELECT name FROM stores) GROUP BY store" +
+            ") ORDER BY CASE WHEN sortOrder < 0 THEN 1 ELSE 0 END, sortOrder ASC, count DESC"
+    )
     fun getStoreCounts(): List<StoreCount>
 
     @Query("UPDATE transactions SET store = :newName WHERE store = :oldName")
@@ -386,7 +419,44 @@ interface AppDao {
 
     @Query("DELETE FROM stores")
     fun clearStores()
+
+    @Query("SELECT * FROM stores WHERE name = :name")
+    fun getStore(name: String): Store?
+
+    @Query("UPDATE stores SET sortOrder = :sortOrder WHERE name = :name")
+    fun updateStoreSortOrder(name: String, sortOrder: Int)
+
+    @Query("SELECT COALESCE(MAX(sortOrder), -1) FROM stores")
+    fun maxStoreSortOrder(): Int
+
+    /**
+     * Simpan urutan manual Kelola Toko (drag & drop): posisi = indeks daftar.
+     * Toko yang hanya ada di riwayat transaksi dimaterialisasi ke tabel stores
+     * (insert IGNORE, lastUsed 0) supaya posisinya ikut tersimpan permanen;
+     * toko yang sudah ada hanya diperbarui sortOrder-nya, lastUsed tidak disentuh.
+     */
+    @androidx.room.Transaction
+    fun saveStoreOrder(orderedNames: List<String>) {
+        orderedNames.forEachIndexed { index, name ->
+            insertStore(Store(name = name, lastUsed = 0L, sortOrder = index))
+            updateStoreSortOrder(name, index)
+        }
+    }
+
+    /**
+     * Tambah toko dari Kelola Toko: bila urutan manual sudah ada, toko baru
+     * ditaruh di paling akhir (max + 1); bila belum pernah diurutkan manual,
+     * sortOrder tetap -1 supaya daftar tetap urut jumlah pemakaian.
+     */
+    @androidx.room.Transaction
+    fun insertStoreAtEnd(name: String, ts: Long) {
+        val max = maxStoreSortOrder()
+        insertStore(Store(name = name, lastUsed = ts, sortOrder = if (max >= 0) max + 1 else -1))
+    }
 }
+
+/** Versi skema Room saat ini; naikkan + tambah migrasi tiap skema berubah. */
+private const val DATABASE_VERSION = 8
 
 // ==========================================
 // 4a. MIGRASI 1 -> 2: kolom sortOrder untuk drag & drop
@@ -537,11 +607,23 @@ val MIGRATION_6_7 = object : Migration(6, 7) {
 }
 
 // ==========================================
+// 4g. MIGRASI 7 -> 8: urutan manual toko (drag & drop Kelola Toko)
+// ==========================================
+val MIGRATION_7_8 = object : Migration(DATABASE_VERSION - 1, DATABASE_VERSION) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        // -1 = belum diurutkan manual; daftar Kelola Toko tetap urut jumlah
+        // pemakaian seperti sebelumnya sampai user menyeret urutannya sendiri.
+        db.execSQL("ALTER TABLE stores ADD COLUMN sortOrder INTEGER NOT NULL DEFAULT -1")
+    }
+}
+
+// ==========================================
 // 4. DATABASE UTAMA (Merakit Semua Tabel)
 // ==========================================
+
 @Database(
     entities = [Transaction::class, CategoryConfig::class, SavingTarget::class, Debt::class, Account::class, Store::class, DebtPayment::class, SavingDeposit::class, CardInstallment::class],
-    version = 7,
+    version = DATABASE_VERSION,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -557,7 +639,7 @@ abstract class AppDatabase : RoomDatabase() {
                 context.applicationContext,
                 AppDatabase::class.java,
                 "layzee_finance_room_db"
-            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7).build()
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8).build()
             INSTANCE = instance
             instance
         }

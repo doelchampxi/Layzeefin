@@ -661,7 +661,17 @@ fun ReportScreen(viewModel: MainViewModel) {
             title = { Text(stringResource(R.string.budget_dialog_title), color = textColor, fontWeight = FontWeight.Bold) },
             text = {
                 Column {
-                    OutlinedTextField(value = budgetInput, onValueChange = { budgetInput = formatAmountField(context, it) }, label = { Text(stringResource(R.string.budget_hint), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent))
+                    OutlinedTextField(
+                        value = budgetInput,
+                        onValueChange = { budgetInput = formatAmountField(context, it) },
+                        label = { Text(stringResource(R.string.budget_hint), color = colors.inkSecondary) },
+                        textStyle = LocalTextStyle.current.copy(color = textColor),
+                        shape = RoundedCornerShape(12.dp),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = selAccent)
+                    )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(stringResource(R.string.budget_duration), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, color = textColor)
                     Spacer(modifier = Modifier.height(8.dp))
@@ -897,7 +907,16 @@ fun ReportScreen(viewModel: MainViewModel) {
                         Text(stringResource(R.string.rep_special_tx), style = MaterialTheme.typography.labelSmall, color = colors.expense, lineHeight = 14.sp)
                         Spacer(modifier = Modifier.height(16.dp))
                     } else {
-                        OutlinedTextField(value = eAmt, onValueChange = { eAmt = formatAmountField(context, it) }, label = { Text(stringResource(R.string.rep_nominal), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))
+                        OutlinedTextField(
+                            value = eAmt,
+                            onValueChange = { eAmt = formatAmountField(context, it) },
+                            label = { Text(stringResource(R.string.rep_nominal), color = colors.inkSecondary) },
+                            textStyle = LocalTextStyle.current.copy(color = textColor),
+                            shape = RoundedCornerShape(12.dp),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand),
+                            singleLine = true
+                        )
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(stringResource(R.string.rep_account_label), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, color = textColor)
                         Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
@@ -911,7 +930,15 @@ fun ReportScreen(viewModel: MainViewModel) {
                         }
                         Spacer(modifier = Modifier.height(8.dp))
                     }
-                    OutlinedTextField(value = eNote, onValueChange = { eNote = it }, label = { Text(stringResource(R.string.home_note_hint), color = colors.inkSecondary) }, textStyle = LocalTextStyle.current.copy(color = textColor), shape = RoundedCornerShape(12.dp), colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand))
+                    OutlinedTextField(
+                        value = eNote,
+                        onValueChange = { eNote = it },
+                        label = { Text(stringResource(R.string.home_note_hint), color = colors.inkSecondary) },
+                        textStyle = LocalTextStyle.current.copy(color = textColor),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand),
+                        singleLine = true
+                    )
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(onClick = {
                         val cal = Calendar.getInstance().apply { timeInMillis = eDate }

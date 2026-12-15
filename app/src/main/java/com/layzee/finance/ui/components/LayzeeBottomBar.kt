@@ -4,10 +4,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,7 +39,8 @@ fun LayzeeBottomBar(
     currentIndex: Int,
     labels: List<String>,
     onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    contentWindowInsets: WindowInsets = WindowInsets.navigationBars
 ) {
     val colors = MaterialTheme.layzeeColors
     val icons =
@@ -46,6 +50,7 @@ fun LayzeeBottomBar(
         Row(
             Modifier
                 .fillMaxWidth()
+                .windowInsetsPadding(contentWindowInsets)
                 .padding(horizontal = LayzeeSpacing.sm, vertical = LayzeeSpacing.sm),
             verticalAlignment = Alignment.CenterVertically
         ) {

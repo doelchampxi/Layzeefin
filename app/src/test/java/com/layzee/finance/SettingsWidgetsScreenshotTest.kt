@@ -11,6 +11,9 @@ import androidx.compose.ui.unit.dp
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.layzee.finance.ui.icons.PhosphorIcons
+import com.layzee.finance.ui.settings.SectionHeader
+import com.layzee.finance.ui.settings.SettingNavRow
+import com.layzee.finance.ui.settings.SettingRow
 import com.layzee.finance.ui.theme.LayzeeFinanceTheme
 import com.layzee.finance.ui.theme.layzeeColors
 import org.junit.Rule

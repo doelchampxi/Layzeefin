@@ -35,6 +35,7 @@
     <string name="home_mutasi">Mutasi</string>
     <string name="home_paylater_name">Nama Paylater (cth: Shopee)</string>
     <string name="home_calculator">Kalkulator</string>
+    <string name="home_calculator_backspace">Hapus</string>
     <string name="home_calculator_use">PAKAI HASIL</string>
     <!-- Tabungan -->
     <string name="sav_title">Tabungan</string>
@@ -245,12 +246,60 @@
     <string name="set_section_appearance">Tampilan</string>
     <string name="set_section_security">Keamanan</string>
     <string name="set_section_data">Data</string>
+    <string name="set_menu_data_backup">Data &amp; Backup</string>
+    <plurals name="set_menu_categories_count">
+        <item quantity="one">%1$d kategori</item>
+        <item quantity="other">%1$d kategori</item>
+    </plurals>
+    <plurals name="set_menu_subcategories_count">
+        <item quantity="one">%1$d subkategori</item>
+        <item quantity="other">%1$d subkategori</item>
+    </plurals>
+    <plurals name="set_menu_accounts_summary">
+        <item quantity="one">%1$d akun • total %2$s</item>
+        <item quantity="other">%1$d akun • total %2$s</item>
+    </plurals>
+    <plurals name="set_menu_stores_summary">
+        <item quantity="one">%1$d toko</item>
+        <item quantity="other">%1$d toko</item>
+    </plurals>
+    <string name="set_lock_change_pin">Ubah PIN</string>
     <string name="set_currency">Mata Uang</string>
     <string name="set_currency_pick">Pilih mata uang</string>
-    <string name="set_lock_pick">Pilih kunci aplikasi</string>
     <string name="set_language_pick">Pilih bahasa</string>
     <string name="set_categories">Kategori</string>
     <string name="set_restore_info">Pulihkan dari file backup</string>
+    <string name="set_auto_backup">Auto Backup</string>
+    <string name="set_auto_backup_sub">Sekali sehari, sekitar jam 02:00</string>
+    <string name="set_auto_backup_folder">Folder</string>
+    <string name="set_auto_backup_folder_none">Belum dipilih</string>
+    <string name="set_auto_backup_password">Password backup</string>
+    <string name="set_auto_backup_password_saved">Tersimpan</string>
+    <string name="set_auto_backup_password_none">Belum tersimpan</string>
+    <string name="set_auto_backup_password_note">File lama tetap dibuka dengan password lama.</string>
+    <string name="set_auto_backup_last">Backup terakhir: %1$s</string>
+    <string name="set_auto_backup_never">Belum pernah</string>
+    <string name="set_auto_backup_failed">Terakhir gagal: %1$s</string>
+    <string name="set_auto_backup_now">Backup sekarang</string>
+    <string name="set_auto_backup_now_started">Backup sekarang dimulai di latar.</string>
+    <string name="set_auto_backup_warn">Password tersimpan di HP ini. Siapa pun yang memegang HP yang sudah terbuka bisa membuka file backupnya.</string>
+    <string name="set_auto_backup_pw_lost">Password tersimpan hilang — backup manual sekali untuk menyimpan ulang.</string>
+    <string name="set_auto_fail_no_password">Tidak ada password tersimpan</string>
+    <string name="set_auto_fail_no_folder">Folder belum dipilih</string>
+    <string name="set_auto_fail_folder">Folder tidak bisa diakses</string>
+    <string name="set_auto_fail_write">Penulisan file gagal</string>
+    <string name="set_auto_fail_encrypt">Enkripsi gagal</string>
+    <string name="set_auto_fail_pw_unreadable">Password tersimpan tidak bisa dibaca</string>
+    <string name="set_auto_notif_channel">Auto Backup</string>
+    <string name="set_auto_notif_title">Auto Backup gagal</string>
+    <string name="set_auto_notif_text">Backup otomatis gagal: %1$s</string>
+    <string name="set_quick_backup">Backup Cepat</string>
+    <string name="set_quick_backup_sub">Satu ketuk, tanpa ketik password</string>
+    <string name="set_quick_backup_shared_pw">Password yang sama dipakai Auto Backup.</string>
+    <string name="set_quick_backup_forget">Lupakan password &amp; folder</string>
+    <string name="set_quick_backup_forget_confirm">Password dan folder tersimpan akan dihapus. File backup lama tetap ada.</string>
+    <string name="set_quick_backup_forget_ok">Lupakan</string>
+    <string name="set_quick_backup_failed">Backup Cepat gagal.</string>
     <string name="chart_pie">Pie</string>
     <string name="chart_line">Garis</string>
     <string name="chart_avg_day">Rata-rata/hari</string>
@@ -349,6 +398,10 @@
     <string name="set_store_delete_title">Hapus Toko?</string>
     <string name="set_store_delete_msg">Hapus "%1$s"? Transaksi terkait tetap tersimpan.</string>
     <string name="set_store_count">%1$d×</string>
+    <string name="set_new_store">Tambah Toko Baru</string>
+    <string name="set_store_name_empty">Nama toko tidak boleh kosong.</string>
+    <string name="set_store_duplicate">Toko dengan nama ini sudah ada.</string>
+    <string name="set_drag_hint">Tahan dan geser untuk mengatur urutan</string>
     <string name="detail_history_payment">Riwayat pembayaran</string>
     <string name="detail_history_saving">Riwayat menabung</string>
     <string name="detail_installment">Cicilan %1$d</string>

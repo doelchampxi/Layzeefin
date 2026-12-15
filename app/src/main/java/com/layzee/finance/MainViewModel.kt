@@ -174,6 +174,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             combined.forEachIndexed { i, cat -> dao.updateCategorySortOrder(cat.id, i) }
         }
     }
+
+    /**
+     * Drag & drop Kelola Akun: simpan urutan manual akun (posisi = indeks).
+     * Semua daftar akun (chip SUMBER Home, dialog transfer, Reset Saldo, dll.)
+     * membaca Flow getAllAccounts yang ORDER BY sortOrder, jadi satu urutan
+     * ini berlaku konsisten di mana pun akun ditampilkan.
+     */
+    fun reorderAccounts(orderedIds: List<String>) {
+        viewModelScope.launch(Dispatchers.IO) {
+            orderedIds.forEachIndexed { i, id -> dao.updateAccountSortOrder(id, i) }
+        }
+    }
     fun addSaving(sav: SavingTarget) {
         viewModelScope.launch(Dispatchers.IO) { dao.insertSaving(sav) }
     }
@@ -631,14 +643,29 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Agregat toko + jumlah pemakaian (untuk Kelola Toko). Panggil dari IO. */
     fun getStoreCounts(): List<StoreCount> = dao.getStoreCounts()
 
-    /** Rename toko di semua transaksi terkait + tabel stores. */
+    /** Tambah toko dari Kelola Toko (nama sudah divalidasi UI: tidak kosong/duplikat). */
+    suspend fun addStoreFromSettings(name: String) {
+        val clean = name.trim()
+        if (clean.isEmpty()) return
+        withContext(Dispatchers.IO) {
+            dao.insertStoreAtEnd(clean, System.currentTimeMillis())
+        }
+    }
+
+    /** Drag & drop Kelola Toko: simpan urutan manual (posisi = indeks daftar). */
+    suspend fun reorderStores(orderedNames: List<String>) {
+        withContext(Dispatchers.IO) { dao.saveStoreOrder(orderedNames) }
+    }
+
+    /** Rename toko di semua transaksi terkait + tabel stores (posisi manual dipertahankan). */
     fun renameStore(oldName: String, newName: String) {
         val clean = newName.trim()
         if (clean.isEmpty()) return
         viewModelScope.launch(Dispatchers.IO) {
+            val oldSortOrder = dao.getStore(oldName)?.sortOrder ?: -1
             dao.renameStore(oldName, clean)
             dao.deleteStoreByName(oldName)
-            dao.insertStore(Store(clean, System.currentTimeMillis()))
+            dao.insertStore(Store(clean, System.currentTimeMillis(), oldSortOrder))
         }
     }
 
@@ -650,27 +677,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    suspend fun generateBackupData(): String {
-        val accs = accounts.toList()
-        // Kompatibilitas baca: file lama hanya kenal atmBalance/cashBalance
-        val atmBal = accs.find { it.name == "ATM" }?.balance ?: 0L
-        val cashBal = accs.find { it.name == "Cash" }?.balance ?: accs.find { it.name == "Tunai" }?.balance ?: 0L
-        val txs = withContext(Dispatchers.IO) { dao.getAllTransactionsOnce() }
-        val pays = withContext(Dispatchers.IO) { dao.getAllDebtPaymentsOnce() }
-        val deps = withContext(Dispatchers.IO) { dao.getAllSavingDepositsOnce() }
-        val inst = withContext(Dispatchers.IO) { dao.getAllCardInstallmentsOnce() }
-        val ctx = getApplication<Application>()
-        val plan = BudgetHelper.getBudgetPlan(ctx)
-        val settings = BackupSettings(
-            language = LocaleHelper.getLanguage(ctx),
-            currency = CurrencyHelper.getCode(ctx),
-            theme = ThemeHelper.getTheme(ctx),
-            budgetStart = plan?.let { "%04d-%02d".format(it.startYear, it.startMonth0 + 1) },
-            budgetAmount = plan?.amount ?: 0,
-            budgetDuration = plan?.durationMonths ?: 0
-        )
-        return gson.toJson(BackupData(atmBal, cashBal, txs, categoryList.toList(), savings.toList(), debts.toList(), accs, dao.getAllStores(), pays, deps, inst, settings))
-    }
+    /** Delegasi tipis ke [BackupDataBuilder] — satu jalur kode untuk manual, auto, dan cepat. */
+    suspend fun generateBackupData(): String = BackupDataBuilder.build(dao, getApplication())
 
     // --- RIWAYAT HUTANG & TABUNGAN ---
     fun recordDebtPayment(debtId: String, amount: Long, date: Long) {

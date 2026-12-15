@@ -37,6 +37,7 @@
     <string name="home_mutasi">Transfer</string>
     <string name="home_paylater_name">Paylater name (e.g. Shopee)</string>
     <string name="home_calculator">Calculator</string>
+    <string name="home_calculator_backspace">Delete</string>
     <string name="home_calculator_use">USE RESULT</string>
 
     <!-- Savings -->
@@ -253,12 +254,60 @@
     <string name="set_section_appearance">Appearance</string>
     <string name="set_section_security">Security</string>
     <string name="set_section_data">Data</string>
+    <string name="set_menu_data_backup">Data &amp; Backup</string>
+    <plurals name="set_menu_categories_count">
+        <item quantity="one">%1$d category</item>
+        <item quantity="other">%1$d categories</item>
+    </plurals>
+    <plurals name="set_menu_subcategories_count">
+        <item quantity="one">%1$d subcategory</item>
+        <item quantity="other">%1$d subcategories</item>
+    </plurals>
+    <plurals name="set_menu_accounts_summary">
+        <item quantity="one">%1$d account • total %2$s</item>
+        <item quantity="other">%1$d accounts • total %2$s</item>
+    </plurals>
+    <plurals name="set_menu_stores_summary">
+        <item quantity="one">%1$d store</item>
+        <item quantity="other">%1$d stores</item>
+    </plurals>
+    <string name="set_lock_change_pin">Change PIN</string>
     <string name="set_currency">Currency</string>
     <string name="set_currency_pick">Choose currency</string>
-    <string name="set_lock_pick">Choose app lock</string>
     <string name="set_language_pick">Choose language</string>
     <string name="set_categories">Categories</string>
     <string name="set_restore_info">Restore from backup file</string>
+    <string name="set_auto_backup">Auto Backup</string>
+    <string name="set_auto_backup_sub">Once a day, around 02:00</string>
+    <string name="set_auto_backup_folder">Folder</string>
+    <string name="set_auto_backup_folder_none">Not chosen yet</string>
+    <string name="set_auto_backup_password">Backup password</string>
+    <string name="set_auto_backup_password_saved">Saved</string>
+    <string name="set_auto_backup_password_none">Not saved</string>
+    <string name="set_auto_backup_password_note">Old files still open with the old password.</string>
+    <string name="set_auto_backup_last">Last backup: %1$s</string>
+    <string name="set_auto_backup_never">Never</string>
+    <string name="set_auto_backup_failed">Last failed: %1$s</string>
+    <string name="set_auto_backup_now">Back up now</string>
+    <string name="set_auto_backup_now_started">Back up now started in the background.</string>
+    <string name="set_auto_backup_warn">The password is stored on this phone. Anyone holding the unlocked phone can open the backup files.</string>
+    <string name="set_auto_backup_pw_lost">The saved password is gone — do one manual backup to save it again.</string>
+    <string name="set_auto_fail_no_password">No saved password</string>
+    <string name="set_auto_fail_no_folder">No folder chosen yet</string>
+    <string name="set_auto_fail_folder">Folder cannot be accessed</string>
+    <string name="set_auto_fail_write">Writing the file failed</string>
+    <string name="set_auto_fail_encrypt">Encryption failed</string>
+    <string name="set_auto_fail_pw_unreadable">Saved password cannot be read</string>
+    <string name="set_auto_notif_channel">Auto Backup</string>
+    <string name="set_auto_notif_title">Auto Backup failed</string>
+    <string name="set_auto_notif_text">Scheduled backup failed: %1$s</string>
+    <string name="set_quick_backup">Quick Backup</string>
+    <string name="set_quick_backup_sub">One tap, no password typing</string>
+    <string name="set_quick_backup_shared_pw">The same password is used by Auto Backup.</string>
+    <string name="set_quick_backup_forget">Forget saved password &amp; folder</string>
+    <string name="set_quick_backup_forget_confirm">The saved password and folder will be removed. Old backup files stay.</string>
+    <string name="set_quick_backup_forget_ok">Forget</string>
+    <string name="set_quick_backup_failed">Quick Backup failed.</string>
     <string name="chart_pie">Pie</string>
     <string name="chart_line">Line</string>
     <string name="chart_avg_day">Daily avg</string>
@@ -357,6 +406,10 @@
     <string name="set_store_delete_title">Delete Store?</string>
     <string name="set_store_delete_msg">Remove "%1$s"? Related transactions are kept.</string>
     <string name="set_store_count">%1$d×</string>
+    <string name="set_new_store">Add New Store</string>
+    <string name="set_store_name_empty">Store name must not be empty.</string>
+    <string name="set_store_duplicate">A store with this name already exists.</string>
+    <string name="set_drag_hint">Long-press and drag to reorder</string>
 
     <string name="detail_history_payment">Payment history</string>
     <string name="detail_history_saving">Savings history</string>
