@@ -902,33 +902,37 @@ fun ReportScreen(viewModel: MainViewModel) {
             containerColor = surfaceColor,
             title = { Text(stringResource(R.string.rep_edit), color = textColor, fontWeight = FontWeight.Bold) },
             text = {
-                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    if (isSpecial) {
-                        Text(stringResource(R.string.rep_special_tx), style = MaterialTheme.typography.labelSmall, color = colors.expense, lineHeight = 14.sp)
-                        Spacer(modifier = Modifier.height(16.dp))
-                    } else {
-                        OutlinedTextField(
-                            value = eAmt,
-                            onValueChange = { eAmt = formatAmountField(context, it) },
-                            label = { Text(stringResource(R.string.rep_nominal), color = colors.inkSecondary) },
-                            textStyle = LocalTextStyle.current.copy(color = textColor),
-                            shape = RoundedCornerShape(12.dp),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand),
-                            singleLine = true
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Text(stringResource(R.string.rep_account_label), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, color = textColor)
-                        Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                            viewModel.accounts.forEach { acc ->
-                                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { eSrc = acc.name }) {
-                                    RadioButton(selected = eSrc == acc.name, onClick = { eSrc = acc.name }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))
-                                    Text(acc.name, color = textColor, style = MaterialTheme.typography.bodyMedium)
+                // Kolom catatan dipaku di bawah area scroll supaya tidak
+                // mepet keyboard dan isi dialog tidak naik-turun saat mengetik.
+                Column {
+                    Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                        if (isSpecial) {
+                            Text(stringResource(R.string.rep_special_tx), style = MaterialTheme.typography.labelSmall, color = colors.expense, lineHeight = 14.sp)
+                            Spacer(modifier = Modifier.height(16.dp))
+                        } else {
+                            OutlinedTextField(
+                                value = eAmt,
+                                onValueChange = { eAmt = formatAmountField(context, it) },
+                                label = { Text(stringResource(R.string.rep_nominal), color = colors.inkSecondary) },
+                                textStyle = LocalTextStyle.current.copy(color = textColor),
+                                shape = RoundedCornerShape(12.dp),
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand),
+                                singleLine = true
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Text(stringResource(R.string.rep_account_label), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall, color = textColor)
+                            Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                                viewModel.accounts.forEach { acc ->
+                                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { eSrc = acc.name }) {
+                                        RadioButton(selected = eSrc == acc.name, onClick = { eSrc = acc.name }, colors = RadioButtonDefaults.colors(selectedColor = colors.brand))
+                                        Text(acc.name, color = textColor, style = MaterialTheme.typography.bodyMedium)
+                                    }
+                                    Spacer(modifier = Modifier.width(8.dp))
                                 }
-                                Spacer(modifier = Modifier.width(8.dp))
                             }
+                            Spacer(modifier = Modifier.height(8.dp))
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
                     }
                     OutlinedTextField(
                         value = eNote,

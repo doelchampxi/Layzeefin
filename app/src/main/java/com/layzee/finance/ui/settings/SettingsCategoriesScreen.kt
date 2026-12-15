@@ -370,64 +370,71 @@ fun EditCategoryDialog(category: CategoryConfig, isNew: Boolean, onDismiss: () -
         containerColor = surfaceColor,
         title = { Text(if (isNew) stringResource(R.string.set_add_category) else stringResource(R.string.set_edit_category), color = textColor, fontWeight = FontWeight.Bold) },
         text = {
-            Column(modifier = Modifier.verticalScroll(tagScrollState, enabled = !tagDragging)) {
-                Spacer(modifier = Modifier.height(12.dp))
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text(stringResource(R.string.set_category_name), color = colors.inkSecondary) },
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand),
-                    singleLine = true
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                // Pemilih ikon kategori (flat) — collapsible: grid hanya muncul saat baris diketuk
-                Text(stringResource(R.string.set_icon_title), fontWeight = FontWeight.Bold, color = textColor)
-                Spacer(modifier = Modifier.height(4.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable { showIconPicker = !showIconPicker }
-                        .padding(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(modifier = Modifier.size(52.dp).background(colors.brand.copy(alpha = 0.12f), RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
-                        Icon(iconForCategoryConfig(CategoryConfig(name = name.ifBlank { "-" }, type = "", tags = listOf(), iconKey = selectedIconKey)), contentDescription = null, tint = colors.brand, modifier = Modifier.size(28.dp))
-                    }
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        if (selectedIconKey == null) stringResource(R.string.set_icon_auto) else selectedIconKey!!,
-                        modifier = Modifier.weight(1f),
-                        color = if (selectedIconKey == null) colors.inkSecondary else textColor,
-                        style = MaterialTheme.typography.bodyMedium
+            // Baris Tag Baru dipaku di bawah area scroll: kalau kolom yang
+            // sedang fokus ikut tergulir dan mepet keyboard, tiap ketikan
+            // memicu gulir-ke-kursor yang mentok batas scroll lalu balik,
+            // isi dialog jadi naik-turun mengikuti huruf.
+            Column {
+                Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(tagScrollState, enabled = !tagDragging)) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        label = { Text(stringResource(R.string.set_category_name), color = colors.inkSecondary) },
+                        textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = colors.brand),
+                        singleLine = true
                     )
-                    Icon(if (showIconPicker) PhosphorIcons.ExpandLess else PhosphorIcons.ExpandMore, contentDescription = null, tint = colors.inkSecondary)
-                }
-                if (showIconPicker) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    // Pemilih ikon kategori (flat) — collapsible: grid hanya muncul saat baris diketuk
+                    Text(stringResource(R.string.set_icon_title), fontWeight = FontWeight.Bold, color = textColor)
                     Spacer(modifier = Modifier.height(4.dp))
-                    // Tile pertama = opsi Auto (kembali ke ikon otomatis dari nama)
-                    val pickerOptions = listOf(null to iconForCategory(name.ifBlank { "-" }, null)) +
-                        availableCategoryIcons.map { (key, icon) -> Pair<String?, androidx.compose.ui.graphics.vector.ImageVector>(key, icon) }
-                    pickerOptions.chunked(CATEGORY_ICONS_PER_ROW).forEach { rowItems ->
-                        Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            rowItems.forEach { (key, icon) ->
-                                val sel = selectedIconKey == key
-                                IconButton(
-                                    onClick = { selectedIconKey = key },
-                                    modifier = Modifier.size(44.dp)
-                                        .background(if (sel) colors.brand.copy(alpha = 0.15f) else Color.Transparent, RoundedCornerShape(12.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { showIconPicker = !showIconPicker }
+                            .padding(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(modifier = Modifier.size(52.dp).background(colors.brand.copy(alpha = 0.12f), RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+                            Icon(iconForCategoryConfig(CategoryConfig(name = name.ifBlank { "-" }, type = "", tags = listOf(), iconKey = selectedIconKey)), contentDescription = null, tint = colors.brand, modifier = Modifier.size(28.dp))
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            if (selectedIconKey == null) stringResource(R.string.set_icon_auto) else selectedIconKey!!,
+                            modifier = Modifier.weight(1f),
+                            color = if (selectedIconKey == null) colors.inkSecondary else textColor,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Icon(if (showIconPicker) PhosphorIcons.ExpandLess else PhosphorIcons.ExpandMore, contentDescription = null, tint = colors.inkSecondary)
+                    }
+                    if (showIconPicker) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        // Tile pertama = opsi Auto (kembali ke ikon otomatis dari nama)
+                        val pickerOptions = listOf(null to iconForCategory(name.ifBlank { "-" }, null)) +
+                            availableCategoryIcons.map { (key, icon) -> Pair<String?, androidx.compose.ui.graphics.vector.ImageVector>(key, icon) }
+                        pickerOptions.chunked(CATEGORY_ICONS_PER_ROW).forEach { rowItems ->
+                            Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                rowItems.forEach { (key, icon) ->
+                                    val sel = selectedIconKey == key
+                                    IconButton(
+                                        onClick = { selectedIconKey = key },
+                                        modifier = Modifier.size(44.dp)
+                                            .background(if (sel) colors.brand.copy(alpha = 0.15f) else Color.Transparent, RoundedCornerShape(12.dp))
 
-                                ) {
-                                    Icon(icon, contentDescription = key ?: "auto", tint = if (sel) colors.brand else colors.inkSecondary, modifier = Modifier.size(22.dp))
+                                    ) {
+                                        Icon(icon, contentDescription = key ?: "auto", tint = if (sel) colors.brand else colors.inkSecondary, modifier = Modifier.size(22.dp))
+                                    }
                                 }
                             }
                         }
                     }
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(stringResource(R.string.set_subcategory), fontWeight = FontWeight.Bold, color = textColor)
+                    EditCategoryTagRows(tags = tags, onDraggingActiveChange = { tagDragging = it })
                 }
-                Spacer(modifier = Modifier.height(16.dp))
-                Text(stringResource(R.string.set_subcategory), fontWeight = FontWeight.Bold, color = textColor)
-                EditCategoryTagRows(tags = tags, onDraggingActiveChange = { tagDragging = it })
+                Spacer(modifier = Modifier.height(8.dp))
                 EditCategoryNewTagRow(
                     newTag = newTag,
                     onNewTagChange = { newTag = it },
