@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -63,6 +64,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.zIndex
 import com.layzee.finance.CategoryConfig
 import com.layzee.finance.MainViewModel
@@ -367,6 +369,11 @@ fun EditCategoryDialog(category: CategoryConfig, isNew: Boolean, onDismiss: () -
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        // Jendela dialog jangan ikut menyusut mengikuti keyboard: tiap
+        // ketikan ukuran jendela berubah dan seluruh isi dialog memantul.
+        // Dialog digambar penuh layar, jarak keyboard ditangani imePadding.
+        modifier = Modifier.imePadding(),
+        properties = DialogProperties(decorFitsSystemWindows = false),
         containerColor = surfaceColor,
         title = { Text(if (isNew) stringResource(R.string.set_add_category) else stringResource(R.string.set_edit_category), color = textColor, fontWeight = FontWeight.Bold) },
         text = {

@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.layzee.finance.LocaleHelper
 import com.layzee.finance.ui.TransactionDetailSheet
@@ -899,6 +900,8 @@ fun ReportScreen(viewModel: MainViewModel) {
 
         AlertDialog(
             onDismissRequest = { txToEdit = null },
+            modifier = Modifier.imePadding(),
+            properties = DialogProperties(decorFitsSystemWindows = false),
             containerColor = surfaceColor,
             title = { Text(stringResource(R.string.rep_edit), color = textColor, fontWeight = FontWeight.Bold) },
             text = {
