@@ -36,9 +36,10 @@
 <p>
   <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="docs/assets/badge-github.webp" alt="Get it on GitHub" width="184" height="60"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/doelchampxi/Layzeefin"><img src="docs/assets/badge-obtainium.webp" alt="Get it on Obtainium" width="184" height="60"></a>
+  <a href="https://doelchampxi.github.io/layzee-fdroid/repo"><img src="https://raw.githubusercontent.com/doelchampxi/layzee-fdroid/main/assets/f-repo.png" alt="Get it on my F-Droid repo" height="60"></a>
 </p>
 
-The signed APK is published on GitHub Releases, currently the only download channel. Layzeefin can also be tracked with [Obtainium](https://github.com/ImranR98/Obtainium) straight from the Releases page, so new versions are picked up automatically.
+The signed APK is published on GitHub Releases and in the [Layzee F-Droid repository](https://doelchampxi.github.io/layzee-fdroid/repo), which any F-Droid client can add for automatic updates. Layzeefin can also be tracked with [Obtainium](https://github.com/ImranR98/Obtainium) straight from the Releases page, so new versions are picked up automatically.
 
 ## Features
 
