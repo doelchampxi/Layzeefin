@@ -34,11 +34,11 @@
 <!-- F-Droid and IzzyOnDroid badges return here when those listings go live. -->
 
 <p align="center">
-  <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="docs/assets/badge-github-v2.webp" alt="Get it on GitHub" width="235" height="70"></a>
+  <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="docs/assets/badge-github-v2.webp" alt="Get it on GitHub" width="188" height="56"></a>
   <br><br>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/doelchampxi/Layzeefin"><img src="docs/assets/badge-obtainium-v2.webp" alt="Get it on Obtainium" width="235" height="70"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/doelchampxi/Layzeefin"><img src="docs/assets/badge-obtainium-v2.webp" alt="Get it on Obtainium" width="188" height="56"></a>
   <br><br>
-  <a href="https://doelchampxi.github.io/layzee-fdroid/repo"><img src="https://raw.githubusercontent.com/doelchampxi/layzee-fdroid/main/assets/f-repo-crop.png" alt="Get it on my F-Droid repo" width="235" height="70"></a>
+  <a href="https://doelchampxi.github.io/layzee-fdroid/repo"><img src="https://raw.githubusercontent.com/doelchampxi/layzee-fdroid/main/assets/f-repo-crop.png" alt="Get it on my F-Droid repo" width="188" height="56"></a>
 </p>
 
 The signed APK is published on GitHub Releases and in the [Layzee F-Droid repository](https://doelchampxi.github.io/layzee-fdroid/repo), which any F-Droid client can add for automatic updates. Layzeefin can also be tracked with [Obtainium](https://github.com/ImranR98/Obtainium) straight from the Releases page, so new versions are picked up automatically.
