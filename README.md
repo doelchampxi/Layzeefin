@@ -13,6 +13,7 @@
   <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="https://img.shields.io/github/v/release/doelchampxi/Layzeefin" alt="Latest release"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0"><img src="https://img.shields.io/badge/License-GPL_v3%2B-blue.svg" alt="License: GPL v3+"></a>
   <a href="https://github.com/doelchampxi/Layzeefin/actions/workflows/ci.yml"><img src="https://github.com/doelchampxi/Layzeefin/actions/workflows/ci.yml/badge.svg" alt="Build status"></a>
+  <a href="https://github.com/doelchampxi/Layzeefin/releases"><img src="https://img.shields.io/github/downloads/doelchampxi/Layzeefin/total.svg?label=GitHub%20Downloads&logo=github" alt="GitHub Downloads"></a>
 </p>
 
 <p align="center">
