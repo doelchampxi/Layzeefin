@@ -382,7 +382,11 @@ fun EditCategoryDialog(category: CategoryConfig, isNew: Boolean, onDismiss: () -
             // memicu gulir-ke-kursor yang mentok batas scroll lalu balik,
             // isi dialog jadi naik-turun mengikuti huruf.
             Column {
-                Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(tagScrollState, enabled = !tagDragging)) {
+                Column(
+                    modifier =
+                        Modifier.weight(1f, fill = false)
+                            .verticalScroll(tagScrollState, enabled = !tagDragging),
+                ) {
                     Spacer(modifier = Modifier.height(12.dp))
                     OutlinedTextField(
                         value = name,
