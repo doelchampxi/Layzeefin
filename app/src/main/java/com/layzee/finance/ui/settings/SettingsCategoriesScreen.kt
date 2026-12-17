@@ -385,7 +385,7 @@ fun EditCategoryDialog(category: CategoryConfig, isNew: Boolean, onDismiss: () -
                 Column(
                     modifier =
                         Modifier.weight(1f, fill = false)
-                            .verticalScroll(tagScrollState, enabled = !tagDragging),
+                            .verticalScroll(tagScrollState, enabled = !tagDragging)
                 ) {
                     Spacer(modifier = Modifier.height(12.dp))
                     OutlinedTextField(
