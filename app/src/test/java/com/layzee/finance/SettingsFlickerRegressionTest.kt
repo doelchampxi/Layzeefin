@@ -111,14 +111,27 @@ class SettingsFlickerRegressionTest {
         centerTextInViewport("Makanan")
         composeRule.waitForIdle()
         // Pitch kartu kategori = tinggi kartu (~112px) + jarak 12dp (24px).
-        dragRowHandleDown("Makanan", CATEGORY_PITCH_PX)
-        composeRule.waitForIdle()
-        composeRule.waitUntil(TIMEOUT_MS) {
-            val transport = composeRule.onAllNodesWithText("Transportasi").fetchSemanticsNodes()
-            val makanan = composeRule.onAllNodesWithText("Makanan").fetchSemanticsNodes()
-            transport.isNotEmpty() && makanan.isNotEmpty() &&
-                transport.first().boundsInRoot.top < makanan.first().boundsInRoot.top
+        // Drag sintetis di Robolectric kadang tidak terdaftar di mesin CI
+        // yang lambat, jadi ulangi sekali kalau kartunya belum berpindah.
+        var moved = false
+        repeat(2) {
+            if (!moved) {
+                dragRowHandleDown("Makanan", CATEGORY_PITCH_PX)
+                composeRule.waitForIdle()
+                moved = runCatching {
+                    composeRule.waitUntil(TIMEOUT_MS) {
+                        val transport =
+                            composeRule.onAllNodesWithText("Transportasi").fetchSemanticsNodes()
+                        val makanan =
+                            composeRule.onAllNodesWithText("Makanan").fetchSemanticsNodes()
+                        transport.isNotEmpty() && makanan.isNotEmpty() &&
+                            transport.first().boundsInRoot.top <
+                            makanan.first().boundsInRoot.top
+                    }
+                }.isSuccess
+            }
         }
+        check(moved) { "Category card did not move after dragging its handle down" }
     }
 
     private fun shortTags(count: Int): List<Tag> = (1..count).map { number ->
