@@ -1,0 +1,1 @@
+Much smaller download: the app is now minified, shrinking it from about 17 MB to about 3 MB.
