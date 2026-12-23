@@ -125,7 +125,11 @@ internal fun rememberManualBackupCredentials(context: Context, password: String,
             Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         )
     } catch (e: SecurityException) {
+        // Izin folder turunan ini tidak selalu diberikan Android. Kalau
+        // ditolak, JANGAN timpa folder auto backup yang sudah berizin,
+        // nanti auto backup gagal menulis dan pengguna harus pilih ulang.
         Log.w("SettingsScreen", "Izin folder manual backup ditolak", e)
+        return
     }
     AutoBackupPrefs.saveFolderUri(context, treeUri.toString())
 }
