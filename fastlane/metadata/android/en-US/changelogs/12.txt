@@ -1,0 +1,1 @@
+Auto backup no longer loses its folder after a manual backup. The failure notification now opens the app and uses a monochrome status bar icon, and the app icon is the rounded tile everywhere.
